@@ -18,12 +18,43 @@ export default function Navbar() {
                 </div>
 
                 {/* Mobile button */}
-                <button
-                    className="md:hidden text-2xl"
+                {/* Option 1 */}
+{/*                <button
+                    className="md:hidden flex flex-col justify-center gap-1.5"
                     onClick={() => setOpen(!open)}
                 >
-                    ☰
+                    <span className="block h-[1px] w-6 bg-black"></span>
+                    <span className="block h-[1px] w-6 bg-black"></span>
+                    <span className="block h-[1px] w-6 bg-black"></span>
+                </button>*/}
+
+                {/* Option 2 */}
+{/*                <button
+                    className="md:hidden flex flex-col justify-center gap-1.5"
+                    onClick={() => setOpen(!open)}
+                >
+                    <span className="block h-[1px] w-6 bg-black"></span>
+                    <span className="block h-[1px] w-6 bg-black"></span>
+                    <span className="block h-[1px] w-6 bg-black"></span>
+                </button>*/}
+
+                {/* Option 3 */}
+                <button
+                    className="md:hidden flex flex-col justify-center gap-2"
+                    onClick={() => setOpen(!open)}
+                >
+                    <span className="block h-[1px] w-6 bg-black"></span>
+                    <span className="block h-[1px] w-4 bg-black self-end"></span>
                 </button>
+
+                {/* Option 4 */}
+{/*                <button
+                    className="md:hidden text-lg tracking-wide"
+                    onClick={() => setOpen(!open)}
+                >
+                    Menu
+                </button>*/}
+
             </div>
 
             {/* Mobile menu */}
