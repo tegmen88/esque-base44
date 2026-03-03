@@ -76,8 +76,9 @@ export default function Navbar() {
 
             {/* Fullscreen overlay */}
             {open && (
-                <div className="fixed inset-0 bg-white flex flex-col items-center justify-center gap-12 text-2xl z-50">
-                    <button
+                // <div className="fixed inset-0 bg-white flex flex-col items-center justify-center gap-12 text-2xl z-50">
+            <div className="fixed inset-0 bg-[#DBDED5] flex flex-col items-center justify-center gap-12 text-2xl z-50">
+                <button
                         className="absolute top-8 right-6 text-xl"
                         onClick={() => setOpen(false)}
                     >

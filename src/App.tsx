@@ -6,13 +6,15 @@ import Photogenesque from "./pages/Photogenesque";
 import Architectesque from "./pages/Architectesque";
 import Bibliothesque from "./pages/Bibliothesque";
 import PhotogenesqueCountry from "./pages/PhotogenesqueCountry.tsx";
+import Home from "./pages/Home.tsx";
 
 export default function App() {
     return (
         <Layout>
             <Navbar />
             <Routes>
-                <Route path="/" element={<div>Home</div>} />
+                <Route path="/" element={<Home />} />
+
                 <Route path="/photogenesque" element={<Photogenesque />} />
                 <Route path="/photogenesque/:country" element={<PhotogenesqueCountry />} />
 
