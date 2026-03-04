@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom"
 import { architectProjects } from "../../../ts/architectProjects"
 
-export default function ArchitectDetail() {
+export default function EJArchitectDetail() {
 
     const { project } = useParams<{ project: string }>()
 
