@@ -24,17 +24,17 @@ export default function HomeE() {
                 <div className="relative h-[650px]">
 
                     <img
-                        src="/architecture.jpg"
+                        src="public/images/pexels-photo-911738.jpeg"
                         className="absolute top-0 right-0 w-[70%] h-[70%] object-cover shadow-xl"
                     />
 
                     <img
-                        src="/photo.jpg"
+                        src="public/images/pexels-photo-7078717.jpeg"
                         className="absolute bottom-0 left-0 w-[60%] h-[60%] object-cover shadow-xl"
                     />
 
                     <img
-                        src="/book.jpg"
+                        src="public/images/pexels-photo-6940084.jpeg"
                         className="absolute top-1/3 left-1/4 w-[50%] h-[50%] object-cover shadow-xl"
                     />
 
