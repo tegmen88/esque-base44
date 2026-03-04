@@ -8,6 +8,7 @@ import PhotogenesqueCountry from "./pages/PhotogenesqueCountry.tsx";
 import Navigation from "./components/Navigation.tsx";
 import HomeE from "./pages/home/HomeE.tsx";
 import ArchitectDetail from "./pages/ArchitectDetail";
+import EditionDetail from "./pages/EditionDetail.tsx";
 
 export default function App() {
     return (
@@ -23,6 +24,7 @@ export default function App() {
                 <Route path="/architectesque/:project" element={<ArchitectDetail />} />
 
                 <Route path="/bibliothesque" element={<Bibliothesque />} />
+                <Route path="/bibliothesque/:edition" element={<EditionDetail />} />
             </Routes>
         </Layout>
     );

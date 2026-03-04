@@ -14,9 +14,9 @@ export default function Architectesque() {
 
             <div className="max-w-6xl mx-auto px-6">
 
-                <h1 className="text-5xl font-serif mb-20">
+{/*                <h1 className="text-5xl font-serif mb-20">
                     Architectésque
-                </h1>
+                </h1>*/}
 
                 <div className="grid md:grid-cols-2 gap-16">
 

@@ -3,7 +3,7 @@ import {countries} from "../ts/countries.ts";
 
 export default function Photogenesque() {
     return (
-        <div className="py-10">
+        <div className="py-32">
             <div className="mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-12">
                 {countries.map((country) => (
                     <Link
