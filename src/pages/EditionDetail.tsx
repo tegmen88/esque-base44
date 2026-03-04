@@ -185,9 +185,9 @@ export default function EditionDetail() {
                             onLoadSuccess={(pdf) => setNumPages(pdf.numPages)}
                         >
 
-                            {/* FIRST PAGE CENTERED */}
+                            {/* FIRST PAGE CENTERED One page and double page*/}
 
-                            {page === 1 && numPages > 1 ? (
+{/*                            {page === 1 && numPages > 1 ? (
 
                                 <div className="flex justify-center">
 
@@ -226,7 +226,31 @@ export default function EditionDetail() {
 
                                 </div>
 
-                            )}
+                            )}*/}
+
+                            <div className="flex items-center">
+
+                                <Page
+                                    pageNumber={page}
+                                    width={pageWidth}
+                                    scale={zoom}
+                                    onClick={prevPage}
+                                />
+
+                                <div className="w-8 bg-gradient-to-r from-black/10 to-transparent" />
+
+                                {page + 1 <= numPages && (
+
+                                    <Page
+                                        pageNumber={page + 1}
+                                        width={pageWidth}
+                                        scale={zoom}
+                                        onClick={nextPage}
+                                    />
+
+                                )}
+
+                            </div>
 
                         </Document>
 
