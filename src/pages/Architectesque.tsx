@@ -1,22 +1,25 @@
-export default function ArchitectOverviewSoft() {
-    const projects = [
-        { title: "Milano Linear", image: "/images/arch1.jpg", tall: true },
-        { title: "Tokyo Vertical", image: "/images/arch2.jpg", tall: false },
-        { title: "Stockholm Concrete", image: "/images/arch3.jpg", tall: false },
-        { title: "Berlin Facade", image: "/images/arch4.jpg", tall: true },
-    ];
+import { Link } from "react-router-dom";
+import {architectProjects} from "../ts/architectProjects.ts";
 
+export default function Architectesque() {
     return (
         <section className="py-32 bg-white">
             <div className="max-w-6xl mx-auto px-6">
 
+                {/* Title */}
                 <h1 className="text-5xl font-serif mb-20">
                     Architectésque
                 </h1>
 
+                {/* Grid */}
                 <div className="grid md:grid-cols-2 gap-16">
-                    {projects.map((project) => (
-                        <div key={project.title} className="group cursor-pointer">
+
+                    {architectProjects.map((project) => (
+                        <Link
+                            key={project.slug}
+                            to={`/architectesque/${project.slug}`}
+                            className="group cursor-pointer"
+                        >
                             <div
                                 className={`overflow-hidden ${
                                     project.tall ? "aspect-[3/4]" : "aspect-[4/3]"
@@ -24,6 +27,7 @@ export default function ArchitectOverviewSoft() {
                             >
                                 <img
                                     src={project.image}
+                                    alt={project.title}
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                 />
                             </div>
@@ -33,10 +37,11 @@ export default function ArchitectOverviewSoft() {
                                     {project.title}
                                 </h2>
                             </div>
-                        </div>
-                    ))}
-                </div>
 
+                        </Link>
+                    ))}
+
+                </div>
             </div>
         </section>
     );
