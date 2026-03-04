@@ -1,4 +1,4 @@
-export default function Home() {
+export default function HomeA() {
     return (
         <div className="flex min-h-[calc(100vh-5rem)] items-center justify-center">
             <div className="text-center max-w-2xl px-6">
