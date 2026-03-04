@@ -13,17 +13,43 @@ pdfjs.GlobalWorkerOptions.workerSrc =
 export default function EditionDetail() {
 
     const { edition } = useParams()
-
     const data = editions.find(e => e.slug === edition)
 
     if (!data) return <div>Edition not found</div>
 
-    const [numPages, setNumPages] = useState<number>(0)
-    const [page, setPage] = useState<number>(1)
-
     const containerRef = useRef<HTMLDivElement>(null)
 
+    const [numPages, setNumPages] = useState<number>(0)
+    const [page, setPage] = useState<number>(1)
+    const [zoom, setZoom] = useState<number>(1)
+    const [containerWidth, setContainerWidth] = useState<number>(900)
+
     const file = useMemo(() => ({ url: data.pdf }), [data])
+
+    /* ---------------- resize observer (responsive scaling) ---------------- */
+
+    useEffect(() => {
+
+        const resize = () => {
+            if (containerRef.current) {
+                setContainerWidth(containerRef.current.offsetWidth)
+            }
+        }
+
+        resize()
+
+        window.addEventListener("resize", resize)
+
+        return () => window.removeEventListener("resize", resize)
+
+    }, [])
+
+    const pageWidth = containerWidth < 900
+        ? containerWidth * 0.9
+        : (containerWidth * 0.9) / 2
+
+
+    /* ---------------- navigation ---------------- */
 
     function nextPage() {
         setPage(p => Math.min(p + 2, numPages))
@@ -32,6 +58,53 @@ export default function EditionDetail() {
     function prevPage() {
         setPage(p => Math.max(p - 2, 1))
     }
+
+
+    /* ---------------- keyboard navigation ---------------- */
+
+    useEffect(() => {
+
+        function handleKey(e: KeyboardEvent) {
+
+            if (e.key === "ArrowRight") nextPage()
+
+            if (e.key === "ArrowLeft") prevPage()
+
+            if (e.key === "+") setZoom(z => Math.min(z + 0.1, 2))
+
+            if (e.key === "-") setZoom(z => Math.max(z - 0.1, 0.5))
+
+        }
+
+        window.addEventListener("keydown", handleKey)
+
+        return () => window.removeEventListener("keydown", handleKey)
+
+    }, [numPages])
+
+
+    /* ---------------- swipe navigation ---------------- */
+
+    const touchStart = useRef<number | null>(null)
+
+    function handleTouchStart(e: React.TouchEvent) {
+        touchStart.current = e.touches[0].clientX
+    }
+
+    function handleTouchEnd(e: React.TouchEvent) {
+
+        if (touchStart.current === null) return
+
+        const diff = e.changedTouches[0].clientX - touchStart.current
+
+        if (diff > 50) prevPage()
+
+        if (diff < -50) nextPage()
+
+    }
+
+
+    /* ---------------- fullscreen ---------------- */
 
     function toggleFullscreen() {
 
@@ -45,23 +118,17 @@ export default function EditionDetail() {
 
     }
 
-    useEffect(() => {
 
-        function handleKey(e: KeyboardEvent) {
+    /* ---------------- zoom controls ---------------- */
 
-            if (e.key === "ArrowRight") nextPage()
+    function zoomIn() {
+        setZoom(z => Math.min(z + 0.1, 2))
+    }
 
-            if (e.key === "ArrowLeft") prevPage()
+    function zoomOut() {
+        setZoom(z => Math.max(z - 0.1, 0.5))
+    }
 
-            if (e.key === "f") toggleFullscreen()
-
-        }
-
-        window.addEventListener("keydown", handleKey)
-
-        return () => window.removeEventListener("keydown", handleKey)
-
-    }, [numPages])
 
     return (
 
@@ -74,19 +141,35 @@ export default function EditionDetail() {
                 </h1>
 
 
+                {/* CONTROLS */}
+
+                <div className="flex justify-center gap-6 mb-8 text-sm">
+
+                    <button onClick={zoomOut}>−</button>
+
+                    <span>{Math.round(zoom * 100)}%</span>
+
+                    <button onClick={zoomIn}>+</button>
+
+                    <button onClick={toggleFullscreen}>⛶</button>
+
+                </div>
+
+
                 {/* READER */}
 
                 <div
                     ref={containerRef}
-                    className="relative flex justify-center"
+                    className="relative flex justify-center select-none"
+                    onTouchStart={handleTouchStart}
+                    onTouchEnd={handleTouchEnd}
                 >
-
 
                     {/* LEFT ARROW */}
 
                     <button
                         onClick={prevPage}
-                        className="absolute left-10 top-1/2 -translate-y-1/2 text-3xl opacity-40 hover:opacity-100 transition"
+                        className="absolute left-4 top-1/2 -translate-y-1/2 text-3xl opacity-40 hover:opacity-100 transition"
                     >
                         ←
                     </button>
@@ -94,56 +177,56 @@ export default function EditionDetail() {
 
                     {/* BOOK */}
 
-                    <div className="relative bg-white shadow-2xl p-8">
-
-
-                        {/* FULLSCREEN ICON */}
-
-                        <button
-                            onClick={toggleFullscreen}
-                            className="absolute top-3 right-3 text-lg opacity-40 hover:opacity-100 transition"
-                        >
-                            ⛶
-                        </button>
-
+                    <div className="bg-white shadow-2xl p-6 transition-all duration-300">
 
                         <Document
                             file={file}
+                            loading={<div className="p-20">Loading magazine…</div>}
                             onLoadSuccess={(pdf) => setNumPages(pdf.numPages)}
                         >
 
-                            <div className="flex items-center">
+                            {/* FIRST PAGE CENTERED */}
 
+                            {page === 1 && numPages > 1 ? (
 
-                                {/* LEFT PAGE */}
+                                <div className="flex justify-center">
 
-                                <div
-                                    onClick={prevPage}
-                                    className="cursor-pointer"
-                                >
-                                    <Page pageNumber={page} width={450} />
+                                    <Page
+                                        pageNumber={1}
+                                        width={pageWidth}
+                                        scale={zoom}
+                                        onClick={nextPage}
+                                    />
+
                                 </div>
 
+                            ) : (
 
-                                {/* BOOK GUTTER */}
+                                <div className="flex items-center">
 
-                                <div className="w-8 bg-gradient-to-r from-black/10 to-transparent" />
+                                    <Page
+                                        pageNumber={page}
+                                        width={pageWidth}
+                                        scale={zoom}
+                                        onClick={prevPage}
+                                    />
 
+                                    <div className="w-8 bg-gradient-to-r from-black/10 to-transparent" />
 
-                                {/* RIGHT PAGE */}
+                                    {page + 1 <= numPages && (
 
-                                {page + 1 <= numPages && (
+                                        <Page
+                                            pageNumber={page + 1}
+                                            width={pageWidth}
+                                            scale={zoom}
+                                            onClick={nextPage}
+                                        />
 
-                                    <div
-                                        onClick={nextPage}
-                                        className="cursor-pointer"
-                                    >
-                                        <Page pageNumber={page + 1} width={450} />
-                                    </div>
+                                    )}
 
-                                )}
+                                </div>
 
-                            </div>
+                            )}
 
                         </Document>
 
@@ -154,7 +237,7 @@ export default function EditionDetail() {
 
                     <button
                         onClick={nextPage}
-                        className="absolute right-10 top-1/2 -translate-y-1/2 text-3xl opacity-40 hover:opacity-100 transition"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-3xl opacity-40 hover:opacity-100 transition"
                     >
                         →
                     </button>
@@ -164,8 +247,10 @@ export default function EditionDetail() {
 
                 {/* PAGE INDICATOR */}
 
-                <div className="mt-10 font-serif text-sm opacity-60">
+                <div className="mt-10 text-sm opacity-60">
+
                     {page} / {numPages}
+
                 </div>
 
             </div>
