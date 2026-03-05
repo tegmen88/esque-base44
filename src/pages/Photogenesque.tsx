@@ -4,7 +4,12 @@ import {countries} from "../ts/countries.ts";
 export default function Photogenesque() {
     return (
         <div className="py-32">
-            <div className="mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-12">
+            <h1 className="text-5xl font-serif mb-12">
+                Photogenésque
+            </h1>
+
+            {/*<div className="mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-12">*/}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                 {countries.map((country) => (
                     <Link
                         key={country.slug}
@@ -19,8 +24,8 @@ export default function Photogenesque() {
                                 loading="lazy"
                             />
                         </div>
-                        {/*<h2 className="mt-4 text-lg">{country.name}</h2>*/}
-                        <h2 className="mt-6 text-lg text-center tracking-wide">{country.name}</h2>
+                        <h2 className="mt-4 text-lg">{country.name}</h2>
+                        {/*<h2 className="mt-6 text-lg text-center tracking-wide">{country.name}</h2>*/}
                     </Link>
                 ))}
             </div>
