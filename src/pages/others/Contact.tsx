@@ -2,15 +2,15 @@ export default function Contact() {
 
     return (
 
-        <section className="py-32 bg-white">
+        <section className="py-24 md:py-32 bg-white">
 
             <div className="max-w-2xl mx-auto px-6">
 
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-16">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif mb-12 md:mb-16">
                     Contact
                 </h1>
 
-                <p className="text-lg mb-12 text-black/70">
+                <p className="text-base sm:text-lg text-black/70 mb-12">
                     For collaborations, editorial inquiries or licensing requests.
                 </p>
 
@@ -24,7 +24,7 @@ export default function Contact() {
                     {/* NAME */}
 
                     <div>
-                        <label className="block text-sm mb-2">
+                        <label className="block text-sm mb-2 text-black/70">
                             Name
                         </label>
 
@@ -32,7 +32,7 @@ export default function Contact() {
                             type="text"
                             name="name"
                             required
-                            className="w-full border border-black/20 p-3"
+                            className="w-full border border-black/20 p-3 focus:outline-none focus:border-black transition"
                         />
                     </div>
 
@@ -40,7 +40,7 @@ export default function Contact() {
                     {/* EMAIL */}
 
                     <div>
-                        <label className="block text-sm mb-2">
+                        <label className="block text-sm mb-2 text-black/70">
                             Email
                         </label>
 
@@ -48,7 +48,7 @@ export default function Contact() {
                             type="email"
                             name="email"
                             required
-                            className="w-full border border-black/20 p-3"
+                            className="w-full border border-black/20 p-3 focus:outline-none focus:border-black transition"
                         />
                     </div>
 
@@ -56,7 +56,7 @@ export default function Contact() {
                     {/* MESSAGE */}
 
                     <div>
-                        <label className="block text-sm mb-2">
+                        <label className="block text-sm mb-2 text-black/70">
                             Message
                         </label>
 
@@ -64,7 +64,7 @@ export default function Contact() {
                             name="message"
                             rows={6}
                             required
-                            className="w-full border border-black/20 p-3"
+                            className="w-full border border-black/20 p-3 focus:outline-none focus:border-black transition"
                         />
                     </div>
 
@@ -73,7 +73,7 @@ export default function Contact() {
 
                     <button
                         type="submit"
-                        className="border border-black px-6 py-3 hover:bg-black hover:text-white transition"
+                        className="border border-black px-6 py-3 font-serif text-sm tracking-wide hover:bg-black hover:text-white transition"
                     >
                         Send Message
                     </button>
