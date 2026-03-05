@@ -74,7 +74,7 @@ export const editions = [
     },
 
     {
-        title: "North Amercanésque",
+        title: "North Americanésque",
         slug: "northamericanesque",
         cover: "/images/books/northamericanesque.jpg",
         pdf: "/pdf/northamericanesque.pdf",
@@ -83,7 +83,7 @@ export const editions = [
     },
 
     {
-        title: "South Amercanésque",
+        title: "South Americanésque",
         slug: "southamericanesque",
         cover: "/images/books/southamericanesque.jpg",
         pdf: "/pdf/southamericanesque.pdf",

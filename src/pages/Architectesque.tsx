@@ -6,7 +6,9 @@ export default function Architectesque() {
 
     const [city, setCity] = useState("All")
 
-    const filtered = Object.values(architectProjects).filter((project: any) => {
+    const projects = Object.entries(architectProjects)
+
+    const filtered = projects.filter(([, project]: any) => {
         if (city === "All") return true
         return project.location.includes(city)
     })
@@ -52,7 +54,7 @@ export default function Architectesque() {
                                 : "opacity-50 hover:opacity-100"
                         }`}
                     >
-                        Milan
+                        Milano
                     </button>
 
                     <button
@@ -92,11 +94,11 @@ export default function Architectesque() {
 
                 <div className="grid md:grid-cols-2 gap-16">
 
-                    {filtered.map((project: any) => (
+                    {filtered.map(([slug, project]: any) => (
 
                         <Link
                             key={project.title}
-                            to={`/architectesque/${project.slug}`}
+                            to={`/architectesque/${slug}`}
                             className="group"
                         >
 
