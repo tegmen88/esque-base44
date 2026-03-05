@@ -74,6 +74,24 @@ export const editions = [
     },
 
     {
+        title: "North Amercanésque",
+        slug: "northamericanesque",
+        cover: "/images/books/northamericanesque.jpg",
+        pdf: "/pdf/northamericanesque.pdf",
+        region: "Americas",
+        year: 2024
+    },
+
+    {
+        title: "South Amercanésque",
+        slug: "southamericanesque",
+        cover: "/images/books/southamericanesque.jpg",
+        pdf: "/pdf/southamericanesque.pdf",
+        region: "Americas",
+        year: 2004
+    },
+
+    {
         title: "Scandinaviésque",
         slug: "scandinavesque",
         cover: "/images/books/scandinavia.jpg",

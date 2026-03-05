@@ -1,8 +1,8 @@
 const milanoGeometry = {
     title: "Milano Geometry",
-    location: "Milan, Italy",
+    city: "Milano",
+    location: "Milano, Italy",
     year: "2024",
-
     hero: "/images/milano/hero.jpg",
 
     intro:

@@ -1,5 +1,6 @@
 const tokyoStructure = {
     title: "Tokyo Structure",
+    city: "Tokyo",
     location: "Tokyo, Japan",
     year: "2024",
 

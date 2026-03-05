@@ -56,6 +56,7 @@ export default function Bibliothesque() {
                         className="border px-3 py-1"
                     >
                         <option value="All">All regions</option>
+                        <option value="Americas">Americas</option>
                         <option value="Europe">Europe</option>
                         <option value="Asia">Asia</option>
                         <option value="Middle East">Middle East</option>

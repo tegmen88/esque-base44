@@ -1,5 +1,6 @@
 const parisRadial = {
     title: "Paris Radial",
+    city: "Paris",
     location: "Paris, France",
     year: "2024",
 
