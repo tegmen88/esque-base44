@@ -41,7 +41,7 @@ export default function Bibliothesque() {
 
             <div className="max-w-6xl mx-auto px-6">
 
-                <h1 className="text-5xl font-serif mb-12">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-12">
                     Bibliothésque
                 </h1>
 

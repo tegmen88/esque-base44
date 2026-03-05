@@ -84,12 +84,11 @@ export default function Navbar() {
                     >
                         ×
                     </button>
-
-                    <a href="/architectesque" onClick={() => setOpen(false)}>
-                        Architectésque
-                    </a>
                     <a href="/photogenesque" onClick={() => setOpen(false)}>
                         Photogénésque
+                    </a>
+                    <a href="/architectesque" onClick={() => setOpen(false)}>
+                        Architectésque
                     </a>
                     <a href="/bibliothesque" onClick={() => setOpen(false)}>
                         Bibliothésque

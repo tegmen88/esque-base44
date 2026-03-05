@@ -76,19 +76,19 @@ export default function Navigation() {
                     </button>
 
                     <NavLink
-                        to="/architectesque"
-                        onClick={() => setOpen(false)}
-                        className="transition hover:opacity-60"
-                    >
-                        Architectésque
-                    </NavLink>
-
-                    <NavLink
                         to="/photogenesque"
                         onClick={() => setOpen(false)}
                         className="transition hover:opacity-60"
                     >
                         Photogénésque
+                    </NavLink>
+
+                    <NavLink
+                        to="/architectesque"
+                        onClick={() => setOpen(false)}
+                        className="transition hover:opacity-60"
+                    >
+                        Architectésque
                     </NavLink>
 
                     <NavLink
