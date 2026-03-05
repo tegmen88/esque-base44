@@ -4,77 +4,100 @@ export const editions = [
         title: "Aegeanésque",
         slug: "aegeanesque",
         cover: "/images/books/aegean.jpg",
-        pdf: "/pdf/aegeanesque.pdf"
+        pdf: "/pdf/aegeanesque.pdf",
+        region: "Europe",
+        year: 2023
+
     },
 
     {
         title: "Anatolianésque",
         slug: "anatolianesque",
         cover: "/images/books/anatolia.jpg",
-        pdf: "/pdf/anatolianesque.pdf"
+        pdf: "/pdf/anatolianesque.pdf",
+        region: "Asia",
+        year: 2024
     },
 
     {
         title: "Arabésque",
         slug: "arabesque",
         cover: "/images/books/arab.jpg",
-        pdf: "/pdf/arabesque.pdf"
+        pdf: "/pdf/arabesque.pdf",
+        region: "Middle East",
+        year: 2024
     },
 
     {
         title: "Balkanésque",
         slug: "balkanesque",
         cover: "/images/books/balkan.jpg",
-        pdf: "/pdf/balkanesque.pdf"
+        pdf: "/pdf/balkanesque.pdf",
+        region: "Europe",
+        year: 2013
     },
 
     {
         title: "Chinésque",
         slug: "chinesque",
         cover: "/images/books/china.jpg",
-        pdf: "/pdf/chinesque.pdf"
+        pdf: "/pdf/chinesque.pdf",
+        region: "Asia",
+        year: 2020
     },
 
     {
         title: "Françésque",
         slug: "francesque",
         cover: "/images/books/france.jpg",
-        pdf: "/pdf/francesque.pdf"
+        pdf: "/pdf/francesque.pdf",
+        region: "Europe",
+        year: 2026
     },
 
     {
         title: "Italiésque",
         slug: "italiesque",
         cover: "/images/books/italy.jpg",
-        pdf: "/pdf/italiesque.pdf"
+        pdf: "/pdf/italiesque.pdf",
+        region: "Europe",
+        year: 2023
     },
 
     {
         title: "Japanésque",
         slug: "japanesque",
         cover: "/images/books/japan.jpg",
-        pdf: "https://cdn.esque.com/editions/japanesque.pdf"
+        pdf: "https://cdn.esque.com/editions/japanesque.pdf",
+        region: "Asia",
+        year: 2024
     },
 
     {
         title: "Scandinaviésque",
         slug: "scandinavesque",
         cover: "/images/books/scandinavia.jpg",
-        pdf: "/pdf/scandinavesque.pdf"
+        pdf: "/pdf/scandinavesque.pdf",
+        region: "Europe",
+        year: 2010
     },
 
     {
         title: "Spaniésque",
         slug: "spaniesque",
         cover: "/images/books/spain.jpg",
-        pdf: "/pdf/spaniesque.pdf"
+        pdf: "/pdf/spaniesque.pdf",
+        region: "Europe",
+        year: 2014
     },
 
     {
         title: "Taiwanésque",
         slug: "taiwanesque",
         cover: "/images/books/taiwan.jpg",
-        pdf: "/pdf/taiwanesque.pdf"
+        pdf: "/pdf/taiwanesque.pdf",
+        region: "Asia",
+        year: 2023
     }
 
 ]
