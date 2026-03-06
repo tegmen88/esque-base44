@@ -42,7 +42,7 @@ export default function SearchOverlay({ open, onClose, onSearch }: Props) {
     }
 
     return (
-        <div className="fixed inset-0 bg-[#DBDED5] flex items-start justify-center pt-32 px-6 z-50">
+        <div className="fixed inset-0 bg-[#DBDED5] flex items-start justify-center pt-24 px-6 z-50">
 
             <button
                 onClick={onClose}
