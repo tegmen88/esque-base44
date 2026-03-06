@@ -37,7 +37,10 @@ export default function NavigationA() {
 
                     {/* Search icon */}
                     <button
-                        onClick={() => setSearchOpen(true)}
+                        onClick={() => {
+                            setOpen(false)
+                            setSearchOpen(true)
+                        }}
                         aria-label="Search"
                         className="hover:opacity-60"
                     >

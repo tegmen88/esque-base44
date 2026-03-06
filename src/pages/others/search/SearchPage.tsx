@@ -21,7 +21,7 @@ export default function SearchPage() {
     const editions = results.filter(r => r.type === "edition")
 
     return (
-        <div className="max-w-4xl mx-auto px-6 py-24">
+        <div className="max-w-3xl mx-auto px-6 py-16 md:py-24">
 
             <h1 className="text-3xl mb-12">
                 Results for "{query}"

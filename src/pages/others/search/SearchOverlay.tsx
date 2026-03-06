@@ -63,6 +63,16 @@ export default function SearchOverlay({ open, onClose, onSearch }: Props) {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     className="w-full border-b border-black/30 bg-transparent py-3 text-xl md:text-2xl focus:outline-none"
+/*                    onChange={(e) => {
+
+                        const value = e.target.value
+                        setQuery(value)
+
+                        if(value.trim().length > 1){
+                            onSearch(value)
+                        }
+
+                    }}*/
                 />
 
             </form>
