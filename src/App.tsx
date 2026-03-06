@@ -1,22 +1,30 @@
 import { Routes, Route } from "react-router-dom";
 import Layout from "./layout/Layout";
 
+import NavigationA from "./components/NavigationA";
+
+import HomeE from "./pages/home/HomeE";
+
 import Photogenesque from "./pages/Photogenesque";
+import PhotogenesqueCountry from "./pages/PhotogenesqueCountry";
+
 import Architectesque from "./pages/Architectesque";
-import Bibliothesque from "./pages/Bibliothesque";
-import PhotogenesqueCountry from "./pages/PhotogenesqueCountry.tsx";
-import Navigation from "./components/Navigation.tsx";
-import HomeE from "./pages/home/HomeE.tsx";
 import ArchitectDetail from "./pages/ArchitectDetail";
-import EditionDetail from "./pages/EditionDetail.tsx";
-import Footer from "./pages/others/Footer.tsx";
-import About from "./pages/others/About.tsx";
-import ContactA from "./pages/others/ContactA.tsx";
+
+import Bibliothesque from "./pages/Bibliothesque";
+import EditionDetail from "./pages/EditionDetail";
+
+import SearchPage from "./pages/others/search/SearchPage";
+
+import About from "./pages/others/About";
+import ContactA from "./pages/others/ContactA";
+import Footer from "./pages/others/Footer";
 
 export default function App() {
+
     return (
         <Layout>
-            <Navigation />
+            <NavigationA />
             <Routes>
                 <Route path="/" element={<HomeE />} />
 
@@ -29,10 +37,15 @@ export default function App() {
                 <Route path="/bibliothesque" element={<Bibliothesque />} />
                 <Route path="/bibliothesque/:edition" element={<EditionDetail />} />
 
+                <Route path="/search" element={<SearchPage />} />
+
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<ContactA />} />
+
             </Routes>
+
             <Footer />
+
         </Layout>
-    );
+    )
 }
