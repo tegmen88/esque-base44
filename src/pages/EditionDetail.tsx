@@ -47,16 +47,16 @@ export default function EditionDetail() {
     const pageWidth = containerWidth < 900
         ? containerWidth * 0.9
         : (containerWidth * 0.9) / 2
-
+    const isMobile = containerWidth < 768
 
     /* ---------------- navigation ---------------- */
 
     function nextPage() {
-        setPage(p => Math.min(p + 2, numPages))
+        setPage(p => Math.min(p + (isMobile ? 1 : 2), numPages))
     }
 
     function prevPage() {
-        setPage(p => Math.max(p - 2, 1))
+        setPage(p => Math.max(p - (isMobile ? 1 : 2), 1))
     }
 
 
@@ -177,7 +177,7 @@ export default function EditionDetail() {
 
                     {/* BOOK */}
 
-                    <div className="bg-white shadow-2xl p-6 transition-all duration-300">
+                    <div className="bg-white shadow-2xl p-2 md:p-6 transition-all duration-300">
 
                         <Document
                             file={file}
@@ -228,7 +228,7 @@ export default function EditionDetail() {
 
                             )}*/}
 
-                            <div className="flex items-center">
+{/*                            <div className="flex items-center">
 
                                 <Page
                                     pageNumber={page}
@@ -250,7 +250,52 @@ export default function EditionDetail() {
 
                                 )}
 
-                            </div>
+                            </div>*/}
+
+                            {isMobile ? (
+
+                                /* MOBILE — single page */
+
+                                <div className="flex justify-center">
+
+                                    <Page
+                                        pageNumber={page}
+                                        width={containerWidth * 0.9}
+                                        scale={zoom}
+                                        onClick={nextPage}
+                                    />
+
+                                </div>
+
+                            ) : (
+
+                                /* DESKTOP — double page */
+
+                                <div className="flex items-center">
+
+                                    <Page
+                                        pageNumber={page}
+                                        width={pageWidth}
+                                        scale={zoom}
+                                        onClick={prevPage}
+                                    />
+
+                                    <div className="w-8 bg-gradient-to-r from-black/10 to-transparent" />
+
+                                    {page + 1 <= numPages && (
+
+                                        <Page
+                                            pageNumber={page + 1}
+                                            width={pageWidth}
+                                            scale={zoom}
+                                            onClick={nextPage}
+                                        />
+
+                                    )}
+
+                                </div>
+
+                            )}
 
                         </Document>
 
