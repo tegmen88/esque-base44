@@ -1,3 +1,5 @@
+import Button from "./Button";
+
 export default function ContactA() {
 
     return (
@@ -44,12 +46,14 @@ export default function ContactA() {
                         className="w-full border-b border-black/30 py-3 focus:outline-none resize-none"
                     />
 
-                    <button
+{/*                    <button
                         type="submit"
                         className="border border-black px-6 py-3 hover:bg-black hover:text-white transition"
                     >
                         Send message
-                    </button>
+                    </button>*/}
+
+                    <Button type={"submit"}>Send Message</Button>
 
                 </form>
 
