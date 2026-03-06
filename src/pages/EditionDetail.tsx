@@ -169,7 +169,7 @@ export default function EditionDetail() {
 
                     <button
                         onClick={prevPage}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 text-3xl opacity-40 hover:opacity-100 transition"
+                        className="absolute left-4 top-1/2 -translate-y-1/2 text-3xl opacity-40 hover:opacity-100 transition z-10"
                     >
                         ←
                     </button>
@@ -306,7 +306,7 @@ export default function EditionDetail() {
 
                     <button
                         onClick={nextPage}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-3xl opacity-40 hover:opacity-100 transition"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-3xl opacity-40 hover:opacity-100 transition z-10"
                     >
                         →
                     </button>
