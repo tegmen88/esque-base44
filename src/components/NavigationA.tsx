@@ -10,6 +10,25 @@ export default function NavigationA() {
 
     const navigate = useNavigate();
 
+/*    useEffect(() => {
+
+        function handleKey(e: KeyboardEvent){
+
+            if(e.key === "/"){
+
+                e.preventDefault()
+                setSearchOpen(true)
+
+            }
+
+        }
+
+        window.addEventListener("keydown", handleKey)
+
+        return () => window.removeEventListener("keydown", handleKey)
+
+    }, [])*/
+
     return (
         <nav className="py-8">
 

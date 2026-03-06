@@ -24,6 +24,18 @@ export default function SearchOverlay({ open, onClose, onSearch }: Props) {
 
     }, [onClose])
 
+/*    useEffect(() => {
+        if (open) {
+            document.body.style.overflow = "hidden"
+        } else {
+            document.body.style.overflow = "auto"
+        }
+
+        return () => {
+            document.body.style.overflow = "auto"
+        }
+    }, [open])*/
+
     if (!open) return null
 
     function handleSubmit(e: React.FormEvent) {
