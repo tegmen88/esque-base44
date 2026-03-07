@@ -112,7 +112,7 @@ export default function Architectesque() {
 
                             </div>
 
-                            <h2 className="mt-4 font-serif text-xl">
+                            <h2 className="architeqesque mt-4 font-serif text-xl">
                                 {project.title}
                             </h2>
 

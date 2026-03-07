@@ -106,7 +106,7 @@ export default function Bibliothesque() {
 
                             </div>
 
-                            <h2 className="mt-4 font-serif text-lg">
+                            <h2 className="cards mt-4 font-serif text-lg">
                                 {edition.title}
                             </h2>
 

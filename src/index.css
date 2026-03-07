@@ -27,6 +27,22 @@ h2 {
     margin-bottom: 1rem;
 }
 
+h3 {
+    font-family: "GFS Didot", serif;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+}
+
+.cards {
+    font-family: "GFS Didot", serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    margin-top: 0.8rem;
+}
+
 p, .hero{
     font-family: "Spectral", serif;
     max-width: 34rem;
@@ -38,7 +54,6 @@ p, .hero{
 .nav, .footer {
     font-family: Georgia, serif;
     letter-spacing: 0.06em;
-
 }
 
 .copywright {
@@ -50,6 +65,11 @@ p, .hero{
     letter-spacing: 0.35em;
     font-size: 0.75rem;
     margin-bottom: 1.2rem;
+}
+
+button {
+    font-family: Georgia, serif;
+    letter-spacing: 0.12em;
 }
 
 @keyframes fadeIn {

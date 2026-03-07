@@ -104,7 +104,7 @@ export default function Photogenesque() {
                             className="group"
                         >
 
-                            <div className="aspect-[3/4] overflow-hidden">
+                            <div className="aspect-3/4 overflow-hidden">
 
                                 <img
                                     src={country.cover}
@@ -114,7 +114,7 @@ export default function Photogenesque() {
 
                             </div>
 
-                            <h2 className="mt-4 text-lg">
+                            <h2 className="cards mt-4 text-lg">
                                 {country.name}
                             </h2>
 
