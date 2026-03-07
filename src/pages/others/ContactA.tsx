@@ -22,38 +22,99 @@ export default function ContactA() {
                     className="space-y-10"
                 >
 
-                    <input
-                        type="text"
-                        name="name"
-                        placeholder="Name"
-                        required
-                        className="w-full border-b border-black/30 py-3 focus:outline-none"
-                    />
+                    {/* NAME */}
 
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="Email"
-                        required
-                        className="w-full border-b border-black/30 py-3 focus:outline-none"
-                    />
+                    <div className="relative">
 
-                    <textarea
-                        name="message"
-                        rows={6}
-                        placeholder="Message"
-                        required
-                        className="w-full border-b border-black/30 py-3 focus:outline-none resize-none"
-                    />
+                        <input
+                            type="text"
+                            name="name"
+                            required
+                            placeholder=" "
+                            className="peer w-full border-b border-black/30 py-3 focus:outline-none"
+                        />
 
-{/*                    <button
-                        type="submit"
-                        className="border border-black px-6 py-3 hover:bg-black hover:text-white transition"
-                    >
-                        Send message
-                    </button>*/}
+                        <label
+                            className="
+                              absolute left-0 top-3 text-black/60
+                              transition-all duration-200
+                              peer-placeholder-shown:top-3
+                              peer-placeholder-shown:text-base
+                              peer-focus:-top-3
+                              peer-focus:text-sm
+                              peer-not-placeholder-shown:-top-3
+                              peer-not-placeholder-shown:text-sm
+                              "
+                        >
+                            Name
+                        </label>
 
-                    <Button type={"submit"}>Send Message</Button>
+                    </div>
+
+
+                    {/* EMAIL */}
+
+                    <div className="relative">
+
+                        <input
+                            type="email"
+                            name="email"
+                            required
+                            placeholder=" "
+                            className="peer w-full border-b border-black/30 py-3 focus:outline-none"
+                        />
+
+                        <label
+                            className="
+                                  absolute left-0 top-3 text-black/60
+                                  transition-all duration-200
+                                  peer-placeholder-shown:top-3
+                                  peer-placeholder-shown:text-base
+                                  peer-focus:-top-3
+                                  peer-focus:text-sm
+                                  peer-not-placeholder-shown:-top-3
+                                  peer-not-placeholder-shown:text-sm
+                                  "
+                        >
+                            Email
+                        </label>
+
+                    </div>
+
+
+                    {/* MESSAGE */}
+
+                    <div className="relative">
+
+            <textarea
+                name="message"
+                rows={6}
+                required
+                placeholder=" "
+                className="peer w-full border-b border-black/30 py-3 resize-none focus:outline-none"
+            />
+
+                        <label
+                            className="
+                                  absolute left-0 top-3 text-black/60
+                                  transition-all duration-200
+                                  peer-placeholder-shown:top-3
+                                  peer-placeholder-shown:text-base
+                                  peer-focus:-top-3
+                                  peer-focus:text-sm
+                                  peer-not-placeholder-shown:-top-3
+                                  peer-not-placeholder-shown:text-sm
+                                  "
+                        >
+                            Message
+                        </label>
+
+                    </div>
+
+
+                    <Button type="submit">
+                        Send Message
+                    </Button>
 
                 </form>
 

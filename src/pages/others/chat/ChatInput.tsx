@@ -34,7 +34,7 @@ export default function ChatInput({onSend}:Props){
 
             <button
                 onClick={send}
-                className="px-3 text-sm border"
+                className="px-3 text-sm border hover:bg-black hover:text-white transition"
             >
                 Send
             </button>
