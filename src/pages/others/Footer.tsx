@@ -11,7 +11,7 @@ export default function Footer() {
 
                 {/* LINKS */}
 
-                <div className="flex flex-wrap gap-5 md:gap-6 text-sm md:text-base font-serif mb-8">
+                <div className="footer flex flex-wrap gap-5 md:gap-6 text-sm md:text-base font-serif mb-8">
 
                     <Link
                         to="/about"
@@ -43,11 +43,11 @@ export default function Footer() {
 
                 <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-2 text-xs md:text-sm text-black/40">
 
-                    <p>
+                    <p className="copywright">
                         © {new Date().getFullYear()} Ésque
                     </p>
 
-                    <p className="hidden md:block">
+                    <p className="copywright hidden md:block">
                         Independent photographic journal
                     </p>
 

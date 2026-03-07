@@ -6,7 +6,7 @@ export default function HomeE() {
 
                 {/* Text */}
                 <div>
-                    <div className="mb-6 text-xs tracking-[0.4em] uppercase text-black/60">
+                    <div className="issue mb-6 text-xs tracking-[0.4em] uppercase text-black/60">
                         Issue I
                     </div>
 
@@ -14,7 +14,7 @@ export default function HomeE() {
                         The Ésque Trilogy
                     </h1>
 
-                    <p className="text-lg text-black/70 mb-10">
+                    <p className="hero text-lg text-black/70 mb-10">
                         A vision to document the world through moment,
                         structure, and narrative.
                     </p>

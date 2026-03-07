@@ -35,7 +35,8 @@ export default function NavigationA() {
             <div className="flex items-center justify-between">
 
                 {/* Logo */}
-                <Link to="/" className="text-2xl tracking-[0.06em]">
+                <Link to="/" className="text-2xl tracking-[0.06em]"
+                >
                     Ésque
                 </Link>
 

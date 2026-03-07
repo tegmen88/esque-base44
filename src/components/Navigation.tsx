@@ -9,12 +9,12 @@ export default function Navigation() {
             <div className="flex items-center justify-between">
 
                 {/* Logo */}
-                <Link to="/" className="text-2xl tracking-[0.06em]">
+                <Link to="/" className="logo text-2xl tracking-[0.06em]">
                     Ésque
                 </Link>
 
                 {/* Desktop nav */}
-                <div className="hidden md:flex items-center gap-8 text-lg">
+                <div className="nav hidden md:flex items-center gap-8 text-lg">
 
                     <NavLink
                         to="/photogenesque"

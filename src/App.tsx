@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import {Routes, Route} from "react-router-dom";
 import Layout from "./layout/Layout";
 
 import Navigation from "./components/Navigation";
@@ -47,7 +47,6 @@ export default function App() {
 
             <Footer />
             <ChatWidget />
-
         </Layout>
     )
 }
