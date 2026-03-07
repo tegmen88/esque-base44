@@ -21,7 +21,7 @@ export default function HomeE() {
                 </div>
 
                 {/* Overlapping images */}
-                <div className="relative h-[650px]">
+                <div className="relative h-162.5">
 
                     <img
                         src="../../../public/images/arch/pexels-photo-911738.jpeg"

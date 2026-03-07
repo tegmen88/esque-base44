@@ -115,7 +115,7 @@ export default function About() {
                     <p className="text-base sm:text-lg leading-relaxed text-black/80">
                         The project's digital library where photography and writing merge
                         into curated editorial editions. Each publication forms a dialogue
-                        between architecture, geography, and cultural memory.
+                        between architecture, geography, spatial and cultural memory.
                     </p>
 
                 </div>
