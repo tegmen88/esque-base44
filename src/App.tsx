@@ -19,6 +19,7 @@ import SearchPage from "./pages/others/search/SearchPage";
 import About from "./pages/others/About";
 import ContactA from "./pages/others/ContactA";
 import Footer from "./pages/others/Footer";
+import ChatWidget from "./pages/others/chat/ChatWidget.tsx";
 
 export default function App() {
 
@@ -45,6 +46,7 @@ export default function App() {
             </Routes>
 
             <Footer />
+            <ChatWidget />
 
         </Layout>
     )

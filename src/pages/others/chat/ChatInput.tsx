@@ -1,0 +1,46 @@
+import { useState } from "react"
+
+type Props={
+    onSend:(text:string)=>void
+}
+
+export default function ChatInput({onSend}:Props){
+
+    const [value,setValue]=useState("")
+
+    function send(){
+
+        const text=value.trim()
+
+        if(!text)return
+
+        onSend(text)
+
+        setValue("")
+
+    }
+
+    return(
+
+        <div className="border-t p-3 flex gap-2">
+
+            <input
+                value={value}
+                onChange={e=>setValue(e.target.value)}
+                onKeyDown={e=>e.key==="Enter" && send()}
+                placeholder="Type a question..."
+                className="flex-1 border px-2 py-1 text-sm focus:outline-none"
+            />
+
+            <button
+                onClick={send}
+                className="px-3 text-sm border"
+            >
+                Send
+            </button>
+
+        </div>
+
+    )
+
+}
