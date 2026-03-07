@@ -54,6 +54,7 @@ p, .hero{
 .nav, .footer {
     font-family: Georgia, serif;
     letter-spacing: 0.06em;
+    /*text-transform: uppercase;*/
 }
 
 .copywright {
@@ -82,6 +83,26 @@ button {
         transform: scale(1);
     }
 }
+
+/* Photogénésque - Light feeling */
+.section-photo h2 {
+    font-family: 'GFS Didot', serif;
+    font-weight: 300; /* Om tillgängligt, annars smalare styling */
+    text-transform: lowercase; /* För att förstärka det flyktiga [cite: 4] */
+}
+
+/* Architectésque - Structured feeling */
+.section-archi h2 {
+    font-family: 'GFS Didot', serif;
+    font-weight: 400; /* Regular [cite: 7] */
+}
+
+/* Bibliothésque - Bold/Narrative */
+.section-biblio h2 {
+    font-family: 'GFS Didot', serif;
+    font-weight: 700; /* Bold [cite: 9] */
+}
+
 
 .animate-fadeIn {
     animation: fadeIn 0.3s ease-out;
