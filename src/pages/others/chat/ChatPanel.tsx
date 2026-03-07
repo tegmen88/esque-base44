@@ -1,22 +1,22 @@
-import { useState } from "react"
+import type { Message } from "../../../types/chat"
 import ChatMessages from "./ChatMessages"
 import ChatInput from "./ChatInput"
 import ChatSuggestions from "./ChatSuggestions"
-import type {Message} from "../../../types/chat.ts";
-import {searchJournal} from "../../../logic/searchEngine.ts";
+import { searchJournal } from "../../../logic/searchEngine"
 
 type Props = {
+    messages: Message[]
+    setMessages: React.Dispatch<React.SetStateAction<Message[]>>
+    onMinimize: () => void
     onClose: () => void
 }
 
-export default function ChatPanel({ onClose }: Props){
-
-    const [messages,setMessages] = useState<Message[]>([
-        {
-            role:"bot",
-            text:"Ask the Journal. Try architecture in berlin."
-        }
-    ])
+export default function ChatPanel({
+                                      messages,
+                                      setMessages,
+                                      onMinimize,
+                                      onClose
+                                  }: Props){
 
     function handleUserMessage(text:string){
 
@@ -42,20 +42,35 @@ export default function ChatPanel({ onClose }: Props){
 
                 Ask the Journal
 
-                <button
-                    onClick={onClose}
-                    className="opacity-60 hover:opacity-100"
-                >
-                    ×
-                </button>
+                <div className="flex gap-3">
+
+                    {/* minimera */}
+
+                    <button
+                        onClick={onMinimize}
+                        className="opacity-60 hover:opacity-100"
+                    >
+                        —
+                    </button>
+
+                    {/* stäng */}
+
+                    <button
+                        onClick={onClose}
+                        className="opacity-60 hover:opacity-100"
+                    >
+                        ×
+                    </button>
+
+                </div>
 
             </div>
 
-            <ChatMessages messages={messages}/>
+            <ChatMessages messages={messages} />
 
-            <ChatSuggestions onSelect={handleUserMessage}/>
+            <ChatSuggestions onSelect={handleUserMessage} />
 
-            <ChatInput onSend={handleUserMessage}/>
+            <ChatInput onSend={handleUserMessage} />
 
         </div>
 
