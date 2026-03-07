@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Layout from "./layout/Layout";
 
-import NavigationA from "./components/NavigationA";
+import Navigation from "./components/Navigation";
 
 import HomeE from "./pages/home/HomeE";
 
@@ -25,7 +25,7 @@ export default function App() {
 
     return (
         <Layout>
-            <NavigationA />
+            <Navigation />
             <Routes>
                 <Route path="/" element={<HomeE />} />
 
