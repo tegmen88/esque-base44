@@ -44,6 +44,7 @@ export default function ContactA() {
                               peer-focus:text-sm
                               peer-not-placeholder-shown:-top-3
                               peer-not-placeholder-shown:text-sm
+                              pointer-events-none
                               "
                         >
                             Name
@@ -74,6 +75,7 @@ export default function ContactA() {
                                   peer-focus:text-sm
                                   peer-not-placeholder-shown:-top-3
                                   peer-not-placeholder-shown:text-sm
+                                  pointer-events-none
                                   "
                         >
                             Email
@@ -104,6 +106,7 @@ export default function ContactA() {
                                   peer-focus:text-sm
                                   peer-not-placeholder-shown:-top-3
                                   peer-not-placeholder-shown:text-sm
+                                  pointer-events-none
                                   "
                         >
                             Message
