@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">esque</string>
+    <string name="title_activity_main">esque</string>
+    <string name="package_name">com.esque.app</string>
+    <string name="custom_url_scheme">com.esque.app</string>
+</resources>
