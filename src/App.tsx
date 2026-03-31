@@ -3,7 +3,7 @@ import Layout from "./layout/Layout";
 
 import Navigation from "./components/Navigation";
 
-import HomeE from "./pages/home/HomeE";
+import HomeG from "./pages/home/HomeG";
 
 import Photogenesque from "./pages/Photogenesque";
 import PhotogenesqueCountry from "./pages/PhotogenesqueCountry";
@@ -27,7 +27,7 @@ export default function App() {
         <Layout>
             <Navigation />
             <Routes>
-                <Route path="/" element={<HomeE />} />
+                <Route path="/" element={<HomeG />} />
 
                 <Route path="/photogenesque" element={<Photogenesque />} />
                 <Route path="/photogenesque/:country" element={<PhotogenesqueCountry />} />
