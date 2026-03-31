@@ -3,17 +3,16 @@ export const editions = [
     {
         title: "Aegeanésque",
         slug: "aegeanesque",
-        cover: "/images/books/aegean.jpg",
+        cover: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800",
         pdf: "/pdf/aegeanesque.pdf",
         region: "Europe",
         year: 2023
-
     },
 
     {
         title: "Anatolianésque",
         slug: "anatolianesque",
-        cover: "/images/books/anatolia.jpg",
+        cover: "https://images.unsplash.com/photo-1544989164-31dc3c645987?q=80&w=800",
         pdf: "/pdf/anatolianesque.pdf",
         region: "Asia",
         year: 2024
@@ -22,7 +21,7 @@ export const editions = [
     {
         title: "Arabésque",
         slug: "arabesque",
-        cover: "/images/books/arab.jpg",
+        cover: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=800",
         pdf: "/pdf/arabesque.pdf",
         region: "Middle East",
         year: 2024
@@ -31,7 +30,7 @@ export const editions = [
     {
         title: "Balkanésque",
         slug: "balkanesque",
-        cover: "/images/books/balkan.jpg",
+        cover: "https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=800",
         pdf: "/pdf/balkanesque.pdf",
         region: "Europe",
         year: 2013
@@ -40,7 +39,7 @@ export const editions = [
     {
         title: "Chinésque",
         slug: "chinesque",
-        cover: "/images/books/china.jpg",
+        cover: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=800",
         pdf: "/pdf/chinesque.pdf",
         region: "Asia",
         year: 2020
@@ -49,7 +48,7 @@ export const editions = [
     {
         title: "Françésque",
         slug: "francesque",
-        cover: "/images/books/france.jpg",
+        cover: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=800",
         pdf: "/pdf/francesque.pdf",
         region: "Europe",
         year: 2026
@@ -58,7 +57,7 @@ export const editions = [
     {
         title: "Italiésque",
         slug: "italiesque",
-        cover: "/images/books/italy.jpg",
+        cover: "https://images.unsplash.com/photo-1529260830199-42c24126f198?q=80&w=800",
         pdf: "/pdf/italiesque.pdf",
         region: "Europe",
         year: 2023
@@ -67,7 +66,7 @@ export const editions = [
     {
         title: "Japanésque",
         slug: "japanesque",
-        cover: "/images/books/japan.jpg",
+        cover: "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=800",
         pdf: "https://cdn.esque.com/editions/japanesque.pdf",
         region: "Asia",
         year: 2024
@@ -76,7 +75,7 @@ export const editions = [
     {
         title: "Maltésque",
         slug: "maltesque",
-        cover: "/images/books/malta.jpg",
+        cover: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?q=80&w=800",
         pdf: "https://cdn.esque.com/editions/maltesque.pdf",
         region: "Europe",
         year: 2022
@@ -85,7 +84,7 @@ export const editions = [
     {
         title: "North Americanésque",
         slug: "northamericanesque",
-        cover: "/images/books/northamericanesque.jpg",
+        cover: "https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=800",
         pdf: "/pdf/northamericanesque.pdf",
         region: "Americas",
         year: 2024
@@ -94,7 +93,7 @@ export const editions = [
     {
         title: "South Americanésque",
         slug: "southamericanesque",
-        cover: "/images/books/southamericanesque.jpg",
+        cover: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=800",
         pdf: "/pdf/southamericanesque.pdf",
         region: "Americas",
         year: 2004
@@ -103,7 +102,7 @@ export const editions = [
     {
         title: "Scandinaviésque",
         slug: "scandinavesque",
-        cover: "/images/books/scandinavia.jpg",
+        cover: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800",
         pdf: "/pdf/scandinavesque.pdf",
         region: "Europe",
         year: 2010
@@ -112,7 +111,7 @@ export const editions = [
     {
         title: "Spaniésque",
         slug: "spaniesque",
-        cover: "/images/books/spain.jpg",
+        cover: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=800",
         pdf: "/pdf/spaniesque.pdf",
         region: "Europe",
         year: 2014
@@ -121,7 +120,7 @@ export const editions = [
     {
         title: "Taiwanésque",
         slug: "taiwanesque",
-        cover: "/images/books/taiwan.jpg",
+        cover: "https://images.unsplash.com/photo-1519885277449-12eee5564d1a?q=80&w=800",
         pdf: "/pdf/taiwanesque.pdf",
         region: "Asia",
         year: 2023

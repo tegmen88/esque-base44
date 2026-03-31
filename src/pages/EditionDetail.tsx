@@ -102,9 +102,9 @@ export default function EditionDetail() {
 
             <div className="max-w-6xl mx-auto text-center">
 
-                <h1 className="text-5xl font-serif mb-20">
+{/*                <h1 className="text-5xl font-serif mb-20">
                     {data.title}
-                </h1>
+                </h1>*/}
 
                 {/* READER */}
                 <div

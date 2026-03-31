@@ -1,5 +1,5 @@
 import {editions} from "./bibliothequeEditions.ts";
-import {countries} from "./countries.ts";
+import {photogenesqueCountries} from "./photogenesqueCountries.ts";
 import {architectProjects} from "./architectProjects.ts";
 
 
@@ -12,7 +12,7 @@ export const searchItems = [
         region: e.region
     })),
 
-    ...countries.map(c => ({
+    ...photogenesqueCountries.map(c => ({
         type: "country",
         title: c.name,
         slug: c.slug,

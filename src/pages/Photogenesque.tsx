@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom"
-import { countries } from "../ts/countries"
+import { photogenesqueCountries } from "../ts/photogenesqueCountries.ts"
 import { useState } from "react"
 
 export default function Photogenesque() {
 
     const [region, setRegion] = useState("All")
 
-    const filtered = countries.filter(country => {
+    const filtered = photogenesqueCountries.filter(country => {
         if (region === "All") return true
         return country.region === region
     })
