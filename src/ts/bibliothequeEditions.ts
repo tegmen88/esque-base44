@@ -74,6 +74,15 @@ export const editions = [
     },
 
     {
+        title: "Maltésque",
+        slug: "maltesque",
+        cover: "/images/books/malta.jpg",
+        pdf: "https://cdn.esque.com/editions/maltesque.pdf",
+        region: "Europe",
+        year: 2022
+    },
+
+    {
         title: "North Americanésque",
         slug: "northamericanesque",
         cover: "/images/books/northamericanesque.jpg",

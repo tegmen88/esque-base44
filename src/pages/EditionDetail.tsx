@@ -26,10 +26,9 @@ export default function EditionDetail() {
 
     const file = useMemo(() => ({ url: data.pdf }), [data])
 
-    /* ---------------- resize observer (responsive scaling) ---------------- */
+    /* ---------------- responsive ---------------- */
 
     useEffect(() => {
-
         const resize = () => {
             if (containerRef.current) {
                 setContainerWidth(containerRef.current.offsetWidth)
@@ -37,17 +36,15 @@ export default function EditionDetail() {
         }
 
         resize()
-
         window.addEventListener("resize", resize)
-
         return () => window.removeEventListener("resize", resize)
-
     }, [])
 
-    const pageWidth = containerWidth < 900
+    const isMobile = containerWidth < 768
+
+    const pageWidth = isMobile
         ? containerWidth * 0.9
         : (containerWidth * 0.9) / 2
-    const isMobile = containerWidth < 768
 
     /* ---------------- navigation ---------------- */
 
@@ -59,31 +56,26 @@ export default function EditionDetail() {
         setPage(p => Math.max(p - (isMobile ? 1 : 2), 1))
     }
 
-
-    /* ---------------- keyboard navigation ---------------- */
+    /* ---------------- keyboard ---------------- */
 
     useEffect(() => {
 
         function handleKey(e: KeyboardEvent) {
 
             if (e.key === "ArrowRight") nextPage()
-
             if (e.key === "ArrowLeft") prevPage()
 
             if (e.key === "+") setZoom(z => Math.min(z + 0.1, 2))
-
             if (e.key === "-") setZoom(z => Math.max(z - 0.1, 0.5))
 
         }
 
         window.addEventListener("keydown", handleKey)
-
         return () => window.removeEventListener("keydown", handleKey)
 
-    }, [numPages])
+    }, [numPages, isMobile])
 
-
-    /* ---------------- swipe navigation ---------------- */
+    /* ---------------- swipe ---------------- */
 
     const touchStart = useRef<number | null>(null)
 
@@ -98,66 +90,23 @@ export default function EditionDetail() {
         const diff = e.changedTouches[0].clientX - touchStart.current
 
         if (diff > 50) prevPage()
-
         if (diff < -50) nextPage()
 
     }
 
-
-    /* ---------------- fullscreen ---------------- */
-
-    function toggleFullscreen() {
-
-        if (!containerRef.current) return
-
-        if (!document.fullscreenElement) {
-            containerRef.current.requestFullscreen()
-        } else {
-            document.exitFullscreen()
-        }
-
-    }
-
-
-    /* ---------------- zoom controls ---------------- */
-
-    function zoomIn() {
-        setZoom(z => Math.min(z + 0.1, 2))
-    }
-
-    function zoomOut() {
-        setZoom(z => Math.max(z - 0.1, 0.5))
-    }
-
+    /* ---------------- UI ---------------- */
 
     return (
 
-        <section className="bg-neutral-100 min-h-screen py-24">
+        <section className="bg-white min-h-screen py-24">
 
             <div className="max-w-6xl mx-auto text-center">
 
-                <h1 className="text-5xl font-serif mb-16">
+                <h1 className="text-5xl font-serif mb-20">
                     {data.title}
                 </h1>
 
-
-                {/* CONTROLS */}
-
-                <div className="flex justify-center gap-6 mb-8 text-sm">
-
-                    <button onClick={zoomOut}>−</button>
-
-                    <span>{Math.round(zoom * 100)}%</span>
-
-                    <button onClick={zoomIn}>+</button>
-
-                    <button onClick={toggleFullscreen}>⛶</button>
-
-                </div>
-
-
                 {/* READER */}
-
                 <div
                     ref={containerRef}
                     className="relative flex justify-center select-none"
@@ -165,19 +114,21 @@ export default function EditionDetail() {
                     onTouchEnd={handleTouchEnd}
                 >
 
-                    {/* LEFT ARROW */}
+                    {/* CLICK ZONES (Apple style navigation) */}
 
-                    <button
+                    <div
                         onClick={prevPage}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 text-3xl opacity-40 hover:opacity-100 transition z-10"
-                    >
-                        ←
-                    </button>
+                        className="absolute left-0 top-0 h-full w-1/3 z-10 cursor-pointer"
+                    />
 
+                    <div
+                        onClick={nextPage}
+                        className="absolute right-0 top-0 h-full w-1/3 z-10 cursor-pointer"
+                    />
 
                     {/* BOOK */}
 
-                    <div className="bg-white shadow-2xl p-2 md:p-6 transition-all duration-300">
+                    <div className="bg-white px-2 md:px-10 py-6 shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
 
                         <Document
                             file={file}
@@ -185,76 +136,9 @@ export default function EditionDetail() {
                             onLoadSuccess={(pdf) => setNumPages(pdf.numPages)}
                         >
 
-                            {/* FIRST PAGE CENTERED One page and double page*/}
-
-{/*                            {page === 1 && numPages > 1 ? (
-
-                                <div className="flex justify-center">
-
-                                    <Page
-                                        pageNumber={1}
-                                        width={pageWidth}
-                                        scale={zoom}
-                                        onClick={nextPage}
-                                    />
-
-                                </div>
-
-                            ) : (
-
-                                <div className="flex items-center">
-
-                                    <Page
-                                        pageNumber={page}
-                                        width={pageWidth}
-                                        scale={zoom}
-                                        onClick={prevPage}
-                                    />
-
-                                    <div className="w-8 bg-gradient-to-r from-black/10 to-transparent" />
-
-                                    {page + 1 <= numPages && (
-
-                                        <Page
-                                            pageNumber={page + 1}
-                                            width={pageWidth}
-                                            scale={zoom}
-                                            onClick={nextPage}
-                                        />
-
-                                    )}
-
-                                </div>
-
-                            )}*/}
-
-{/*                            <div className="flex items-center">
-
-                                <Page
-                                    pageNumber={page}
-                                    width={pageWidth}
-                                    scale={zoom}
-                                    onClick={prevPage}
-                                />
-
-                                <div className="w-8 bg-gradient-to-r from-black/10 to-transparent" />
-
-                                {page + 1 <= numPages && (
-
-                                    <Page
-                                        pageNumber={page + 1}
-                                        width={pageWidth}
-                                        scale={zoom}
-                                        onClick={nextPage}
-                                    />
-
-                                )}
-
-                            </div>*/}
-
                             {isMobile ? (
 
-                                /* MOBILE — single page */
+                                /* 📱 MOBILE */
 
                                 <div className="flex justify-center">
 
@@ -262,35 +146,28 @@ export default function EditionDetail() {
                                         pageNumber={page}
                                         width={containerWidth * 0.9}
                                         scale={zoom}
-                                        onClick={nextPage}
                                     />
 
                                 </div>
 
                             ) : (
 
-                                /* DESKTOP — double page */
+                                /* 💻 DESKTOP */
 
-                                <div className="flex items-center">
+                                <div className="flex items-center justify-center gap-2">
 
                                     <Page
                                         pageNumber={page}
                                         width={pageWidth}
                                         scale={zoom}
-                                        onClick={prevPage}
                                     />
 
-                                    <div className="w-8 bg-gradient-to-r from-black/10 to-transparent" />
-
                                     {page + 1 <= numPages && (
-
                                         <Page
                                             pageNumber={page + 1}
                                             width={pageWidth}
                                             scale={zoom}
-                                            onClick={nextPage}
                                         />
-
                                     )}
 
                                 </div>
@@ -301,24 +178,29 @@ export default function EditionDetail() {
 
                     </div>
 
+                </div>
 
-                    {/* RIGHT ARROW */}
+                {/* FOOTER */}
+
+                <div className="mt-12 flex items-center justify-center gap-8 text-sm">
+
+                    <button
+                        onClick={prevPage}
+                        className="opacity-50 hover:opacity-100 transition"
+                    >
+                        ←
+                    </button>
+
+                    <span className="tracking-widest text-xs opacity-60">
+            {page} / {numPages}
+          </span>
 
                     <button
                         onClick={nextPage}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-3xl opacity-40 hover:opacity-100 transition z-10"
+                        className="opacity-50 hover:opacity-100 transition"
                     >
                         →
                     </button>
-
-                </div>
-
-
-                {/* PAGE INDICATOR */}
-
-                <div className="mt-10 text-sm opacity-60">
-
-                    {page} / {numPages}
 
                 </div>
 
