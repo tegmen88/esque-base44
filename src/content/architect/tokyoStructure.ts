@@ -4,7 +4,7 @@ const tokyoStructure = {
     location: "Tokyo, Japan",
     year: "2024",
 
-    hero: "/images/tokyo/hero.jpg",
+    hero: "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?q=80&w=1200",
 
     intro:
         "Tokyo's architecture balances density and innovation, where structure becomes both infrastructure and aesthetic language.",
@@ -12,21 +12,21 @@ const tokyoStructure = {
     sections: [
         {
             type: "image-text",
-            image: "/images/tokyo/1.jpg",
+            image: "https://images.unsplash.com/photo-1505069446780-4ef442b5207f?q=80&w=1200",
             text: "Metabolist ideas still resonate in Tokyo’s layered architectural landscape."
         },
 
         {
             type: "full-image",
-            image: "/images/tokyo/2.jpg",
+            image: "https://images.unsplash.com/photo-1526481280691-3c469e1d1b8f?q=80&w=1200",
             caption: "Vertical density defining Tokyo's skyline."
         },
 
         {
             type: "two-images",
             images: [
-                "/images/tokyo/3.jpg",
-                "/images/tokyo/4.jpg"
+                "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1200",
+                "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=1200"
             ],
             caption: "Contrasts between traditional and futuristic structures."
         },

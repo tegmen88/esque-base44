@@ -3,7 +3,8 @@ const milanoGeometry = {
     city: "Milano",
     location: "Milano, Italy",
     year: "2024",
-    hero: "/images/milano/hero.jpg",
+
+    hero: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=1200",
 
     intro:
         "A study of rationalist architecture in Milan, where proportion, light and material balance create quiet architectural harmony.",
@@ -11,21 +12,21 @@ const milanoGeometry = {
     sections: [
         {
             type: "image-text",
-            image: "/images/milano/1.jpg",
+            image: "https://images.unsplash.com/photo-1529429617124-95b109e86bb8?q=80&w=1200",
             text: "Stone surfaces and linear compositions reveal a calm structural rhythm."
         },
 
         {
             type: "full-image",
-            image: "/images/milano/2.jpg",
+            image: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=1200",
             caption: "Geometry revealed through light and shadow."
         },
 
         {
             type: "two-images",
             images: [
-                "/images/milano/3.jpg",
-                "/images/milano/4.jpg"
+                "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200",
+                "https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1200"
             ],
             caption: "Material contrasts between stone and glass."
         },

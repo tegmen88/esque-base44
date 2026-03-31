@@ -5,22 +5,27 @@ export default function ArchitectDetail() {
 
     const { project } = useParams<{ project: string }>();
 
-    if (!project) return <div className="py-40 text-center">Project not found</div>;
+    if (!project) {
+        return <div className="py-40 text-center">Project not found</div>;
+    }
 
-    const data = architectProjects[project as keyof typeof architectProjects];
+    const data =
+        architectProjects[project as keyof typeof architectProjects];
 
-    if (!data) return <div className="py-40 text-center">Project not found</div>;
+    if (!data) {
+        return <div className="py-40 text-center">Project not found</div>;
+    }
 
     return (
         <article className="bg-white">
 
-            {/* TOP SECTION (AMAN STYLE) */}
+            {/* TOP SECTION */}
             <div className="max-w-7xl mx-auto px-6 py-24">
 
-                {/* TOP GRID */}
+                {/* HEADER GRID */}
                 <div className="grid grid-cols-12 gap-8 items-start mb-20">
 
-                    {/* LEFT TITLE */}
+                    {/* LEFT */}
                     <div className="col-span-12 md:col-span-6">
 
                         <p className="text-xs tracking-[0.3em] mb-4 text-black/50">
@@ -37,10 +42,10 @@ export default function ArchitectDetail() {
 
                     </div>
 
-                    {/* RIGHT TEXT */}
+                    {/* RIGHT */}
                     <div className="col-span-12 md:col-span-5 md:col-start-8">
 
-                        <p className="text-base leading-relaxed text-black/70">
+                        <p className="text-base leading-relaxed text-black/70 max-w-md">
                             {data.intro}
                         </p>
 
@@ -51,24 +56,26 @@ export default function ArchitectDetail() {
                 {/* IMAGE GRID */}
                 <div className="grid grid-cols-12 gap-8">
 
-                    {/* LARGE IMAGE */}
-                    <div className="col-span-12 md:col-span-8">
+                    {/* BIG IMAGE */}
+                    <div className="col-span-12 md:col-span-9">
 
                         <img
-                            src={data.hero}
-                            className="w-full h-full object-cover"
+                            src={data.hero || "https://via.placeholder.com/1200x800"}
                             alt={data.title}
+                            className="w-full h-full object-cover"
+                            style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
                         />
 
                     </div>
 
                     {/* SIDE IMAGE */}
                     {data.sections[0]?.image && (
-                        <div className="col-span-12 md:col-span-4">
+                        <div className="col-span-12 md:col-span-3">
 
                             <img
-                                src={data.sections[0].image}
+                                src={data.sections[0].image || "https://via.placeholder.com/600x800"}
                                 className="w-full h-full object-cover"
+                                style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
                             />
 
                         </div>
@@ -78,7 +85,7 @@ export default function ArchitectDetail() {
 
             </div>
 
-            {/* REST CONTENT (editorial flow) */}
+            {/* CONTENT */}
             <div className="max-w-6xl mx-auto px-6 pb-32">
 
                 {data.sections.map((section: any, index: number) => {
@@ -88,7 +95,11 @@ export default function ArchitectDetail() {
                             <div key={index} className="grid md:grid-cols-12 gap-12 items-center mb-32">
 
                                 <div className="md:col-span-6">
-                                    <img src={section.image} className="w-full" />
+                                    <img
+                                        src={section.image || "https://via.placeholder.com/800x600"}
+                                        className="w-full"
+                                        style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
+                                    />
                                 </div>
 
                                 <div className="md:col-span-4 md:col-start-8">
@@ -105,7 +116,11 @@ export default function ArchitectDetail() {
                         return (
                             <div key={index} className="mb-32">
 
-                                <img src={section.image} className="w-full" />
+                                <img
+                                    src={section.image || "https://via.placeholder.com/1200x800"}
+                                    className="w-full"
+                                    style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
+                                />
 
                                 {section.caption && (
                                     <p className="text-sm text-black/50 mt-4">
@@ -122,8 +137,18 @@ export default function ArchitectDetail() {
                             <div key={index} className="mb-32 grid md:grid-cols-2 gap-8">
 
                                 {section.images.map((img: string, i: number) => (
-                                    <img key={i} src={img} />
+                                    <img
+                                        key={i}
+                                        src={img || "https://via.placeholder.com/600x800"}
+                                        style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
+                                    />
                                 ))}
+
+                                {section.caption && (
+                                    <p className="col-span-2 text-sm text-black/50 mt-4">
+                                        {section.caption}
+                                    </p>
+                                )}
 
                             </div>
                         );
@@ -141,6 +166,7 @@ export default function ArchitectDetail() {
                         );
                     }
 
+                    return null;
                 })}
 
             </div>
