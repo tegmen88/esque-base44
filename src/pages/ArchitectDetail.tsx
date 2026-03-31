@@ -5,22 +5,17 @@ export default function ArchitectDetail() {
 
     const { project } = useParams<{ project: string }>();
 
-    if (!project) {
-        return <div className="py-40 text-center">Project not found</div>;
-    }
+    if (!project) return <div className="py-40 text-center">Project not found</div>;
 
-    const data =
-        architectProjects[project as keyof typeof architectProjects];
+    const data = architectProjects[project as keyof typeof architectProjects];
 
-    if (!data) {
-        return <div className="py-40 text-center">Project not found</div>;
-    }
+    if (!data) return <div className="py-40 text-center">Project not found</div>;
 
     return (
-        <article className="bg-white">
+        <article className="bg-[#f8f6f2]">
 
             {/* HERO */}
-            <div className="w-full h-[70vh]">
+            <div className="w-full h-[80vh]">
                 <img
                     src={data.hero}
                     className="w-full h-full object-cover"
@@ -28,95 +23,67 @@ export default function ArchitectDetail() {
                 />
             </div>
 
-            <div className="max-w-5xl mx-auto px-6 py-24">
+            {/* MAIN GRID */}
+            <div className="max-w-7xl mx-auto px-6 py-32 grid grid-cols-12 gap-8">
 
-                {/* Title */}
-                <h1 className="text-5xl font-serif mb-4">
-                    {data.title}
-                </h1>
+                {/* LEFT INTRO */}
+                <div className="col-span-12 md:col-span-6">
 
-                {/* Location */}
-                <p className="text-black/60 mb-12">
-                    {data.location}
-                </p>
+                    <h1 className="text-6xl font-serif mb-6">
+                        {data.title}
+                    </h1>
 
-                {/* Intro */}
-                <p className="text-lg leading-relaxed mb-24">
-                    {data.intro}
-                </p>
+                    <p className="text-black/60 mb-12">
+                        {data.location}
+                    </p>
 
-                {/* Sections */}
-                {data.sections.map((section: any, index: number) => {
+                    <p className="text-lg leading-relaxed max-w-md">
+                        {data.intro}
+                    </p>
 
-                    if (section.type === "image-text") {
-                        return (
-                            <div key={index} className="grid md:grid-cols-2 gap-16 items-center mb-24">
+                </div>
 
-                                <img
-                                    src={section.image}
-                                    className="w-full"
-                                />
+                {/* RIGHT TEXT BLOCK */}
+                <div className="col-span-12 md:col-span-5 md:col-start-8">
 
-                                <p className="text-lg leading-relaxed">
-                                    {section.text}
-                                </p>
+                    <p className="text-lg leading-relaxed">
+                        {data.sections[0]?.text}
+                    </p>
 
-                            </div>
-                        );
-                    }
+                </div>
 
-                    if (section.type === "full-image") {
-                        return (
-                            <div key={index} className="mb-24">
+                {/* LARGE IMAGE */}
+                {data.sections[1]?.image && (
+                    <div className="col-span-12 mt-24">
+                        <img src={data.sections[1].image} className="w-full" />
+                    </div>
+                )}
 
-                                <img
-                                    src={section.image}
-                                    className="w-full"
-                                />
+                {/* SIDE IMAGE + TEXT */}
+                {data.sections[2] && (
+                    <>
+                        <div className="col-span-12 md:col-span-6 mt-24">
+                            <img src={data.sections[2].image} />
+                        </div>
 
-                                {section.caption && (
-                                    <p className="text-sm text-black/50 mt-4">
-                                        {section.caption}
-                                    </p>
-                                )}
+                        <div className="col-span-12 md:col-span-4 md:col-start-8 flex items-center mt-24">
+                            <p className="text-lg leading-relaxed">
+                                {data.sections[2].text}
+                            </p>
+                        </div>
+                    </>
+                )}
 
-                            </div>
-                        );
-                    }
+                {/* QUOTE */}
+                {data.sections.find(s => s.type === "quote") && (
+                    <div className="col-span-12 text-center mt-40">
 
-                    if (section.type === "two-images") {
-                        return (
-                            <div key={index} className="mb-24">
+                        <blockquote className="text-4xl font-serif italic max-w-3xl mx-auto">
+                            {data.sections.find(s => s.type === "quote")?.text}
+                        </blockquote>
 
-                                <div className="grid md:grid-cols-2 gap-8">
-                                    {section.images.map((img: string, i: number) => (
-                                        <img key={i} src={img} />
-                                    ))}
-                                </div>
-
-                                {section.caption && (
-                                    <p className="text-sm text-black/50 mt-4">
-                                        {section.caption}
-                                    </p>
-                                )}
-
-                            </div>
-                        );
-                    }
-
-                    if (section.type === "quote") {
-                        return (
-                            <div key={index} className="mb-24 text-center">
-
-                                <blockquote className="text-3xl font-serif italic">
-                                    {section.text}
-                                </blockquote>
-
-                            </div>
-                        );
-                    }
-
-                })}
+                    </div>
+                )}
 
             </div>
 
