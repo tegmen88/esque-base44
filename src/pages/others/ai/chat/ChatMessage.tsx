@@ -18,16 +18,18 @@ export default function ChatMessage({ message }: Props) {
                 className={`px-4 py-2 rounded-xl max-w-[80%] text-sm ${
                     isUser
                         ? "bg-black text-white"
-                        : "bg-gray-100 text-gray-800"
+                        : "bg-gray-200 text-black"
                 }`}
             >
 {/*                <div className="whitespace-pre-line">
                     {message.text}
                 </div>*/}
 
-                <ReactMarkdown>
-                    {message.text}
-                </ReactMarkdown>
+                <div className={isUser ? "**:text-white! text-white" : "**:text-gray-900! text-gray-900"}>
+                    <ReactMarkdown>
+                        {message.text}
+                    </ReactMarkdown>
+                </div>
 
                 {/* 🔗 länkar */}
                 {!isUser && links.length > 0 && (
