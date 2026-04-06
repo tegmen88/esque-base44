@@ -34,28 +34,44 @@ export default function ChatPanel({
 
     }*/
 
-    async function handleUserMessage(text: string){
+    async function handleUserMessage(text: string) {
 
-        const userMessage = {
-            role: "user" as const,
+        const userMessage: Message = {
+            role: "user",
             text
+        };
+
+        setMessages(m => [...m, userMessage]);
+
+        try {
+
+            const res = await fetch(
+                "https://v6nvf3eu8b.execute-api.eu-north-1.amazonaws.com/chat",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message: text })
+                }
+            );
+
+            const data = await res.json();
+
+            const botMessage: Message = {
+                role: "bot",
+                text: data.reply
+            };
+
+            setMessages(m => [...m, botMessage]);
+
+        } catch (err) {
+
+            setMessages(m => [
+                ...m,
+                { role: "bot", text: "Error connecting to AI" }
+            ]);
         }
-
-        setMessages(m => [...m, userMessage])
-
-        const res = await fetch("https://v6nvf3eu8b.execute-api.eu-north-1.amazonaws.com/chat", {
-            method: "POST",
-            body: JSON.stringify({ message: text })
-        })
-
-        const data = await res.json()
-
-        const botMessage = {
-            role: "bot" as const,
-            text: data.reply
-        }
-
-        setMessages(m => [...m, botMessage])
     }
 
     return(

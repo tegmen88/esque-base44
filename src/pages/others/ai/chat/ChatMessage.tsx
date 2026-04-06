@@ -17,7 +17,9 @@ export default function ChatMessage({role,text}:Props){
                 }`}
             >
 
-                {text}
+                <div className="whitespace-pre-line">
+                    {text}
+                </div>
 
             </div>
 
