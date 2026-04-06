@@ -7,12 +7,15 @@ type Props = {
 
 export default function ChatMessages({ messages }: Props) {
     return (
-        <div className="flex-1 overflow-y-auto px-4 py-2 space-y-2">
-            {messages
-                .filter(Boolean)
-                .map((msg, i) => (
-                    <ChatMessage key={i} message={msg} />
-                ))}
+        <div className="flex flex-col gap-2 p-4 overflow-y-auto flex-1">
+            {messages.map((message, index) => (
+                <ChatMessage
+                    key={index}
+                    message={message}
+                    index={index}
+                    messages={messages}
+                />
+            ))}
         </div>
     );
 }

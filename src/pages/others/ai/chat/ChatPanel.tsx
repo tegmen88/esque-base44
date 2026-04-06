@@ -26,25 +26,32 @@ export default function ChatPanel({
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [messages]);
 
-    // ✅ TYPING (fallback om ej streaming)
+    // ✅ TYPING FUNCTION
     function typeText(text: string, cb: (t: string) => void) {
         let i = 0;
+
         const interval = setInterval(() => {
-            cb(text.slice(0, i));
             i++;
-            if (i > text.length) clearInterval(interval);
+
+            cb(text.slice(0, i));
+
+            if (i >= text.length) {
+                clearInterval(interval);
+            }
         }, 15);
     }
 
+    // ✅ FIXED: NU LIGGER DEN RÄTT
     async function handleUserMessage(text: string) {
 
         const userMessage: Message = { role: "user", text };
+        const updatedMessages = [...messages, userMessage];
 
-        // ✅ user + loader
+        // user + tom bot
         setMessages(m => [
             ...m,
             userMessage,
-            { role: "bot", text: "..." }
+            { role: "bot", text: "" }
         ]);
 
         try {
@@ -57,7 +64,7 @@ export default function ChatPanel({
                     },
                     body: JSON.stringify({
                         message: text,
-                        context: messages
+                        context: updatedMessages
                     })
                 }
             );
@@ -67,7 +74,7 @@ export default function ChatPanel({
             const data = await res.json();
             const fullText = data?.ai || "No response";
 
-            // ✅ typing
+            // typing effect
             typeText(fullText, (partial) => {
                 setMessages(m => {
                     const copy = [...m];
@@ -94,7 +101,7 @@ export default function ChatPanel({
     return (
         <div
             className={`fixed z-50 bg-white border shadow-xl rounded-xl flex flex-col
-      ${
+            ${
                 expanded
                     ? "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150"
                     : "bottom-20 right-6 w-87.5 h-125"
