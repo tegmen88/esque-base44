@@ -1,4 +1,5 @@
 import type { Message } from "../../../../types/chat";
+import ReactMarkdown from "react-markdown";
 
 type Props = {
     message?: Message;
@@ -16,11 +17,17 @@ export default function ChatMessage({ message }: Props) {
             <div
                 className={`px-4 py-2 rounded-xl max-w-[80%] text-sm ${
                     isUser
-                        ? "bg-neutral-900 text-white"
-                        : "bg-gray-100 text-black"
+                        ? "bg-black text-white"
+                        : "bg-gray-100 text-gray-800"
                 }`}
             >
-                {message.text}
+{/*                <div className="whitespace-pre-line">
+                    {message.text}
+                </div>*/}
+
+                <ReactMarkdown>
+                    {message.text}
+                </ReactMarkdown>
 
                 {/* 🔗 länkar */}
                 {!isUser && links.length > 0 && (
