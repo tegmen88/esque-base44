@@ -117,3 +117,22 @@ button {
 .animate-slideFade {
     animation: slideFade 0.35s ease-out;
 }*/
+
+
+
+
+
+@keyframes waveStrong {
+    0%, 100% {
+        transform: translateY(0px) scale(1);
+        opacity: 0.4;
+    }
+    50% {
+        transform: translateY(-8px) scale(1.2);
+        opacity: 1;
+    }
+}
+
+.animate-waveStrong {
+    animation: waveStrong 1s infinite ease-in-out;
+}
