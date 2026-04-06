@@ -20,32 +20,22 @@ export default function ChatPanel({
 
     const [expanded, setExpanded] = React.useState(false);
     const messagesEndRef = React.useRef<HTMLDivElement | null>(null);
+    const [loading, setLoading] = React.useState(false);
 
     // ✅ AUTO SCROLL
     React.useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [messages]);
 
-    // ✅ TYPING FUNCTION
-    function typeText(text: string, cb: (t: string) => void) {
-        let i = 0;
-
-        const interval = setInterval(() => {
-            i++;
-
-            cb(text.slice(0, i));
-
-            if (i >= text.length) {
-                clearInterval(interval);
-            }
-        }, 15);
-    }
-
-    // ✅ FIXED: NU LIGGER DEN RÄTT
+    // ✅ MAIN FUNCTION
     async function handleUserMessage(text: string) {
+
+        if (loading) return;
 
         const userMessage: Message = { role: "user", text };
         const updatedMessages = [...messages, userMessage];
+
+        setLoading(true);
 
         // user + tom bot
         setMessages(m => [
@@ -74,17 +64,27 @@ export default function ChatPanel({
             const data = await res.json();
             const fullText = data?.ai || "No response";
 
-            // typing effect
-            typeText(fullText, (partial) => {
+            // ✅ WORD TYPING (NY VERSION)
+            const words = fullText.split(" ");
+            let i = 0;
+
+            const interval = setInterval(() => {
+                i++;
+
                 setMessages(m => {
                     const copy = [...m];
                     copy[copy.length - 1] = {
                         role: "bot",
-                        text: partial
+                        text: words.slice(0, i).join(" ")
                     };
                     return copy;
                 });
-            });
+
+                if (i >= words.length) {
+                    clearInterval(interval);
+                    setLoading(false); // ✅ rätt plats
+                }
+            }, 40);
 
         } catch (err) {
             setMessages(m => {
@@ -95,6 +95,8 @@ export default function ChatPanel({
                 };
                 return copy;
             });
+
+            setLoading(false); // ✅ rätt plats
         }
     }
 
