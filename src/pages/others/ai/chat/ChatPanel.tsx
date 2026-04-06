@@ -52,7 +52,10 @@ export default function ChatPanel({
                     headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({ message: text })
+                    body: JSON.stringify({
+                        message: text,
+                        context: []
+                    })
                 }
             );
 
@@ -60,7 +63,8 @@ export default function ChatPanel({
 
             const botMessage: Message = {
                 role: "bot",
-                text: data.reply
+                text: data.ai,
+                links: data.results || []
             };
 
             setMessages(m => [...m, botMessage]);
@@ -73,6 +77,7 @@ export default function ChatPanel({
             ]);
         }
     }
+
 
     return(
 

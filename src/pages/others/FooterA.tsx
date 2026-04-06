@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import SearchA from "./Search.tsx";
+import SearchA from "./ai/search/Search.tsx";
 
 export default function Footer() {
 

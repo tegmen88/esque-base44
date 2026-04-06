@@ -1,22 +1,18 @@
-import ChatMessage from "./ChatMessage.tsx"
-import type {Message} from "../../../../types/chat.ts";
+import type { Message } from "../../../../types/chat";
+import ChatMessage from "./ChatMessage";
 
-type Props={
-    messages:Message[]
-}
+type Props = {
+    messages: Message[];
+};
 
-export default function ChatMessages({messages}:Props){
-
-    return(
-
-        <div className="flex-1 overflow-y-auto p-4 space-y-3">
-
-            {messages.map((m,i)=>(
-                <ChatMessage key={i} role={m.role} text={m.text}/>
-            ))}
-
+export default function ChatMessages({ messages }: Props) {
+    return (
+        <div className="flex-1 overflow-y-auto px-4 py-2 space-y-2">
+            {messages
+                .filter(Boolean)
+                .map((msg, i) => (
+                    <ChatMessage key={i} message={msg} />
+                ))}
         </div>
-
-    )
-
+    );
 }

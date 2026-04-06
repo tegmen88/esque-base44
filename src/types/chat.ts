@@ -1,4 +1,8 @@
 export type Message = {
-    role: "user" | "bot"
-    text: string
-}
+    role: "user" | "bot";
+    text: string;
+    links?: {
+        title: string;
+        url?: string;
+    }[];
+};
