@@ -1,52 +1,53 @@
-import type { Message } from "../../../../types/chat.ts"
-import ChatMessages from "./ChatMessages.tsx"
-import ChatInput from "./ChatInput.tsx"
-import ChatSuggestions from "./ChatSuggestions.tsx"
+import type { Message } from "../../../../types/chat";
+import ChatMessages from "./ChatMessages";
+import ChatInput from "./ChatInput";
+import ChatSuggestions from "./ChatSuggestions";
 import React from "react";
 
 type Props = {
-    messages: Message[]
-    setMessages: React.Dispatch<React.SetStateAction<Message[]>>
-    onMinimize: () => void
-    onClose: () => void
-}
+    messages: Message[];
+    setMessages: React.Dispatch<React.SetStateAction<Message[]>>;
+    onMinimize: () => void;
+    onClose: () => void;
+};
 
 export default function ChatPanel({
                                       messages,
                                       setMessages,
                                       onMinimize,
                                       onClose
-                                  }: Props){
+                                  }: Props) {
 
     const [expanded, setExpanded] = React.useState(false);
+    const messagesEndRef = React.useRef<HTMLDivElement | null>(null);
 
-/*    function handleUserMessage(text:string){
+    // ✅ AUTO SCROLL
+    React.useEffect(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, [messages]);
 
-        const userMessage:Message={
-            role:"user",
-            text
-        }
-
-        const botMessage:Message={
-            role:"bot",
-            text:searchJournal(text)
-        }
-
-        setMessages(m=>[...m,userMessage,botMessage])
-
-    }*/
+    // ✅ TYPING (fallback om ej streaming)
+    function typeText(text: string, cb: (t: string) => void) {
+        let i = 0;
+        const interval = setInterval(() => {
+            cb(text.slice(0, i));
+            i++;
+            if (i > text.length) clearInterval(interval);
+        }, 15);
+    }
 
     async function handleUserMessage(text: string) {
 
-        const userMessage: Message = {
-            role: "user",
-            text
-        };
+        const userMessage: Message = { role: "user", text };
 
-        setMessages(m => [...m, userMessage]);
+        // ✅ user + loader
+        setMessages(m => [
+            ...m,
+            userMessage,
+            { role: "bot", text: "..." }
+        ]);
 
         try {
-
             const res = await fetch(
                 "https://v6nvf3eu8b.execute-api.eu-north-1.amazonaws.com/chat",
                 {
@@ -56,83 +57,65 @@ export default function ChatPanel({
                     },
                     body: JSON.stringify({
                         message: text,
-                        context: []
+                        context: messages
                     })
                 }
             );
 
+            if (!res.ok) throw new Error("API error");
+
             const data = await res.json();
+            const fullText = data?.ai || "No response";
 
-            const botMessage: Message = {
-                role: "bot",
-                text: data.ai,
-                links: data.results || []
-            };
-
-            setMessages(m => [...m, botMessage]);
+            // ✅ typing
+            typeText(fullText, (partial) => {
+                setMessages(m => {
+                    const copy = [...m];
+                    copy[copy.length - 1] = {
+                        role: "bot",
+                        text: partial
+                    };
+                    return copy;
+                });
+            });
 
         } catch (err) {
-
-            setMessages(m => [
-                ...m,
-                { role: "bot", text: "Error connecting to AI" }
-            ]);
+            setMessages(m => {
+                const copy = [...m];
+                copy[copy.length - 1] = {
+                    role: "bot",
+                    text: "Error connecting to AI"
+                };
+                return copy;
+            });
         }
     }
 
-
-    return(
-
-        // <div className="fixed bottom-20 right-6 w-85 md:w-90 h-105 md:h-115 max-w-[90vw] max-h-[70vh] bg-white border border-black/10 shadow-2xl rounded-xl flex flex-col z-50">
-
+    return (
         <div
             className={`fixed z-50 bg-white border shadow-xl rounded-xl flex flex-col
-  ${
+      ${
                 expanded
                     ? "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150"
                     : "bottom-20 right-6 w-87.5 h-125"
             }`}
         >
             <div className="flex justify-between items-center px-4 py-3 border-b text-sm font-medium">
-
                 Ask the Journal
 
-
-
                 <div className="flex gap-3">
-                    <button onClick={() => setExpanded(e => !e)}>
-                        ⛶
-                    </button>
-                    {/* minimera */}
-
-                    <button
-                        onClick={onMinimize}
-                        className="opacity-60 hover:opacity-100"
-                    >
-                        —
-                    </button>
-
-                    {/* stäng */}
-
-                    <button
-                        onClick={onClose}
-                        className="opacity-60 hover:opacity-100"
-                    >
-                        ×
-                    </button>
-
+                    <button onClick={() => setExpanded(e => !e)}>⛶</button>
+                    <button onClick={onMinimize}>—</button>
+                    <button onClick={onClose}>×</button>
                 </div>
-
             </div>
 
             <ChatMessages messages={messages} />
 
+            <div ref={messagesEndRef} />
+
             <ChatSuggestions onSelect={handleUserMessage} />
-
             <ChatInput onSend={handleUserMessage} />
-
         </div>
-
-    )
-
+    );
 }
