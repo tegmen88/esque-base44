@@ -102,7 +102,7 @@ export default function Architectesque() {
                             className="group"
                         >
 
-                            <div className="aspect-[4/3] overflow-hidden">
+                            <div className="aspect-4/3 overflow-hidden">
 
                                 <img
                                     src={project.hero}

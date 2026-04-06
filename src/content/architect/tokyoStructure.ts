@@ -32,6 +32,12 @@ const tokyoStructure = {
         },
 
         {
+            type: "video",
+            url: "https://www.w3schools.com/html/mov_bbb.mp4",
+            caption: "Spatial movement and light interaction."
+        },
+
+        {
             type: "quote",
             text: "In Tokyo, architecture evolves as fast as the city itself."
         }

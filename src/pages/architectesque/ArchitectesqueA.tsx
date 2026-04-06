@@ -17,7 +17,7 @@ export default function ArchitectOverviewStrict() {
                 <div className="grid md:grid-cols-2 gap-16">
                     {projects.map((project) => (
                         <div key={project.title} className="group cursor-pointer">
-                            <div className="aspect-[3/4] overflow-hidden">
+                            <div className="aspect-3/4 overflow-hidden">
                                 <img
                                     src={project.image}
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

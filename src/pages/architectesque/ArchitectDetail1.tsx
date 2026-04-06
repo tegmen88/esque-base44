@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import { architectProjects } from "../ts/architectProjects";
+import { architectProjects } from "../../ts/architectProjects.ts";
 
 export default function ArchitectDetail() {
 

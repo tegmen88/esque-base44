@@ -31,6 +31,13 @@ const berlinLinear = {
             caption: "Material textures and structural rhythm."
         },
 
+        // 🎬 VIDEO
+        {
+            type: "video",
+            url: "https://www.w3schools.com/html/mov_bbb.mp4",
+            caption: "Spatial movement and light interaction."
+        },
+
         {
             type: "quote",
             text: "Concrete becomes expressive when geometry is disciplined."

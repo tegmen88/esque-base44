@@ -31,6 +31,13 @@ const milanoGeometry = {
             caption: "Material contrasts between stone and glass."
         },
 
+        // 🎬 VIDEO
+        {
+            type: "video",
+            url: "https://www.w3schools.com/html/mov_bbb.mp4",
+            caption: "Spatial movement and light interaction."
+        },
+
         {
             type: "quote",
             text: "Rationalism transforms architecture into pure proportion."

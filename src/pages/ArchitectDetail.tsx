@@ -154,6 +154,35 @@ export default function ArchitectDetail() {
                         );
                     }
 
+                    if (section.type === "video") {
+                        return (
+                            <div key={index} className="mb-32">
+
+                                {/*<div className="w-screen relative left-1/2 -mx-[50vw]">*/}
+                                {/*<div className="max-w-360 mx-auto px-6">*/}
+                                <div className="max-w-7xl mx-auto">
+                                    <video
+                                        src={section.url}
+                                        autoPlay
+                                        muted
+                                        loop
+                                        playsInline
+                                        className="w-full h-[70vh] object-cover"
+                                    />
+                                </div>
+
+                                {section.caption && (
+                                    <div className="max-w-8xl mx-auto px-1">
+                                        <p className="text-sm text-black/50 mt-4">
+                                            {section.caption}
+                                        </p>
+                                    </div>
+                                )}
+
+                            </div>
+                        );
+                    }
+
                     if (section.type === "quote") {
                         return (
                             <div key={index} className="text-center my-40">

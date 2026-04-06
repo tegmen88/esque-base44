@@ -19,7 +19,7 @@ export default function ArchitectOverviewSoft() {
                         <div key={project.title} className="group cursor-pointer">
                             <div
                                 className={`overflow-hidden ${
-                                    project.tall ? "aspect-[3/4]" : "aspect-[4/3]"
+                                    project.tall ? "aspect-3/4" : "aspect-4/3"
                                 }`}
                             >
                                 <img

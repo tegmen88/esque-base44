@@ -32,6 +32,12 @@ const parisRadial = {
         },
 
         {
+            type: "video",
+            url: "https://www.w3schools.com/html/mov_bbb.mp4",
+            caption: "Spatial movement and light interaction."
+        },
+
+        {
             type: "quote",
             text: "Paris is a city designed to be experienced through perspective."
         }
