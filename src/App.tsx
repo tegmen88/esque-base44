@@ -14,12 +14,12 @@ import ArchitectDetail from "./pages/ArchitectDetail";
 import Bibliothesque from "./pages/Bibliothesque";
 import EditionDetail from "./pages/EditionDetail";
 
-import SearchPage from "./pages/others/search/SearchPage";
+import SearchPage from "./pages/others/ai/search/SearchPage";
 
 import About from "./pages/others/About";
 import ContactA from "./pages/others/ContactA";
 import Footer from "./pages/others/Footer";
-import ChatWidget from "./pages/others/chat/ChatWidget.tsx";
+import ChatWidget from "./pages/others/ai/chat/ChatWidget.tsx";
 
 export default function App() {
 

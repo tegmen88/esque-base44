@@ -1,5 +1,5 @@
-import ChatMessage from "./ChatMessage"
-import type {Message} from "../../../types/chat.ts";
+import ChatMessage from "./ChatMessage.tsx"
+import type {Message} from "../../../../types/chat.ts";
 
 type Props={
     messages:Message[]

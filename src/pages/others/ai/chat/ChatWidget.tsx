@@ -1,6 +1,6 @@
 import { useState } from "react"
-import ChatPanel from "./ChatPanel"
-import type { Message } from "../../../types/chat"
+import ChatPanel from "./ChatPanel.tsx"
+import type { Message } from "../../../../types/chat.ts"
 
 export default function ChatWidget(){
 

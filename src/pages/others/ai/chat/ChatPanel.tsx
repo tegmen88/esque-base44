@@ -1,8 +1,8 @@
-import type { Message } from "../../../types/chat"
-import ChatMessages from "./ChatMessages"
-import ChatInput from "./ChatInput"
-import ChatSuggestions from "./ChatSuggestions"
-import { searchJournal } from "../../../logic/searchEngine"
+import type { Message } from "../../../../types/chat.ts"
+import ChatMessages from "./ChatMessages.tsx"
+import ChatInput from "./ChatInput.tsx"
+import ChatSuggestions from "./ChatSuggestions.tsx"
+import React from "react";
 
 type Props = {
     messages: Message[]
@@ -18,7 +18,7 @@ export default function ChatPanel({
                                       onClose
                                   }: Props){
 
-    function handleUserMessage(text:string){
+/*    function handleUserMessage(text:string){
 
         const userMessage:Message={
             role:"user",
@@ -32,11 +32,35 @@ export default function ChatPanel({
 
         setMessages(m=>[...m,userMessage,botMessage])
 
+    }*/
+
+    async function handleUserMessage(text: string){
+
+        const userMessage = {
+            role: "user" as const,
+            text
+        }
+
+        setMessages(m => [...m, userMessage])
+
+        const res = await fetch("https://v6nvf3eu8b.execute-api.eu-north-1.amazonaws.com/chat", {
+            method: "POST",
+            body: JSON.stringify({ message: text })
+        })
+
+        const data = await res.json()
+
+        const botMessage = {
+            role: "bot" as const,
+            text: data.reply
+        }
+
+        setMessages(m => [...m, botMessage])
     }
 
     return(
 
-        <div className="fixed bottom-20 right-6 w-[340px] md:w-[360px] h-[420px] md:h-[460px] max-w-[90vw] max-h-[70vh] bg-white border border-black/10 shadow-2xl rounded-xl flex flex-col z-50">
+        <div className="fixed bottom-20 right-6 w-85 md:w-90 h-105 md:h-115 max-w-[90vw] max-h-[70vh] bg-white border border-black/10 shadow-2xl rounded-xl flex flex-col z-50">
 
             <div className="flex justify-between items-center px-4 py-3 border-b text-sm font-medium">
 

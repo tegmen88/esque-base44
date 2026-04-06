@@ -1,6 +1,6 @@
 import { useSearchParams, Link } from "react-router-dom"
 import Fuse from "fuse.js"
-import { searchItems } from "../../../ts/searchItems"
+import { searchItems } from "../../../../ts/searchItems.ts"
 
 export default function SearchPage() {
 
