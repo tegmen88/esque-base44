@@ -12,6 +12,8 @@ export default function ChatMessage({ message, index, messages }: Props) {
 
     const isUser = message.role === "user";
     const links = message.links ?? [];
+    const isInitialMessage =
+        !isUser && index === 0;
 
     const isLastBotMessage =
         !isUser && index === messages.length - 1;
@@ -39,7 +41,7 @@ export default function ChatMessage({ message, index, messages }: Props) {
                     )}
                 </div>
 
-                {!isUser && (
+                {!isUser && !isInitialMessage && (
                     <div className="mt-2 space-y-1">
                         {links.length > 0 ? (
                             links.map((link, i) => (
@@ -55,9 +57,11 @@ export default function ChatMessage({ message, index, messages }: Props) {
                                 </a>
                             ))
                         ) : (
-                            <div className="text-xs opacity-50">
-                                No related content found
-                            </div>
+                            message.isComplete && ( // 🔥 FIXEN
+                                <div className="text-xs opacity-50">
+                                    No related content found
+                                </div>
+                            )
                         )}
                     </div>
                 )}

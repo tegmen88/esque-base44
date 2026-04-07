@@ -77,13 +77,27 @@ export default function ChatPanel({
                     copy[copy.length - 1] = {
                         role: "bot",
                         text: words.slice(0, i).join(" "),
-                        links: i >= words.length ? links : []
+                        links: i >= words.length ? links : [],
+                        isComplete: false
                     };
                     return copy;
                 });
 
                 if (i >= words.length) {
                     clearInterval(interval);
+
+                    // 🔥 FORCE FINAL UPDATE
+                    setMessages(m => {
+                        const copy = [...m];
+                        copy[copy.length - 1] = {
+                            role: "bot",
+                            text: fullText,
+                            links: links,
+                            isComplete: true
+                        };
+                        return copy;
+                    });
+
                     setLoading(false);
                 }
             }, 40);
@@ -121,7 +135,7 @@ export default function ChatPanel({
                 </div>
             </div>
 
-            <ChatMessages messages={messages} />
+            <ChatMessages messages={messages} loading={loading} />
 
             <div ref={messagesEndRef} />
 
