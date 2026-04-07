@@ -3,6 +3,7 @@ import ChatMessages from "./ChatMessages";
 import ChatInput from "./ChatInput";
 import ChatSuggestions from "./ChatSuggestions";
 import React from "react";
+import {searchContent} from "../../../../shared/search/searchContent.ts";
 
 type Props = {
     messages: Message[];
@@ -64,6 +65,9 @@ export default function ChatPanel({
             const data = await res.json();
             const fullText = data?.ai || "No response";
 
+            // 🔍 SEARCH
+            const results = searchContent(text);
+
             // ✅ WORD TYPING (NY VERSION)
             const words = fullText.split(" ");
             let i = 0;
@@ -75,7 +79,8 @@ export default function ChatPanel({
                     const copy = [...m];
                     copy[copy.length - 1] = {
                         role: "bot",
-                        text: words.slice(0, i).join(" ")
+                        text: words.slice(0, i).join(" "),
+                        links: i >= words.length ? results : []
                     };
                     return copy;
                 });
