@@ -40,7 +40,12 @@ const parisRadial = {
         {
             type: "quote",
             text: "Paris is a city designed to be experienced through perspective."
-        }
+        },
+        // pdf architecture magazine
+        {
+            type: "arch-magazine",
+            archUrl: "https://www.test.com/html/mov_bbb.pdf",
+        },
     ]
 }
 

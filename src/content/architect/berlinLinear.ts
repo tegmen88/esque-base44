@@ -41,7 +41,12 @@ const berlinLinear = {
         {
             type: "quote",
             text: "Concrete becomes expressive when geometry is disciplined."
-        }
+        },
+        // pdf architecture magazine
+        {
+            type: "arch-magazine",
+            archUrl: "https://www.test.com/html/mov_bbb.pdf",
+        },
     ]
 }
 

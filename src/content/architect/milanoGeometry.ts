@@ -41,7 +41,13 @@ const milanoGeometry = {
         {
             type: "quote",
             text: "Rationalism transforms architecture into pure proportion."
-        }
+        },
+
+        // pdf architecture magazine
+        {
+            type: "arch-magazine",
+            archUrl: "https://www.test.com/html/mov_bbb.pdf",
+        },
     ]
 }
 

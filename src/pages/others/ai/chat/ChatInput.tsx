@@ -1,4 +1,5 @@
 import React, { useState } from "react"
+import Button from "../../Button.tsx";
 
 type Props={
     onSend:(text:string)=>void
@@ -38,12 +39,16 @@ export default function ChatInput({onSend}:Props){
                 className="flex-1 border px-2 py-1 text-sm focus:outline-none"
             />
 
-            <button
+{/*            <button
                 onClick={send}
                 className="px-3 text-sm border hover:bg-black hover:text-white transition"
             >
                 Send
-            </button>
+            </button>*/}
+
+            <Button onClick={send} size="sm">
+                Send
+            </Button>
 
         </div>
 

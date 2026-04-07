@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { architectProjects } from "../ts/architectProjects";
+import Button from "./others/Button.tsx";
 
 export default function ArchitectDetail() {
 
@@ -191,6 +192,35 @@ export default function ArchitectDetail() {
                                     {section.text}
                                 </blockquote>
 
+                            </div>
+
+
+
+
+                        );
+                    }
+
+
+                    if (section.type === "arch-magazine") {
+                        return (
+                            <div key={index} className="mb-32 pt-10 border-t border-black/10">
+                                <div className="max-w-3xl">
+                                    <p className="text-xs tracking-[0.3em] text-black/50 mb-4">
+                                        ARCHITECTÉSQUE MAGAZINE
+                                    </p>
+
+                                    <h2 className="text-3xl font-serif mb-4">
+                                        Explore the magazine
+                                    </h2>
+
+                                    <p className="text-black/60 mb-6">
+                                        Open the PDF magazine or download it to your device.
+                                    </p>
+
+                                    <a href={section.archUrl} target="_blank" rel="noreferrer">
+                                        <Button>Open PDF</Button>
+                                    </a>
+                                </div>
                             </div>
                         );
                     }
