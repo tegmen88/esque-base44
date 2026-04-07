@@ -16,7 +16,6 @@ export default function ChatMessages({ messages, loading }: Props) {
                     index={index}
                     messages={messages}
                     loading={loading}
-
                 />
             ))}
         </div>

@@ -5,6 +5,7 @@ type Props = {
     message?: Message;
     index: number;
     messages: Message[];
+    loading: boolean;
 };
 
 export default function ChatMessage({ message, index, messages }: Props) {
