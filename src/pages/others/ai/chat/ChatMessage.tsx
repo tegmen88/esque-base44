@@ -39,17 +39,26 @@ export default function ChatMessage({ message, index, messages }: Props) {
                     )}
                 </div>
 
-                {!isUser && links.length > 0 && (
+                {!isUser && (
                     <div className="mt-2 space-y-1">
-                        {links.map((link, i) => (
-                            <a
-                                key={i}
-                                href={link.url || "#"}
-                                className="block text-blue-600 underline text-xs"
-                            >
-                                {link.title}
-                            </a>
-                        ))}
+                        {links.length > 0 ? (
+                            links.map((link, i) => (
+                                <a
+                                    key={i}
+                                    href={link.url || "#"}
+                                    onClick={(e) => {
+                                        if (!link.url) e.preventDefault();
+                                    }}
+                                    className="block text-blue-600 underline text-xs"
+                                >
+                                    {link.title}
+                                </a>
+                            ))
+                        ) : (
+                            <div className="text-xs opacity-50">
+                                No related content found
+                            </div>
+                        )}
                     </div>
                 )}
             </div>

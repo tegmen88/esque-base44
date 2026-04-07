@@ -27,7 +27,7 @@ export function buildSearchIndex(): SearchItem[] {
         items.push({
             type: "project",
             title: p.title,
-            url: `/architect/${slug}`,
+            url: `/architectesque/${slug}`,
             content: normalize(
                 `${p.title} ${p.city} ${p.location} ${p.intro}`
             )
@@ -39,7 +39,7 @@ export function buildSearchIndex(): SearchItem[] {
         items.push({
             type: "edition",
             title: e.title,
-            url: `/bibliotheque/${e.slug}`,
+            url: `/bibliothesque/${e.slug}`,
             content: normalize(
                 `${e.title} ${e.region} ${e.year}`
             )
