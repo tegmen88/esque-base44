@@ -1,4 +1,5 @@
-import { useState } from "react"
+import React, { useState } from "react"
+import Button from "../../Button.tsx";
 
 type Props={
     onSend:(text:string)=>void
@@ -7,16 +8,20 @@ type Props={
 export default function ChatInput({onSend}:Props){
 
     const [value,setValue]=useState("")
+    const inputRef = React.useRef<HTMLInputElement | null>(null);
 
     function send(){
 
         const text=value.trim()
+
 
         if(!text)return
 
         onSend(text)
 
         setValue("")
+
+        inputRef.current?.focus();
 
     }
 
@@ -25,6 +30,8 @@ export default function ChatInput({onSend}:Props){
         <div className="border-t p-3 flex gap-2">
 
             <input
+                ref={inputRef}
+
                 value={value}
                 onChange={e=>setValue(e.target.value)}
                 onKeyDown={e=>e.key==="Enter" && send()}
@@ -32,12 +39,16 @@ export default function ChatInput({onSend}:Props){
                 className="flex-1 border px-2 py-1 text-sm focus:outline-none"
             />
 
-            <button
+{/*            <button
                 onClick={send}
                 className="px-3 text-sm border hover:bg-black hover:text-white transition"
             >
                 Send
-            </button>
+            </button>*/}
+
+            <Button onClick={send} size="sm">
+                Send
+            </Button>
 
         </div>
 

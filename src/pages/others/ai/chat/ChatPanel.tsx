@@ -20,31 +20,28 @@ export default function ChatPanel({
 
     const [expanded, setExpanded] = React.useState(false);
     const messagesEndRef = React.useRef<HTMLDivElement | null>(null);
+    const [loading, setLoading] = React.useState(false);
 
     // ✅ AUTO SCROLL
     React.useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [messages]);
 
-    // ✅ TYPING (fallback om ej streaming)
-    function typeText(text: string, cb: (t: string) => void) {
-        let i = 0;
-        const interval = setInterval(() => {
-            cb(text.slice(0, i));
-            i++;
-            if (i > text.length) clearInterval(interval);
-        }, 15);
-    }
-
+    // ✅ MAIN FUNCTION
     async function handleUserMessage(text: string) {
 
-        const userMessage: Message = { role: "user", text };
+        if (loading) return;
 
-        // ✅ user + loader
+        const userMessage: Message = { role: "user", text };
+        const updatedMessages = [...messages, userMessage];
+
+        setLoading(true);
+
+        // user + tom bot
         setMessages(m => [
             ...m,
             userMessage,
-            { role: "bot", text: "..." }
+            { role: "bot", text: "" }
         ]);
 
         try {
@@ -57,7 +54,7 @@ export default function ChatPanel({
                     },
                     body: JSON.stringify({
                         message: text,
-                        context: messages
+                        context: updatedMessages
                     })
                 }
             );
@@ -66,18 +63,44 @@ export default function ChatPanel({
 
             const data = await res.json();
             const fullText = data?.ai || "No response";
+            const links = data?.links || [];
 
-            // ✅ typing
-            typeText(fullText, (partial) => {
+            // ✅ WORD TYPING (NY VERSION)
+            const words = fullText.split(" ");
+            let i = 0;
+
+            const interval = setInterval(() => {
+                i++;
+
                 setMessages(m => {
                     const copy = [...m];
                     copy[copy.length - 1] = {
                         role: "bot",
-                        text: partial
+                        text: words.slice(0, i).join(" "),
+                        links: i >= words.length ? links : [],
+                        isComplete: false
                     };
                     return copy;
                 });
-            });
+
+                if (i >= words.length) {
+                    clearInterval(interval);
+
+                    // 🔥 FORCE FINAL UPDATE
+                    setMessages(m => {
+                        const copy = [...m];
+                        copy[copy.length - 1] = {
+                            role: "bot",
+                            text: fullText,
+                            links: links,
+                            isComplete: true
+                        };
+                        return copy;
+                    });
+
+                    setLoading(false);
+                }
+            }, 40);
 
         } catch (err) {
             setMessages(m => {
@@ -88,13 +111,15 @@ export default function ChatPanel({
                 };
                 return copy;
             });
+
+            setLoading(false); // ✅ rätt plats
         }
     }
 
     return (
         <div
             className={`fixed z-50 bg-white border shadow-xl rounded-xl flex flex-col
-      ${
+            ${
                 expanded
                     ? "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150"
                     : "bottom-20 right-6 w-87.5 h-125"
@@ -110,7 +135,7 @@ export default function ChatPanel({
                 </div>
             </div>
 
-            <ChatMessages messages={messages} />
+            <ChatMessages messages={messages} loading={loading} />
 
             <div ref={messagesEndRef} />
 

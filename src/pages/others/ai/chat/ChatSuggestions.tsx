@@ -5,7 +5,10 @@ type Props={
 const suggestions=[
     "architecture in japan",
     "berlin architecture",
-    "asian editions"
+    "asian editions",
+    "scandinavian minimalism",
+    "modern brutalism",
+    "italian renaissance"
 ]
 
 export default function ChatSuggestions({onSelect}:Props){

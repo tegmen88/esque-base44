@@ -40,7 +40,12 @@ const tokyoStructure = {
         {
             type: "quote",
             text: "In Tokyo, architecture evolves as fast as the city itself."
-        }
+        },
+        // pdf architecture magazine
+        {
+            type: "arch-magazine",
+            archUrl: "https://www.test.com/html/mov_bbb.pdf",
+        },
     ]
 }
 
