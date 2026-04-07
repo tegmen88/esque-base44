@@ -31,8 +31,8 @@ export default function ChatMessage({ message, index, messages }: Props) {
                 <div
                     className={
                         isUser
-                            ? "[&_*]:!text-white text-white"
-                            : "[&_*]:!text-gray-900 text-gray-900"
+                            ? "**:text-white! text-white"
+                            : "**:text-gray-900! text-gray-900"
                     }
                 >
                     <ReactMarkdown>{message.text}</ReactMarkdown>
