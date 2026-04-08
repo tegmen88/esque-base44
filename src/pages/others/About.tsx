@@ -1,3 +1,5 @@
+import ShareButton from "./ShareButton.tsx";
+
 export default function About() {
 
     return (
@@ -119,6 +121,9 @@ export default function About() {
                     </p>
 
                 </div>
+
+                {/* SHARE */}
+                <ShareButton />
 
             </div>
 

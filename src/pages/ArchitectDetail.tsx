@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { architectProjects } from "../ts/architectProjects";
 import Button from "./others/Button.tsx";
+import ShareButton from "./others/ShareButton.tsx";
 
 export default function ArchitectDetail() {
 
@@ -220,6 +221,13 @@ export default function ArchitectDetail() {
                                     <a href={section.archUrl} target="_blank" rel="noreferrer">
                                         <Button>Open PDF</Button>
                                     </a>
+
+                                        {/* SHARE */}
+                                        <ShareButton
+                                            title={data.title}
+                                            text={data.intro}
+                                        />
+
                                 </div>
                             </div>
                         );
