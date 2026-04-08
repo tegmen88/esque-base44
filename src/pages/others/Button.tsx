@@ -30,6 +30,7 @@ export default function Button({
                 hover:bg-white hover:text-black hover:tracking-widest
                 transition-colors duration-300 ease-in-out
                 disabled:opacity-50 disabled:cursor-not-allowed
+                cursor-pointer
                 ${sizes[size]}
                 ${className || ""}
             `}
