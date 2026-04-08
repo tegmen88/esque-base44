@@ -59,7 +59,7 @@ export default function HomeSwiper() {
                         modules={[Autoplay, EffectFade]}
                         effect="fade"
                         autoplay={{
-                            delay: 3500,
+                            delay: 2500,
                             disableOnInteraction: false,
                         }}
                         speed={1200}
