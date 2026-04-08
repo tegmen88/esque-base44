@@ -3,8 +3,6 @@ import Layout from "./layout/Layout";
 
 import Navigation from "./components/Navigation";
 
-import HomeG from "./pages/home/HomeG";
-
 import Photogenesque from "./pages/Photogenesque";
 import PhotogenesqueCountry from "./pages/PhotogenesqueCountry";
 
@@ -20,6 +18,7 @@ import About from "./pages/others/About";
 import ContactA from "./pages/others/ContactA";
 import Footer from "./pages/others/Footer";
 import ChatWidget from "./pages/others/ai/chat/ChatWidget.tsx";
+import HomeSwiper from "./pages/home/HomeSwiper.tsx";
 
 export default function App() {
 
@@ -27,7 +26,7 @@ export default function App() {
         <Layout>
             <Navigation />
             <Routes>
-                <Route path="/" element={<HomeG />} />
+                <Route path="/" element={<HomeSwiper />} />
 
                 <Route path="/photogenesque" element={<Photogenesque />} />
                 <Route path="/photogenesque/:country" element={<PhotogenesqueCountry />} />

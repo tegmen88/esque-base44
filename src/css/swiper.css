@@ -1,0 +1,81 @@
+.swiper-slide {
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+.swiper {
+    overflow: hidden;
+}
+
+.swiper-slide {
+    will-change: opacity, transform;
+}
+
+
+
+/*
+2
+!* cinematic base *!
+.swiper-slide img {
+    opacity: 0;
+    transform: scale(1.1);
+    filter: blur(6px);
+    transition: all 1.2s ease;
+}
+
+!* active slide *!
+.swiper-slide-active img {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+}
+
+!* stagger effect (small image kommer lite senare) *!
+.swiper-slide-active img:last-child {
+    transition-delay: 0.2s;
+}
+
+!* fix glitch line *!
+.swiper-slide {
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+3
+.swiper-slide img {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(6px);
+    transition: all 1.2s ease;
+}
+
+.swiper-slide-active img {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+}
+
+lilla bilden kommer lite senare
+.swiper-slide-active img:last-child {
+    transition-delay: 0.25s;
+}
+
+*/
