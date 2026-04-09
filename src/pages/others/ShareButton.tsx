@@ -15,18 +15,26 @@ export default function ShareButton({
                                         children
                                     }: ShareButtonProps) {
 
-    const handleShare = () => {
+    const handleShare = async () => {
         const shareUrl = url || window.location.href;
 
         if (navigator.share) {
-            navigator.share({
-                title,
-                text,
-                url: shareUrl,
-            });
-        } else {
-            navigator.clipboard.writeText(shareUrl);
+            await navigator.share({ title, text, url: shareUrl });
+            return;
         }
+
+        if (window.isSecureContext && navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(shareUrl);
+            return;
+        }
+
+        // fallback för HTTP
+        const textarea = document.createElement("textarea");
+        textarea.value = shareUrl;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
     };
 
     return (
