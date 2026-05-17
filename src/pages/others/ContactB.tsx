@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { z } from "zod";
-import Button from "./Button";
+import Button from "./buttons/Button";
 
 const contactSchema = z.object({
     name: z.string().min(2, "Name is required"),

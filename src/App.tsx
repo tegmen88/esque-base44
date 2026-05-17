@@ -18,7 +18,7 @@ import About from "./pages/others/About";
 import ContactA from "./pages/others/ContactA";
 import Footer from "./pages/others/Footer";
 import ChatWidget from "./pages/others/ai/chat/ChatWidget.tsx";
-import HomeSwiper from "./pages/home/HomeSwiper.tsx";
+import HomeHero from "./pages/home/HomeHero.tsx";
 
 export default function App() {
 
@@ -26,7 +26,7 @@ export default function App() {
         <Layout>
             <Navigation />
             <Routes>
-                <Route path="/" element={<HomeSwiper />} />
+                <Route path="/" element={<HomeHero />} />
 
                 <Route path="/photogenesque" element={<Photogenesque />} />
                 <Route path="/photogenesque/:country" element={<PhotogenesqueCountry />} />
