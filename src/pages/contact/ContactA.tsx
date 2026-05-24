@@ -1,4 +1,4 @@
-import Button from "./buttons/ButtonNew";
+import Button from "../others/buttons/ButtonNew";
 
 export default function ContactA() {
 
