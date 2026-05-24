@@ -1,7 +1,10 @@
 import { useParams } from "react-router-dom";
 import { architectProjects } from "../ts/architectProjects";
-import Button from "./others/buttons/ButtonNew.tsx";
+import { archPhotos } from "../ts/archPhotos";
+
+import Button from "./others/buttons/Button.tsx";
 import ShareButton from "./others/buttons/ShareButton.tsx";
+import ArchitectGallery from "./architectesque/ArchitectGallery.tsx";
 
 export default function ArchitectDetail() {
     const { project } = useParams<{ project: string }>();
@@ -11,6 +14,7 @@ export default function ArchitectDetail() {
     }
 
     const data = architectProjects[project as keyof typeof architectProjects];
+    const galleryImages = archPhotos[project as keyof typeof archPhotos];
 
     if (!data) {
         return <div className="py-40 text-center">Project not found</div>;
@@ -18,11 +22,8 @@ export default function ArchitectDetail() {
 
     return (
         <article className="bg-white overflow-x-hidden">
-            {/* TOP SECTION */}
             <div className="max-w-7xl mx-auto px-5 sm:px-6 py-20 md:py-24">
-                {/* HEADER GRID */}
                 <div className="grid grid-cols-12 gap-y-10 md:gap-8 items-start mb-16 md:mb-20">
-                    {/* LEFT */}
                     <div className="col-span-12 md:col-span-6">
                         <p className="text-xs tracking-[0.3em] mb-4 text-black/50">
                             ARCHITECTÉSQUE
@@ -37,7 +38,6 @@ export default function ArchitectDetail() {
                         </p>
                     </div>
 
-                    {/* RIGHT */}
                     <div className="col-span-12 md:col-span-5 md:col-start-8">
                         <p className="text-base leading-relaxed text-black/70 max-w-md">
                             {data.intro}
@@ -45,9 +45,7 @@ export default function ArchitectDetail() {
                     </div>
                 </div>
 
-                {/* IMAGE GRID */}
                 <div className="grid grid-cols-12 gap-6 md:gap-8">
-                    {/* BIG IMAGE */}
                     <div className="col-span-12 md:col-span-9">
                         <img
                             src={data.hero || "https://via.placeholder.com/1200x800"}
@@ -57,11 +55,13 @@ export default function ArchitectDetail() {
                         />
                     </div>
 
-                    {/* SIDE IMAGE */}
                     {data.sections[0]?.image && (
                         <div className="col-span-12 md:col-span-3">
                             <img
-                                src={data.sections[0].image || "https://via.placeholder.com/600x800"}
+                                src={
+                                    data.sections[0].image ||
+                                    "https://via.placeholder.com/600x800"
+                                }
                                 alt={`${data.title} detail`}
                                 className="w-full h-[36vh] sm:h-[44vh] md:h-[72vh] object-cover"
                                 style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
@@ -71,7 +71,6 @@ export default function ArchitectDetail() {
                 </div>
             </div>
 
-            {/* CONTENT */}
             <div className="max-w-6xl mx-auto px-5 sm:px-6 pb-24 md:pb-32">
                 {data.sections.map((section: any, index: number) => {
                     if (section.type === "image-text") {
@@ -82,10 +81,15 @@ export default function ArchitectDetail() {
                             >
                                 <div className="md:col-span-6">
                                     <img
-                                        src={section.image || "https://via.placeholder.com/800x600"}
+                                        src={
+                                            section.image ||
+                                            "https://via.placeholder.com/800x600"
+                                        }
                                         alt={section.caption || data.title}
                                         className="w-full h-auto max-h-[70vh] object-cover"
-                                        style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
+                                        style={{
+                                            boxShadow: "0 10px 30px rgba(0,0,0,0.05)",
+                                        }}
                                     />
                                 </div>
 
@@ -102,10 +106,15 @@ export default function ArchitectDetail() {
                         return (
                             <div key={index} className="mb-20 md:mb-32">
                                 <img
-                                    src={section.image || "https://via.placeholder.com/1200x800"}
+                                    src={
+                                        section.image ||
+                                        "https://via.placeholder.com/1200x800"
+                                    }
                                     alt={section.caption || data.title}
                                     className="w-full h-auto max-h-[80vh] object-cover"
-                                    style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
+                                    style={{
+                                        boxShadow: "0 10px 30px rgba(0,0,0,0.05)",
+                                    }}
                                 />
 
                                 {section.caption && (
@@ -124,10 +133,15 @@ export default function ArchitectDetail() {
                                     {section.images.map((img: string, i: number) => (
                                         <img
                                             key={i}
-                                            src={img || "https://via.placeholder.com/600x800"}
+                                            src={
+                                                img ||
+                                                "https://via.placeholder.com/600x800"
+                                            }
                                             alt={`${data.title} image ${i + 1}`}
                                             className="w-full h-auto max-h-[75vh] object-cover"
-                                            style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
+                                            style={{
+                                                boxShadow: "0 10px 30px rgba(0,0,0,0.05)",
+                                            }}
                                         />
                                     ))}
                                 </div>
@@ -178,29 +192,39 @@ export default function ArchitectDetail() {
 
                     if (section.type === "arch-magazine") {
                         return (
-                            <div key={index} className="mb-20 md:mb-32 pt-10 border-t border-black/10">
-                                <div className="max-w-3xl">
-                                    <p className="text-xs tracking-[0.3em] text-black/50 mb-4">
-                                        ARCHITECTÉSQUE MAGAZINE
-                                    </p>
+                            <div key={index}>
+                                {galleryImages && (
+                                    <ArchitectGallery images={galleryImages} />
+                                )}
 
-                                    <h2 className="text-3xl font-serif mb-4">
-                                        Explore the magazine
-                                    </h2>
+                                <div className="mb-20 md:mb-32 pt-10 border-t border-black/10">
+                                    <div className="max-w-3xl">
+                                        <p className="text-xs tracking-[0.3em] text-black/50 mb-4">
+                                            ARCHITECTÉSQUE MAGAZINE
+                                        </p>
 
-                                    <p className="text-black/60 mb-6">
-                                        Open the PDF magazine or download it to your device.
-                                    </p>
+                                        <h2 className="text-3xl font-serif mb-4">
+                                            Explore the magazine
+                                        </h2>
 
-                                    <div className="flex flex-col sm:flex-row sm:items-start gap-5">
-                                        <a href={section.archUrl} target="_blank" rel="noreferrer">
-                                            <Button>Open PDF</Button>
-                                        </a>
+                                        <p className="text-black/60 mb-6">
+                                            Open the PDF magazine or download it to your device.
+                                        </p>
 
-                                        <ShareButton
-                                            title={data.title}
-                                            text={data.intro}
-                                        />
+                                        <div className="flex flex-col sm:flex-row sm:items-start gap-5">
+                                            <a
+                                                href={section.archUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                            >
+                                                <Button>Open PDF</Button>
+                                            </a>
+
+                                            <ShareButton
+                                                title={data.title}
+                                                text={data.intro}
+                                            />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -209,6 +233,11 @@ export default function ArchitectDetail() {
 
                     return null;
                 })}
+
+                {galleryImages &&
+                    !data.sections.some((section: any) => section.type === "arch-magazine") && (
+                        <ArchitectGallery images={galleryImages} />
+                    )}
             </div>
         </article>
     );
