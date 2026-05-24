@@ -115,20 +115,33 @@ export default function EditionDetail() {
 
     return (
         <section className="bg-white min-h-screen py-20 md:py-24">
-            <div className="max-w-6xl mx-auto px-4 md:px-6">
-                <div className="text-center mb-10 md:mb-12">
-                    <p className="uppercase tracking-[0.25em] text-[11px] text-black/40 mb-4">
-                        Bibliothésque Edition
+            <div className="max-w-6xl mx-auto px-4 md:px-6"><div className="grid grid-cols-12 gap-y-10 md:gap-8 items-start mb-16 md:mb-20">
+
+                <div className="col-span-12 md:col-span-6">
+
+                    <p className="text-xs tracking-[0.3em] mb-4 text-black/50 uppercase">
+                        Bibliothésque
                     </p>
 
-                    <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-tight text-black/95 mb-4">
+                    <h1 className="text-4xl sm:text-5xl font-serif leading-tight">
                         {data.title}
                     </h1>
 
-                    <p className="text-sm sm:text-base text-black/50 max-w-xl mx-auto leading-7">
+                    <p className="mt-6 text-black/60">
                         {data.region} · {data.year}
                     </p>
+
                 </div>
+
+                <div className="col-span-12 md:col-span-5 md:col-start-8">
+
+                    <p className="text-base leading-relaxed text-black/70 max-w-md">
+                        {data.description}
+                    </p>
+
+                </div>
+
+            </div>
 
                 <div
                     ref={containerRef}

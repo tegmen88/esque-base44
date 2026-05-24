@@ -16,7 +16,7 @@ import SearchPage from "./pages/others/ai/search/SearchPage";
 
 import About from "./pages/about/About";
 import ContactA from "./pages/contact/ContactA";
-import Footer from "./pages/footer/Footer";
+import Footer from "./pages/footer/FooterNew";
 import ChatWidget from "./pages/others/ai/chat/ChatWidget.tsx";
 import HomeHero from "./pages/home/HomeHero.tsx";
 
