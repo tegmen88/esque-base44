@@ -15,33 +15,53 @@ export default function ChatPanel({
                                       messages,
                                       setMessages,
                                       onMinimize,
-                                      onClose
+                                      onClose,
                                   }: Props) {
-
     const [expanded, setExpanded] = React.useState(false);
-    const messagesEndRef = React.useRef<HTMLDivElement | null>(null);
     const [loading, setLoading] = React.useState(false);
 
-    // ✅ AUTO SCROLL
+    const messagesEndRef = React.useRef<HTMLDivElement | null>(null);
+    const typingIntervalRef = React.useRef<number | null>(null);
+
     React.useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, [messages]);
+    }, [messages, loading]);
 
-    // ✅ MAIN FUNCTION
+    React.useEffect(() => {
+        return () => {
+            if (typingIntervalRef.current !== null) {
+                window.clearInterval(typingIntervalRef.current);
+            }
+        };
+    }, []);
+
     async function handleUserMessage(text: string) {
+        const cleanText = text.trim();
 
-        if (loading) return;
+        if (!cleanText || loading) return;
 
-        const userMessage: Message = { role: "user", text };
+        if (typingIntervalRef.current !== null) {
+            window.clearInterval(typingIntervalRef.current);
+            typingIntervalRef.current = null;
+        }
+
+        const userMessage: Message = {
+            role: "user",
+            text: cleanText,
+        };
+
         const updatedMessages = [...messages, userMessage];
 
         setLoading(true);
 
-        // user + tom bot
-        setMessages(m => [
-            ...m,
+        setMessages((current) => [
+            ...current,
             userMessage,
-            { role: "bot", text: "" }
+            {
+                role: "bot",
+                text: "",
+                isComplete: false,
+            },
         ]);
 
         try {
@@ -50,97 +70,150 @@ export default function ChatPanel({
                 {
                     method: "POST",
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        message: text,
-                        context: updatedMessages
-                    })
+                        message: cleanText,
+                        context: updatedMessages,
+                    }),
                 }
             );
 
-            if (!res.ok) throw new Error("API error");
+            if (!res.ok) {
+                throw new Error(`API error: ${res.status}`);
+            }
 
             const data = await res.json();
-            const fullText = data?.ai || "No response";
-            const links = data?.links || [];
 
-            // ✅ WORD TYPING (NY VERSION)
-            const words = fullText.split(" ");
-            let i = 0;
+            const fullText =
+                typeof data?.ai === "string" && data.ai.trim()
+                    ? data.ai.trim()
+                    : "I could not generate a response.";
 
-            const interval = setInterval(() => {
-                i++;
+            const links = Array.isArray(data?.links) ? data.links : [];
 
-                setMessages(m => {
-                    const copy = [...m];
+            const words = fullText.split(/\s+/);
+            let index = 0;
+
+            typingIntervalRef.current = window.setInterval(() => {
+                index++;
+
+                setMessages((current) => {
+                    const copy = [...current];
+
                     copy[copy.length - 1] = {
                         role: "bot",
-                        text: words.slice(0, i).join(" "),
-                        links: i >= words.length ? links : [],
-                        isComplete: false
+                        text: words.slice(0, index).join(" "),
+                        links: index >= words.length ? links : [],
+                        isComplete: index >= words.length,
                     };
+
                     return copy;
                 });
 
-                if (i >= words.length) {
-                    clearInterval(interval);
+                if (index >= words.length) {
+                    if (typingIntervalRef.current !== null) {
+                        window.clearInterval(typingIntervalRef.current);
+                        typingIntervalRef.current = null;
+                    }
 
-                    // 🔥 FORCE FINAL UPDATE
-                    setMessages(m => {
-                        const copy = [...m];
+                    setMessages((current) => {
+                        const copy = [...current];
+
                         copy[copy.length - 1] = {
                             role: "bot",
                             text: fullText,
-                            links: links,
-                            isComplete: true
+                            links,
+                            isComplete: true,
                         };
+
                         return copy;
                     });
 
                     setLoading(false);
                 }
-            }, 40);
+            }, 35);
+        } catch {
+            if (typingIntervalRef.current !== null) {
+                window.clearInterval(typingIntervalRef.current);
+                typingIntervalRef.current = null;
+            }
 
-        } catch (err) {
-            setMessages(m => {
-                const copy = [...m];
+            setMessages((current) => {
+                const copy = [...current];
+
                 copy[copy.length - 1] = {
                     role: "bot",
-                    text: "Error connecting to AI"
+                    text: "I could not connect to the journal assistant. Please try again.",
+                    isComplete: true,
                 };
+
                 return copy;
             });
 
-            setLoading(false); // ✅ rätt plats
+            setLoading(false);
         }
     }
 
     return (
         <div
-            className={`fixed z-50 bg-white border shadow-xl rounded-xl flex flex-col
+            className={`fixed z-50 bg-white border border-black/10 shadow-[0_20px_70px_rgba(0,0,0,0.18)] rounded-xl flex flex-col overflow-hidden transition-all duration-500 ease-out
             ${
                 expanded
-                    ? "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150"
-                    : "bottom-20 right-6 w-87.5 h-125"
+                    ? "inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[640px] md:h-[680px]"
+                    : "bottom-5 right-4 left-4 h-[75vh] md:left-auto md:bottom-20 md:right-6 md:w-[350px] md:h-[500px]"
             }`}
         >
-            <div className="flex justify-between items-center px-4 py-3 border-b text-sm font-medium">
-                Ask the Journal
+            <div className="flex justify-between items-center px-4 py-3 border-b border-black/10 text-sm">
+                <div>
+                    <p className="font-serif text-base leading-none">
+                        Ask the Journal
+                    </p>
 
-                <div className="flex gap-3">
-                    <button onClick={() => setExpanded(e => !e)}>⛶</button>
-                    <button onClick={onMinimize}>—</button>
-                    <button onClick={onClose}>×</button>
+                    <p className="mt-1 text-[10px] tracking-[0.22em] uppercase text-black/35">
+                        Ésque Assistant
+                    </p>
+                </div>
+
+                <div className="flex items-center gap-1 text-black/60">
+                    <button
+                        type="button"
+                        onClick={() => setExpanded((value) => !value)}
+                        className="w-8 h-8 flex items-center justify-center hover:text-black transition"
+                        aria-label={expanded ? "Collapse chat" : "Expand chat"}
+                    >
+                        ⛶
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={onMinimize}
+                        className="w-8 h-8 flex items-center justify-center hover:text-black transition"
+                        aria-label="Minimize chat"
+                    >
+                        —
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="w-8 h-8 flex items-center justify-center hover:text-black transition"
+                        aria-label="Close chat"
+                    >
+                        ×
+                    </button>
                 </div>
             </div>
 
-            <ChatMessages messages={messages} loading={loading} />
+            <div className="flex-1 min-h-0 overflow-y-auto">
+                <ChatMessages messages={messages} loading={loading} />
+                <div ref={messagesEndRef} />
+            </div>
 
-            <div ref={messagesEndRef} />
-
-            <ChatSuggestions onSelect={handleUserMessage} />
-            <ChatInput onSend={handleUserMessage} />
+            <div className="border-t border-black/10 bg-white">
+                <ChatSuggestions onSelect={handleUserMessage} />
+                <ChatInput onSend={handleUserMessage} />
+            </div>
         </div>
     );
 }
