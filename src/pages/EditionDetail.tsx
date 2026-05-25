@@ -151,12 +151,12 @@ export default function EditionDetail() {
                 >
                     <div
                         onClick={prevPage}
-                        className="absolute left-0 top-0 h-full w-1/3 z-10 cursor-w-resize"
+                        className="absolute left-0 top-0 h-full w-1/3 z-10 cursor-pointer"
                     />
 
                     <div
                         onClick={nextPage}
-                        className="absolute right-0 top-0 h-full w-1/3 z-10 cursor-e-resize"
+                        className="absolute right-0 top-0 h-full w-1/3 z-10 cursor-pointer"
                     />
 
                     <div className="bg-white px-2 md:px-8 py-4 md:py-6 shadow-[0_20px_70px_rgba(0,0,0,0.10)]">
@@ -216,7 +216,7 @@ export default function EditionDetail() {
                     <button
                         onClick={prevPage}
                         disabled={page <= 1}
-                        className="opacity-40 hover:opacity-100 disabled:opacity-20 transition"
+                        className="opacity-40 hover:opacity-100 disabled:opacity-20 transition cursor-pointer"
                     >
                         ←
                     </button>
@@ -228,20 +228,20 @@ export default function EditionDetail() {
                     <button
                         onClick={nextPage}
                         disabled={page >= numPages}
-                        className="opacity-40 hover:opacity-100 disabled:opacity-20 transition"
+                        className="opacity-40 hover:opacity-100 disabled:opacity-20 transition cursor-pointer"
                     >
                         →
                     </button>
                 </div>
 
                 <div className="mt-8 flex items-center justify-center gap-5 text-xs text-black/40">
-                    <button onClick={zoomOut} className="hover:text-black transition">
+                    <button onClick={zoomOut} className="hover:text-black transition cursor-pointer">
                         Zoom −
                     </button>
 
                     <span>{Math.round(zoom * 100)}%</span>
 
-                    <button onClick={zoomIn} className="hover:text-black transition">
+                    <button onClick={zoomIn} className="hover:text-black transition cursor-pointer">
                         Zoom +
                     </button>
                 </div>

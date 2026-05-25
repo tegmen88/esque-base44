@@ -179,7 +179,7 @@ export default function ChatPanel({
                     <button
                         type="button"
                         onClick={() => setExpanded((value) => !value)}
-                        className="w-8 h-8 flex items-center justify-center hover:text-black transition"
+                        className="w-8 h-8 flex items-center justify-center hover:text-black transition cursor-pointer"
                         aria-label={expanded ? "Collapse chat" : "Expand chat"}
                     >
                         ⛶
@@ -188,7 +188,7 @@ export default function ChatPanel({
                     <button
                         type="button"
                         onClick={onMinimize}
-                        className="w-8 h-8 flex items-center justify-center hover:text-black transition"
+                        className="w-8 h-8 flex items-center justify-center hover:text-black transition cursor-pointer"
                         aria-label="Minimize chat"
                     >
                         —
@@ -197,7 +197,7 @@ export default function ChatPanel({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="w-8 h-8 flex items-center justify-center hover:text-black transition"
+                        className="w-8 h-8 flex items-center justify-center hover:text-black transition cursor-pointer"
                         aria-label="Close chat"
                     >
                         ×

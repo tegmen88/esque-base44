@@ -114,7 +114,7 @@ export default function PhotogenesqueCountry() {
                 >
                     <button
                         type="button"
-                        className="absolute top-5 right-6 md:top-8 md:right-10 text-white text-3xl font-light opacity-70 hover:opacity-100 transition"
+                        className="absolute top-5 right-6 md:top-8 md:right-10 text-white text-3xl font-light opacity-70 hover:opacity-100 transition cursor-pointer"
                         onClick={(e) => {
                             e.stopPropagation();
                             setActiveIndex(null);
@@ -134,7 +134,7 @@ export default function PhotogenesqueCountry() {
 
                     <button
                         type="button"
-                        className="absolute left-4 md:left-12 top-1/2 -translate-y-1/2 text-white text-4xl md:text-5xl font-light opacity-60 hover:opacity-100 transition"
+                        className="absolute left-4 md:left-12 top-1/2 -translate-y-1/2 text-white text-4xl md:text-5xl font-light opacity-60 hover:opacity-100 transition cursor-pointer"
                         onClick={(e) => {
                             e.stopPropagation();
                             setActiveIndex(
@@ -149,7 +149,7 @@ export default function PhotogenesqueCountry() {
 
                     <button
                         type="button"
-                        className="absolute right-4 md:right-12 top-1/2 -translate-y-1/2 text-white text-4xl md:text-5xl font-light opacity-60 hover:opacity-100 transition"
+                        className="absolute right-4 md:right-12 top-1/2 -translate-y-1/2 text-white text-4xl md:text-5xl font-light opacity-60 hover:opacity-100 transition cursor-pointer"
                         onClick={(e) => {
                             e.stopPropagation();
                             setActiveIndex((activeIndex + 1) % countryPhotos.length);

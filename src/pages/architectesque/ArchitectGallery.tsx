@@ -40,7 +40,7 @@ export default function ArchitectGallery({ images }: ArchitectGalleryProps) {
                             prev === 0 ? images.length - 1 : prev - 1
                         )
                     }
-                    className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/80 backdrop-blur-sm items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300"
+                    className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/80 backdrop-blur-sm items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 cursor-pointer"
                     aria-label="Previous image"
                 >
                     ←
@@ -53,7 +53,7 @@ export default function ArchitectGallery({ images }: ArchitectGalleryProps) {
                             prev === images.length - 1 ? 0 : prev + 1
                         )
                     }
-                    className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/80 backdrop-blur-sm items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300"
+                    className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/80 backdrop-blur-sm items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 cursor-pointer"
                     aria-label="Next image"
                 >
                     →
