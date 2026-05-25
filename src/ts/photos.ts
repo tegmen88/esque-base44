@@ -14,7 +14,7 @@ export const photos = {
 
     japan: {
         title: "Japan",
-        region: "East Asia",
+        region: "East Asia 日本",
         description:
             "A photographic study of silence, movement and contrast — where urban density, soft light and cultural rhythm meet in quiet moments.",
         images: [

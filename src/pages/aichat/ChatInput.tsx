@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Button from "../../buttons/Button.tsx";
+import Button from "../buttons/ButtonNew.tsx";
 
 type Props = {
     onSend: (text: string) => void;

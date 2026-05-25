@@ -1,4 +1,4 @@
-import ShareButton from "../others/buttons/ShareButton.tsx";
+import ShareButton from "../buttons/ShareButton.tsx";
 
 export default function About() {
     return (

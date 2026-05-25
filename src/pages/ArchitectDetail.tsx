@@ -2,8 +2,8 @@ import { useParams } from "react-router-dom";
 import { architectProjects } from "../ts/architectProjects";
 import { archPhotos } from "../ts/archPhotos";
 
-import Button from "./others/buttons/Button.tsx";
-import ShareButton from "./others/buttons/ShareButton.tsx";
+import Button from "./buttons/ButtonNew.tsx";
+import ShareButton from "./buttons/ShareButton.tsx";
 import ArchitectGallery from "./architectesque/ArchitectGallery.tsx";
 
 export default function ArchitectDetail() {

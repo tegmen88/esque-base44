@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { editions } from "../../ts/bibliothequeEditions"
 import { trilogyLinks } from "../../ts/trilogyLinks"
-import ButtonNew from "../others/buttons/ButtonNew"
+import ButtonNew from "../buttons/ButtonNew"
 
 function shuffleArray<T>(array: T[]) {
     return [...array].sort(() => Math.random() - 0.5)
@@ -44,7 +44,7 @@ export default function HomeHero() {
                                 The Editorial Trilogy
                             </p>
 
-                            <h1 className="font-serif text-[4.2rem] sm:text-7xl md:text-8xl lg:text-[8.8rem] leading-[0.88] tracking-tight mb-8 sm:mb-10">
+                            <h1 className="font-serif text-[4.2rem] sm:text-7xl md:text-8xl lg:text-[6.8rem] leading-[0.88] tracking-tight mb-8 sm:mb-10">
                                 The
                                 <br />
                                 Ésque

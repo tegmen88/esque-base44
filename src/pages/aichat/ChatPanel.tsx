@@ -1,7 +1,7 @@
-import type { Message } from "../../../../types/chat";
-import ChatMessages from "./ChatMessages";
-import ChatInput from "./ChatInput";
-import ChatSuggestions from "./ChatSuggestions";
+import type { Message } from "../../types/chat.ts";
+import ChatMessages from "./ChatMessages.tsx";
+import ChatInput from "./ChatInput.tsx";
+import ChatSuggestions from "./ChatSuggestions.tsx";
 import React from "react";
 
 type Props = {

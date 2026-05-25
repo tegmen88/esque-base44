@@ -1,0 +1,26 @@
+import { architectProjects } from "./architectProjects";
+import { photos } from "./photos";
+import { editions } from "./bibliothequeEditions";
+
+export const searchIndex = [
+    ...Object.entries(architectProjects).map(([slug, item]) => ({
+        type: "project",
+        title: item.title,
+        url: `/architectesque/${slug}`,
+        content: `${item.title} ${item.city} ${item.location} ${item.intro}`,
+    })),
+
+    ...Object.entries(photos).map(([slug, item]) => ({
+        type: "country",
+        title: item.title,
+        url: `/photogenesque/${slug}`,
+        content: `${item.title} ${item.region} ${item.description}`,
+    })),
+
+    ...editions.map((item) => ({
+        type: "edition",
+        title: item.title,
+        url: `/bibliotheque/${item.slug}`,
+        content: `${item.title} ${item.region} ${item.year} ${item.description}`,
+    })),
+];
