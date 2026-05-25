@@ -1,109 +1,243 @@
-import ShareButton from "../buttons/ShareButton.tsx";
+import ShareButton from "../buttons/ShareButtonNew.tsx";
 
 export default function About() {
     return (
-        <section className="bg-white py-20 md:py-28">
+        <section className="bg-white py-16 md:py-22">
+
             <div className="max-w-3xl mx-auto px-6">
-                <p className="uppercase tracking-[0.25em] text-[11px] text-black/40 mb-5">
+
+                {/* INTRO */}
+
+                <p className="uppercase tracking-[0.24em] text-[10px] text-black/35 mb-4">
                     Independent Editorial Journal
                 </p>
 
-                <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl tracking-tight leading-none mb-12 md:mb-16 text-black/95">
+                <h1 className="
+                    font-serif
+                    text-4xl
+                    sm:text-5xl
+                    md:text-6xl
+                    leading-none
+                    tracking-tight
+                    text-black/95
+                    mb-10
+                ">
                     About
                 </h1>
 
-                <p className="text-xl sm:text-2xl md:text-3xl font-serif leading-[1.45] text-black/90 max-w-2xl mb-8">
-                    Ésque is an independent photographic journal exploring the relationship
-                    between landscape, architecture, and visual culture.
+                <p className="
+                    font-serif
+                    text-xl
+                    sm:text-2xl
+                    md:text-[2rem]
+                    leading-[1.45]
+                    text-black/90
+                    max-w-2xl
+                    mb-6
+                ">
+                    Ésque is an independent visual journal exploring atmosphere,
+                    architecture, movement and cultural memory through photography,
+                    essays and curated editorial editions.
                 </p>
 
-                <p className="text-[15px] sm:text-[17px] leading-8 text-black/70 mb-10">
-                    Photography is approached as observation rather than spectacle —
-                    focusing on atmosphere, structure, and spatial experience. Through
-                    travel, essays, and curated imagery, the journal documents places
-                    with an emphasis on visual rhythm, material presence, and cultural memory.
+                <p className="
+                    text-[15px]
+                    sm:text-[16px]
+                    leading-8
+                    text-black/68
+                    max-w-2xl
+                    mb-10
+                ">
+                    The project approaches photography as quiet observation rather than spectacle.
+                    Each series documents spaces through rhythm, texture, light and spatial presence —
+                    creating a slower visual experience beyond the pace of social media.
                 </p>
 
-                <div className="w-14 h-px bg-black/10 my-12" />
+                <div className="w-12 h-px bg-black/10 mb-10" />
 
-                <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4 text-black/90">
+                {/* OBSERVATION */}
+
+                <h2 className="
+                    font-serif
+                    text-2xl
+                    sm:text-3xl
+                    tracking-tight
+                    text-black/90
+                    mb-4
+                ">
                     On Observation
                 </h2>
 
-                <p className="text-[15px] sm:text-[17px] leading-8 text-black/70 mb-16 md:mb-20">
-                    We manage the entire creative process, from the initial shutter
-                    release to the final digital publication. Each curated edition
-                    examines a specific region or city, offering a slower and more
-                    lasting perspective beyond the noise of social media.
+                <p className="
+                    text-[15px]
+                    sm:text-[16px]
+                    leading-8
+                    text-black/68
+                    max-w-2xl
+                    mb-10
+                ">
+                    Each edition is developed from image selection to final publication
+                    as a complete editorial study. The journal moves between architecture,
+                    travel and visual culture, documenting places through long-form imagery
+                    and cinematic sequencing.
                 </p>
+
             </div>
 
             {/* OPTIONAL IMAGE */}
             {/*
-            <div className="my-16 md:my-20">
+            <div className="my-14 md:my-18">
                 <img
                     src="/images/about/landscape.jpg"
-                    className="w-full h-[55vh] md:h-[68vh] object-cover"
                     alt="Landscape"
+                    className="w-full h-[52vh] md:h-[68vh] object-cover"
                 />
             </div>
             */}
 
             <div className="max-w-3xl mx-auto px-6">
-                <p className="uppercase tracking-[0.25em] text-[11px] text-black/40 mb-5">
+
+                {/* TRILOGY */}
+
+                <p className="uppercase tracking-[0.24em] text-[10px] text-black/35 mb-4">
                     The Ésque Trilogy
                 </p>
 
-                <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-5 text-black/90">
-                    A Visual Editorial System
+                <h2 className="
+                    font-serif
+                    text-2xl
+                    sm:text-3xl
+                    tracking-tight
+                    text-black/90
+                    mb-4
+                ">
+                    A Curated Editorial System
                 </h2>
 
-                <p className="text-[15px] sm:text-[17px] leading-8 text-black/70 mb-14">
-                    What began as a personal idea has gradually evolved into a digital
-                    editorial ecosystem. The project documents places through travel,
-                    photography, and writing, organized into three complementary perspectives.
+                <p className="
+                    text-[15px]
+                    sm:text-[16px]
+                    leading-8
+                    text-black/68
+                    max-w-2xl
+                    mb-10
+                ">
+                    The journal is structured through three interconnected perspectives —
+                    photography, architecture and publication — forming a continuous visual archive.
                 </p>
 
-                <div className="group border-l border-black/10 pl-7 mb-12 transition-all duration-700 ease-out hover:border-black/30">
-                    <h3 className="font-serif text-xl sm:text-2xl mb-3 tracking-tight text-black/90">
+                {/* PHOTOGENESQUE */}
+
+                <div className="
+                    group
+                    border-l
+                    border-black/10
+                    pl-6
+                    mb-10
+                    transition-all
+                    duration-500
+                    hover:border-black/30
+                ">
+                    <h3 className="
+                        font-serif
+                        text-xl
+                        sm:text-2xl
+                        tracking-tight
+                        text-black/90
+                        mb-3
+                    ">
                         Photogénésque — The Moment
                     </h3>
 
-                    <p className="text-[15px] sm:text-[17px] leading-8 text-black/70 max-w-2xl">
-                        A visual gallery capturing the raw and spontaneous rhythm of everyday
-                        life. Street photography focuses on fleeting moments, light, and the
-                        quiet poetry of urban environments.
+                    <p className="
+                        text-[15px]
+                        sm:text-[16px]
+                        leading-8
+                        text-black/68
+                        max-w-2xl
+                    ">
+                        A photographic archive focused on fleeting gestures,
+                        urban silence, atmosphere and the poetry of everyday movement.
                     </p>
                 </div>
 
-                <div className="group border-l border-black/10 pl-7 mb-12 transition-all duration-700 ease-out hover:border-black/30">
-                    <h3 className="font-serif text-xl sm:text-2xl mb-3 tracking-tight text-black/90">
+                {/* ARCHITECTESQUE */}
+
+                <div className="
+                    group
+                    border-l
+                    border-black/10
+                    pl-6
+                    mb-10
+                    transition-all
+                    duration-500
+                    hover:border-black/30
+                ">
+                    <h3 className="
+                        font-serif
+                        text-xl
+                        sm:text-2xl
+                        tracking-tight
+                        text-black/90
+                        mb-3
+                    ">
                         Architectésque — The Structure
                     </h3>
 
-                    <p className="text-[15px] sm:text-[17px] leading-8 text-black/70 max-w-2xl">
-                        A study of the built environment exploring geometry, proportion,
-                        and material composition. Architectural observations reveal the
-                        structural logic and aesthetic language shaping cities.
+                    <p className="
+                        text-[15px]
+                        sm:text-[16px]
+                        leading-8
+                        text-black/68
+                        max-w-2xl
+                    ">
+                        A study of geometry, material language and spatial rhythm,
+                        examining how architecture shapes perception and movement.
                     </p>
                 </div>
 
-                <div className="group border-l border-black/10 pl-7 transition-all duration-700 ease-out hover:border-black/30">
-                    <h3 className="font-serif text-xl sm:text-2xl mb-3 tracking-tight text-black/90">
+                {/* BIBLIOTHESQUE */}
+
+                <div className="
+                    group
+                    border-l
+                    border-black/10
+                    pl-6
+                    transition-all
+                    duration-500
+                    hover:border-black/30
+                ">
+                    <h3 className="
+                        font-serif
+                        text-xl
+                        sm:text-2xl
+                        tracking-tight
+                        text-black/90
+                        mb-3
+                    ">
                         Bibliothésque — The Narrative
                     </h3>
 
-                    <p className="text-[15px] sm:text-[17px] leading-8 text-black/70 max-w-2xl">
-                        The project's digital library where photography and writing merge
-                        into curated editorial editions. Each publication forms a dialogue
-                        between architecture, geography, spatial and cultural memory.
+                    <p className="
+                        text-[15px]
+                        sm:text-[16px]
+                        leading-8
+                        text-black/68
+                        max-w-2xl
+                    ">
+                        A digital collection of cinematic editorial editions where
+                        photography, architecture and writing merge into long-form visual narratives.
                     </p>
                 </div>
 
-                <div className="pt-12 mt-14 border-t border-black/5">
+                {/* SHARE */}
+
+                <div className="pt-8 mt-10 border-t border-black/5">
                     <ShareButton />
                 </div>
+
             </div>
+
         </section>
     );
 }

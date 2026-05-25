@@ -3,7 +3,7 @@ import { architectProjects } from "../ts/architectProjects";
 import { archPhotos } from "../ts/archPhotos";
 
 import Button from "./buttons/ButtonNew.tsx";
-import ShareButton from "./buttons/ShareButton.tsx";
+import ShareButton from "./buttons/ShareButtonNew.tsx";
 import ArchitectGallery from "./architectesque/ArchitectGallery.tsx";
 
 export default function ArchitectDetail() {
@@ -200,15 +200,17 @@ export default function ArchitectDetail() {
                                 <div className="mb-20 md:mb-32 pt-10 border-t border-black/10">
                                     <div className="max-w-3xl">
                                         <p className="text-xs tracking-[0.3em] text-black/50 mb-4">
-                                            ARCHITECTÉSQUE MAGAZINE
+                                            RELATED EDITION
                                         </p>
 
                                         <h2 className="text-3xl font-serif mb-4">
-                                            Explore the magazine
+                                            Continue in Bibliothésque
                                         </h2>
 
-                                        <p className="text-black/60 mb-6">
-                                            Open the PDF magazine or download it to your device.
+                                        <p className="text-black/60 mb-6 max-w-xl leading-relaxed">
+                                            This architectural study continues as a full editorial edition
+                                            inside the Bibliothésque archive, where photography, sequencing
+                                            and written observations merge into a longer cinematic narrative.
                                         </p>
 
                                         <div className="flex flex-col sm:flex-row sm:items-start gap-5">
@@ -217,7 +219,7 @@ export default function ArchitectDetail() {
                                                 target="_blank"
                                                 rel="noreferrer"
                                             >
-                                                <Button>Open PDF</Button>
+                                                <Button>Read Edition</Button>
                                             </a>
 
                                             <ShareButton
