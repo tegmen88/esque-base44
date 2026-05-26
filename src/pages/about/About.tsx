@@ -1,4 +1,5 @@
 import ShareButton from "../buttons/ShareButtonNew.tsx";
+import AboutMap from "./AboutMap.tsx";
 
 export default function About() {
     return (
@@ -228,6 +229,25 @@ export default function About() {
                         A digital collection of cinematic editorial editions where
                         photography, architecture and writing merge into long-form visual narratives.
                     </p>
+                </div>
+
+                {/* LOCATION */}
+
+                <div className="pt-12 mt-12 border-t border-black/5">
+{/*                    <p className="uppercase tracking-[0.24em] text-[10px] text-black/35 mb-4">
+                        Geographic Presence
+                    </p>
+
+                    <h2 className="font-serif text-2xl sm:text-3xl tracking-tight text-black/90 mb-4">
+                        Stockholm
+                    </h2>
+
+                    <p className="text-[15px] sm:text-[16px] leading-8 text-black/68 max-w-2xl mb-8">
+                        Developed from Stockholm, Sweden — shaped by northern light,
+                        seasonal atmosphere and contemporary urban landscapes.
+                    </p>*/}
+
+                    <AboutMap />
                 </div>
 
                 {/* SHARE */}
