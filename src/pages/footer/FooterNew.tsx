@@ -1,22 +1,23 @@
 import { Link } from "react-router-dom";
+import SubscribeForm from "./SubscribeForm";
 
 export default function Footer() {
     return (
-        <footer className="mt-24 md:mt-32 border-t border-black/10 ">
+        <footer className="mt-24 md:mt-32 border-t border-black/10">
 
-            <div className="max-w-6xl mx-auto px-6 py-14 md:py-16">
+            <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-6 py-14 sm:py-16 md:py-18">
 
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-y-12 md:gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-14 lg:gap-x-12">
 
                     {/* BRAND */}
 
-                    <div className="md:col-span-5">
+                    <div className="lg:col-span-5">
 
-                        <p className="text-xs tracking-[0.28em] uppercase text-black/35 mb-5">
+                        <p className="mb-5 text-xs tracking-[0.28em] uppercase text-black/35">
                             Ésque Journal
                         </p>
 
-                        <h2 className="font-serif text-3xl sm:text-4xl leading-none mb-6">
+                        <h2 className="mb-6 font-serif text-3xl sm:text-4xl md:text-[2.75rem] leading-none">
                             Ésque
                         </h2>
 
@@ -28,40 +29,63 @@ export default function Footer() {
                     </div>
 
 
-                    {/* LINKS */}
+                    {/* RIGHT COLUMN */}
 
-                    <div className="md:col-span-3 md:col-start-8">
+                    <div className="lg:col-span-5 lg:col-start-8">
 
-                        <p className="text-xs tracking-[0.25em] uppercase text-black/35 mb-5">
-                            Navigation
-                        </p>
+                        {/* SUBSCRIBE */}
 
-                        <nav className="flex flex-col gap-3 text-sm sm:text-base font-serif">
+                        <div className="max-w-xl">
 
-                            <Link
-                                to="/about"
-                                className="opacity-60 hover:opacity-100 transition"
-                            >
-                                About
-                            </Link>
+                            <p className="mb-5 text-xs tracking-[0.25em] uppercase text-black/35">
+                                Editorial Letter
+                            </p>
 
-                            <Link
-                                to="/contact"
-                                className="opacity-60 hover:opacity-100 transition"
-                            >
-                                Contact
-                            </Link>
+                            <p className="mb-6 max-w-md text-sm sm:text-base leading-relaxed text-black/55">
+                                Selected writings and visual essays. Sent occasionally.
+                            </p>
 
-                            <a
-                                href="https://instagram.com"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="opacity-60 hover:opacity-100 transition"
-                            >
-                                Instagram
-                            </a>
+                            <SubscribeForm />
 
-                        </nav>
+                        </div>
+
+
+                        {/* NAVIGATION */}
+
+                        <div className="mt-10 sm:mt-12">
+
+                            <p className="mb-6 text-xs tracking-[0.25em] uppercase text-black/35">
+                                Navigation
+                            </p>
+
+                            <nav className="flex flex-wrap gap-x-10 sm:gap-x-12 gap-y-3 text-sm sm:text-base font-serif">
+
+                                <Link
+                                    to="/about"
+                                    className="text-black/60 hover:text-black transition-colors duration-500"
+                                >
+                                    About
+                                </Link>
+
+                                <Link
+                                    to="/contact"
+                                    className="text-black/60 hover:text-black transition-colors duration-500"
+                                >
+                                    Contact
+                                </Link>
+
+                                <a
+                                    href="https://instagram.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-black/60 hover:text-black transition-colors duration-500"
+                                >
+                                    Instagram
+                                </a>
+
+                            </nav>
+
+                        </div>
 
                     </div>
 
@@ -70,13 +94,29 @@ export default function Footer() {
 
                 {/* BOTTOM */}
 
-                <div className="mt-14 pt-6 border-t border-black/8 flex flex-col md:flex-row md:justify-between md:items-center gap-3 text-[11px] tracking-[0.12em] uppercase text-black/35">
+                <div className="
+                    mt-14 sm:mt-16
+                    pt-6
+                    border-t border-black/8
+
+                    flex flex-col
+                    sm:flex-row
+                    sm:justify-between
+                    sm:items-center
+
+                    gap-3 sm:gap-6
+
+                    text-[10px] sm:text-[11px]
+                    tracking-[0.12em]
+                    uppercase
+                    text-black/35
+                ">
 
                     <p>
                         © {new Date().getFullYear()} Ésque
                     </p>
 
-                    <p>
+                    <p className="sm:text-right">
                         All visual material protected by copyright
                     </p>
 
