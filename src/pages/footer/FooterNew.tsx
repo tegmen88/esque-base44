@@ -83,6 +83,15 @@ export default function Footer() {
                                     Instagram
                                 </a>
 
+                                <a
+                                    href="https://youtube.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-black/60 hover:text-black transition-colors duration-500"
+                                >
+                                    YouTube
+                                </a>
+
                             </nav>
 
                         </div>

@@ -1,0 +1,11 @@
+Options -MultiViews
+RewriteEngine On
+
+# 1. Tvinga HTTPS (gör att sidan blir varningsfri)
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Fixa så att React-router inte ger 404-fel vid omladdning
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
