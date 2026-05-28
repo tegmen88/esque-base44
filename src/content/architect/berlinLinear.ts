@@ -1,6 +1,6 @@
 const berlinLinear = {
     title: "Berlin Linear",
-    city: "Berlin",
+    city: "berlin",
     location: "Berlin, Germany",
     year: "2024",
 

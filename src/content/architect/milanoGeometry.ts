@@ -1,6 +1,6 @@
 const milanoGeometry = {
     title: "Milano Geometry",
-    city: "Milano",
+    city: "milano",
     location: "Milano, Italy",
     year: "2024",
 

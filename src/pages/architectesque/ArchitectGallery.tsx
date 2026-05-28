@@ -2,17 +2,21 @@ import { useEffect, useState } from "react"
 import { getArchitectGalleryImages } from "../../api/api"
 
 type ArchitectGalleryProps = {
+    city: string
     project: string
 }
 
-export default function ArchitectGallery({ project }: ArchitectGalleryProps) {
+export default function ArchitectGallery({
+                                             city,
+                                             project,
+                                         }: ArchitectGalleryProps) {
     const [selected, setSelected] = useState(0)
     const [images, setImages] = useState<string[]>([])
 
     useEffect(() => {
         async function loadImages() {
             try {
-                const result = await getArchitectGalleryImages(project)
+                const result = await getArchitectGalleryImages(city, project)
                 setImages(result.map((img) => img.url))
                 setSelected(0)
             } catch (error) {
@@ -22,7 +26,7 @@ export default function ArchitectGallery({ project }: ArchitectGalleryProps) {
         }
 
         void loadImages()
-    }, [project])
+    }, [city, project])
 
     if (!images || images.length === 0) return null
 

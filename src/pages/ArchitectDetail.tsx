@@ -173,7 +173,10 @@ export default function ArchitectDetail() {
                     if (section.type === "arch-magazine") {
                         return (
                             <div key={index}>
-                                <ArchitectGallery project={project} />
+                                <ArchitectGallery
+                                    city={data.city}
+                                    project={project}
+                                />
 
                                 <div className="mb-20 md:mb-32 pt-10 border-t border-black/10">
                                     <div className="max-w-3xl">
@@ -215,7 +218,10 @@ export default function ArchitectDetail() {
                 })}
 
                 {!data.sections.some((section: any) => section.type === "arch-magazine") && (
-                    <ArchitectGallery project={project} />
+                    <ArchitectGallery
+                        city={data.city}
+                        project={project}
+                    />
                 )}
             </div>
         </article>
