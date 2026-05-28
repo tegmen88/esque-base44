@@ -4,7 +4,7 @@ import Layout from "./layout/Layout";
 import Navigation from "./components/Navigation";
 
 import Photogenesque from "./pages/Photogenesque";
-import PhotogenesqueCountry from "./pages/PhotogenesqueCountry";
+import PhotogenesqueCountry from "./pages/PhotogenesqueCountryNew";
 
 import Architectesque from "./pages/Architectesque";
 import ArchitectDetail from "./pages/ArchitectDetail";

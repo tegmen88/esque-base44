@@ -1,14 +1,14 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { photos } from "../ts/photos.ts";
-import type { Country } from "../ts/photos.ts";
+import { photosold1 } from "../ts/photosold1.ts";
+import type { Country } from "../ts/photosold1.ts";
 
 export default function PhotogenesqueCountry() {
     const { country } = useParams<{ country: Country }>();
 
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-    if (!country || !(country in photos)) {
+    if (!country || !(country in photosold1)) {
         return (
             <section className="min-h-screen bg-white flex items-center justify-center px-6">
                 <div className="text-center">
@@ -25,7 +25,7 @@ export default function PhotogenesqueCountry() {
     }
 
     //const countryPhotos = photos[country];
-    const countryData = photos[country];
+    const countryData = photosold1[country];
     const countryPhotos = countryData.images;
 
     useEffect(() => {

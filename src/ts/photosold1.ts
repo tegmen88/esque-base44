@@ -1,4 +1,4 @@
-export const photos = {
+export const photosold1 = {
     italy: {
         title: "Italy",
         region: "Southern Europe",
@@ -40,4 +40,4 @@ export const photos = {
     },
 } as const;
 
-export type Country = keyof typeof photos;
+export type Country = keyof typeof photosold1;

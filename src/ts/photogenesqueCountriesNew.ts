@@ -1,0 +1,98 @@
+export const photogenesqueCountries = [
+    {
+        name: "Italy",
+        slug: "italy",
+        region: "Europe",
+        cover: "https://images.unsplash.com/photo-1529260830199-42c24126f198?q=80&w=800",
+    },
+    {
+        name: "Japan",
+        slug: "japan",
+        region: "Asia",
+        cover: "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=800",
+    },
+    {
+        name: "Sweden",
+        slug: "sweden",
+        region: "Europe",
+        cover: "https://images.unsplash.com/photo-1509356843151-3e7d96241e11?q=80&w=800",
+    },
+    {
+        name: "Turkey",
+        slug: "turkey",
+        region: "Middle East",
+        cover: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?q=80&w=800",
+    },
+    {
+        name: "Taiwan",
+        slug: "taiwan",
+        region: "Asia",
+        cover: "https://images.unsplash.com/photo-1519885277449-12eee5564d1a?q=80&w=800",
+    },
+    {
+        name: "Denmark",
+        slug: "denmark",
+        region: "Europe",
+        cover: "https://images.unsplash.com/photo-1507578207840-8f5c1c8b3c3c?q=80&w=800",
+    },
+    {
+        name: "Malta",
+        slug: "malta",
+        region: "Europe",
+        cover: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?q=80&w=800",
+    },
+    {
+        name: "China",
+        slug: "china",
+        region: "Asia",
+        cover: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=800",
+    },
+    {
+        name: "Norway",
+        slug: "norway",
+        region: "Europe",
+        cover: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800",
+    },
+    {
+        name: "Albania",
+        slug: "albania",
+        region: "Europe",
+        cover: "https://images.unsplash.com/photo-1526481280695-3c4691f9f5d3?q=80&w=800",
+    },
+    {
+        name: "France",
+        slug: "france",
+        region: "Europe",
+        cover: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=800",
+    },
+    {
+        name: "Greece",
+        slug: "greece",
+        region: "Europe",
+        cover: "https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=800",
+    },
+    {
+        name: "Indonesia",
+        slug: "indonesia",
+        region: "Asia",
+        cover: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?q=80&w=800",
+    },
+    {
+        name: "Maldives",
+        slug: "maldives",
+        region: "Asia",
+        cover: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=800",
+    },
+    {
+        name: "Saudi Arabia",
+        slug: "saudiarabia",
+        region: "Middle East",
+        cover: "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?q=80&w=800",
+    },
+    {
+        name: "Spain",
+        slug: "spain",
+        region: "Europe",
+        cover: "https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=800",
+    },
+] as const

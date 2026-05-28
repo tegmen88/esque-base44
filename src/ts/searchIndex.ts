@@ -1,5 +1,5 @@
 import { architectProjects } from "./architectProjects";
-import { photos } from "./photos";
+import { photosold1 } from "./photosold1.ts";
 import { editions } from "./bibliothequeEditions";
 
 export const searchIndex = [
@@ -10,7 +10,7 @@ export const searchIndex = [
         content: `${item.title} ${item.city} ${item.location} ${item.intro}`,
     })),
 
-    ...Object.entries(photos).map(([slug, item]) => ({
+    ...Object.entries(photosold1).map(([slug, item]) => ({
         type: "country",
         title: item.title,
         url: `/photogenesque/${slug}`,

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { photogenesqueCountries } from "../ts/photogenesqueCountries.ts"
+import { photogenesqueCountries } from "../ts/photogenesqueCountriesNew.ts"
 import { useState } from "react"
 
 export default function Photogenesque() {
