@@ -6,7 +6,7 @@ import Navigation from "./components/navigations/Navigation.tsx";
 import Photogenesque from "./pages/PhotogenesqueNew";
 import PhotogenesqueCountry from "./pages/PhotogenesqueCountryNew";
 
-import Architectesque from "./pages/Architectesque";
+import Architectesque from "./pages/ArchitectesqueNew";
 import ArchitectDetail from "./pages/ArchitectDetail";
 
 import Bibliothesque from "./pages/BibliothesqueNew";

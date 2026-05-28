@@ -5,7 +5,7 @@ import {
     getCountryImages,
     getCountryRegions,
     type GalleryImage,
-} from "../api/photogenesqueApi"
+} from "../api/api"
 import { photos } from "../ts/photosNew.ts"
 import type { Country } from "../ts/photosNew.ts"
 

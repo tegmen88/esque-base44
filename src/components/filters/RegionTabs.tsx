@@ -15,10 +15,10 @@ export default function RegionTabs({
                 <button
                     key={region}
                     onClick={() => setActiveRegion(region)}
-                    className={`px-2 py-1 md:px-3 md:py-1 transition ${
+                    className={`pb-2 inline-block transition ${
                         activeRegion === region
-                            ? "border-b border-black"
-                            : "opacity-50 hover:opacity-100"
+                            ? "border-b border-black text-black"
+                            : "text-black/45 hover:text-black"
                     }`}
                 >
                     {region}
