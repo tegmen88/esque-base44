@@ -1,6 +1,6 @@
-import {architectProjects} from "../../ts/architectProjects.ts";
-import {editions} from "../../ts/bibliothequeEditions.ts";
-import {photogenesqueCountries} from "../../ts/old/photogenesqueCountries.ts";
+import {architectProjects} from "../../../ts/architectProjects.ts";
+import {editions} from "../../../ts/bibliothequeEditions.ts";
+import {photogenesqueCountries} from "../../../ts/old/photogenesqueCountries.ts";
 
 
 export type SearchItem = {

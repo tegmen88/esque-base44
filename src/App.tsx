@@ -12,7 +12,7 @@ import ArchitectDetail from "./pages/ArchitectDetail";
 import Bibliothesque from "./pages/BibliothesqueNew";
 import EditionDetail from "./pages/EditionDetail";
 
-import SearchPage from "./pages/others/ai/search/SearchPage";
+import SearchPage from "./pages/garbage/search/SearchPage";
 
 import About from "./pages/about/About";
 import ContactA from "./pages/contact/ContactA";
