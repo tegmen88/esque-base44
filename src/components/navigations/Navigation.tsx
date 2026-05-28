@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import ChatWidget from "../pages/aichat/ChatWidget.tsx";
+import ChatWidget from "../../pages/aichat/ChatWidget.tsx";
 
 export default function Navigation() {
     const [open, setOpen] = useState(false);

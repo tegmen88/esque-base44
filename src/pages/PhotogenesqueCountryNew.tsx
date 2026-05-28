@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom"
 import { useEffect, useMemo, useState } from "react"
-import ArchiveFilterBar from "../components/ArchiveFilterBar"
+import ArchiveFilterBar from "../components/filters/ArchiveFilterBar.tsx"
 import {
     getCountryImages,
     getCountryRegions,

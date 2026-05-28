@@ -1,7 +1,7 @@
 import {Routes, Route} from "react-router-dom";
 import Layout from "./layout/Layout";
 
-import Navigation from "./components/Navigation";
+import Navigation from "./components/navigations/Navigation.tsx";
 
 import Photogenesque from "./pages/Photogenesque";
 import PhotogenesqueCountry from "./pages/PhotogenesqueCountryNew";

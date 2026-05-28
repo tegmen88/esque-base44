@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
-import SearchOverlay from "../pages/others/ai/search/SearchOverlay";
+import SearchOverlay from "../../pages/others/ai/search/SearchOverlay.tsx";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 
 export default function NavigationA() {
