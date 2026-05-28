@@ -1,23 +1,21 @@
-import { useParams } from "react-router-dom";
-import { architectProjects } from "../ts/architectProjects";
-import { archPhotos } from "../ts/archPhotos";
+import { useParams } from "react-router-dom"
+import { architectProjects } from "../ts/architectProjects"
 
-import Button from "./buttons/ButtonNew.tsx";
-import ShareButton from "./buttons/ShareButtonNew.tsx";
-import ArchitectGallery from "./architectesque/ArchitectGallery.tsx";
+import Button from "./buttons/ButtonNew.tsx"
+import ShareButton from "./buttons/ShareButtonNew.tsx"
+import ArchitectGallery from "./architectesque/ArchitectGallery.tsx"
 
 export default function ArchitectDetail() {
-    const { project } = useParams<{ project: string }>();
+    const { project } = useParams<{ project: string }>()
 
     if (!project) {
-        return <div className="py-40 text-center">Project not found</div>;
+        return <div className="py-40 text-center">Project not found</div>
     }
 
-    const data = architectProjects[project as keyof typeof architectProjects];
-    const galleryImages = archPhotos[project as keyof typeof archPhotos];
+    const data = architectProjects[project as keyof typeof architectProjects]
 
     if (!data) {
-        return <div className="py-40 text-center">Project not found</div>;
+        return <div className="py-40 text-center">Project not found</div>
     }
 
     return (
@@ -58,10 +56,7 @@ export default function ArchitectDetail() {
                     {data.sections[0]?.image && (
                         <div className="col-span-12 md:col-span-3">
                             <img
-                                src={
-                                    data.sections[0].image ||
-                                    "https://via.placeholder.com/600x800"
-                                }
+                                src={data.sections[0].image}
                                 alt={`${data.title} detail`}
                                 className="w-full h-[36vh] sm:h-[44vh] md:h-[72vh] object-cover"
                                 style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
@@ -81,15 +76,10 @@ export default function ArchitectDetail() {
                             >
                                 <div className="md:col-span-6">
                                     <img
-                                        src={
-                                            section.image ||
-                                            "https://via.placeholder.com/800x600"
-                                        }
+                                        src={section.image || "https://via.placeholder.com/800x600"}
                                         alt={section.caption || data.title}
                                         className="w-full h-auto max-h-[70vh] object-cover"
-                                        style={{
-                                            boxShadow: "0 10px 30px rgba(0,0,0,0.05)",
-                                        }}
+                                        style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
                                     />
                                 </div>
 
@@ -99,22 +89,17 @@ export default function ArchitectDetail() {
                                     </p>
                                 </div>
                             </div>
-                        );
+                        )
                     }
 
                     if (section.type === "full-image") {
                         return (
                             <div key={index} className="mb-20 md:mb-32">
                                 <img
-                                    src={
-                                        section.image ||
-                                        "https://via.placeholder.com/1200x800"
-                                    }
+                                    src={section.image || "https://via.placeholder.com/1200x800"}
                                     alt={section.caption || data.title}
                                     className="w-full h-auto max-h-[80vh] object-cover"
-                                    style={{
-                                        boxShadow: "0 10px 30px rgba(0,0,0,0.05)",
-                                    }}
+                                    style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
                                 />
 
                                 {section.caption && (
@@ -123,7 +108,7 @@ export default function ArchitectDetail() {
                                     </p>
                                 )}
                             </div>
-                        );
+                        )
                     }
 
                     if (section.type === "two-images") {
@@ -133,15 +118,10 @@ export default function ArchitectDetail() {
                                     {section.images.map((img: string, i: number) => (
                                         <img
                                             key={i}
-                                            src={
-                                                img ||
-                                                "https://via.placeholder.com/600x800"
-                                            }
+                                            src={img || "https://via.placeholder.com/600x800"}
                                             alt={`${data.title} image ${i + 1}`}
                                             className="w-full h-auto max-h-[75vh] object-cover"
-                                            style={{
-                                                boxShadow: "0 10px 30px rgba(0,0,0,0.05)",
-                                            }}
+                                            style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
                                         />
                                     ))}
                                 </div>
@@ -152,7 +132,7 @@ export default function ArchitectDetail() {
                                     </p>
                                 )}
                             </div>
-                        );
+                        )
                     }
 
                     if (section.type === "video") {
@@ -177,7 +157,7 @@ export default function ArchitectDetail() {
                                     </div>
                                 )}
                             </div>
-                        );
+                        )
                     }
 
                     if (section.type === "quote") {
@@ -187,15 +167,13 @@ export default function ArchitectDetail() {
                                     {section.text}
                                 </blockquote>
                             </div>
-                        );
+                        )
                     }
 
                     if (section.type === "arch-magazine") {
                         return (
                             <div key={index}>
-                                {galleryImages && (
-                                    <ArchitectGallery images={galleryImages} />
-                                )}
+                                <ArchitectGallery project={project} />
 
                                 <div className="mb-20 md:mb-32 pt-10 border-t border-black/10">
                                     <div className="max-w-3xl">
@@ -230,17 +208,16 @@ export default function ArchitectDetail() {
                                     </div>
                                 </div>
                             </div>
-                        );
+                        )
                     }
 
-                    return null;
+                    return null
                 })}
 
-                {galleryImages &&
-                    !data.sections.some((section: any) => section.type === "arch-magazine") && (
-                        <ArchitectGallery images={galleryImages} />
-                    )}
+                {!data.sections.some((section: any) => section.type === "arch-magazine") && (
+                    <ArchitectGallery project={project} />
+                )}
             </div>
         </article>
-    );
+    )
 }

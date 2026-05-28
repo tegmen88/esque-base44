@@ -1,13 +1,30 @@
-import { useState } from "react";
+import { useEffect, useState } from "react"
+import { getArchitectGalleryImages } from "../../api/api"
 
 type ArchitectGalleryProps = {
-    images: readonly string[];
-};
+    project: string
+}
 
-export default function ArchitectGallery({ images }: ArchitectGalleryProps) {
-    const [selected, setSelected] = useState(0);
+export default function ArchitectGallery({ project }: ArchitectGalleryProps) {
+    const [selected, setSelected] = useState(0)
+    const [images, setImages] = useState<string[]>([])
 
-    if (!images || images.length === 0) return null;
+    useEffect(() => {
+        async function loadImages() {
+            try {
+                const result = await getArchitectGalleryImages(project)
+                setImages(result.map((img) => img.url))
+                setSelected(0)
+            } catch (error) {
+                console.error(error)
+                setImages([])
+            }
+        }
+
+        void loadImages()
+    }, [project])
+
+    if (!images || images.length === 0) return null
 
     return (
         <section className="mb-20 md:mb-32 pt-10 border-t border-black/10">
@@ -64,7 +81,7 @@ export default function ArchitectGallery({ images }: ArchitectGalleryProps) {
                 {images.map((img, index) => (
                     <button
                         type="button"
-                        key={index}
+                        key={`${img}-${index}`}
                         onClick={() => setSelected(index)}
                         className={`relative flex-shrink-0 transition-all duration-300 ${
                             selected === index
@@ -86,5 +103,5 @@ export default function ArchitectGallery({ images }: ArchitectGalleryProps) {
                 ))}
             </div>
         </section>
-    );
+    )
 }

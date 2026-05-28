@@ -52,6 +52,23 @@ export async function getCountryImages(
     return data.images ?? []
 }
 
+export async function getArchitectGalleryImages(
+    project: string
+): Promise<GalleryImage[]> {
+    const params = new URLSearchParams({ project })
+
+    const res = await fetch(
+        `${API_BASE}/architectesque/images?${params.toString()}`
+    )
+
+    if (!res.ok) {
+        throw new Error("Could not load architect gallery images")
+    }
+
+    const data = await res.json()
+    return data.images ?? []
+}
+
 /*
 =========================================================
 ARCHITECTESQUE

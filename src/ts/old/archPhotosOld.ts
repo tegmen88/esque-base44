@@ -1,4 +1,4 @@
-export const archPhotos = {
+export const archPhotosOld = {
     "milano-geometry": [
         "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=1600",
         "https://images.unsplash.com/photo-1529429617124-95b109e86bb8?q=80&w=1600",
@@ -36,4 +36,4 @@ export const archPhotos = {
     ],
 } as const;
 
-export type ArchProjectSlug = keyof typeof archPhotos;
+export type ArchProjectSlug = keyof typeof archPhotosOld;
