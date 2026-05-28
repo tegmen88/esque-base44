@@ -12,6 +12,17 @@ export const editions = [
     },
 
     {
+        title: "Albanésque",
+        slug: "albanesque",
+        cover: "https://images.unsplash.com/photo-1526481280695-3c4691f9f5d3?q=80&w=800",
+        pdf: "/pdf/albanesque.pdf",
+        region: "Europe",
+        year: 2025,
+        description:
+            "Mountain landscapes, Adriatic atmosphere and layered Balkan textures."
+    },
+
+    {
         title: "Anatolianésque",
         slug: "anatolianesque",
         cover: "https://images.unsplash.com/photo-1544989164-31dc3c645987?q=80&w=800",
@@ -56,6 +67,17 @@ export const editions = [
     },
 
     {
+        title: "Danésque",
+        slug: "danesque",
+        cover: "https://images.unsplash.com/photo-1507578207840-8f5c1c8b3c3c?q=80&w=800",
+        pdf: "/pdf/danesque.pdf",
+        region: "Europe",
+        year: 2022,
+        description:
+            "Copenhagen minimalism, Nordic light and restrained urban form."
+    },
+
+    {
         title: "Françésque",
         slug: "francesque",
         cover: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=800",
@@ -64,6 +86,28 @@ export const editions = [
         year: 2026,
         description:
             "A visual study of Parisian architecture and atmosphere."
+    },
+
+    {
+        title: "Grecianésque",
+        slug: "grecianesque",
+        cover: "https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=800",
+        pdf: "/pdf/grecianesque.pdf",
+        region: "Europe",
+        year: 2023,
+        description:
+            "White stone villages, island rhythm and Mediterranean silence."
+    },
+
+    {
+        title: "Indonésque",
+        slug: "indonesque",
+        cover: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?q=80&w=800",
+        pdf: "/pdf/indonesque.pdf",
+        region: "Asia",
+        year: 2025,
+        description:
+            "Tropical atmosphere, layered density and humid cinematic light."
     },
 
     {
@@ -81,7 +125,7 @@ export const editions = [
         title: "Japanésque",
         slug: "japanesque",
         cover: "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=800",
-        pdf: "https://cdn.esque.com/editions/japanesque.pdf",
+        pdf: "/pdf/japanesque.pdf",
         region: "Asia",
         year: 2024,
         description:
@@ -89,10 +133,21 @@ export const editions = [
     },
 
     {
+        title: "Maldivésque",
+        slug: "maldivesque",
+        cover: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=800",
+        pdf: "/pdf/maldivesque.pdf",
+        region: "Asia",
+        year: 2025,
+        description:
+            "Ocean atmosphere, soft horizons and isolated tropical stillness."
+    },
+
+    {
         title: "Maltésque",
         slug: "maltesque",
         cover: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?q=80&w=800",
-        pdf: "https://cdn.esque.com/editions/maltesque.pdf",
+        pdf: "/pdf/maltesque.pdf",
         region: "Europe",
         year: 2022,
         description:
@@ -111,14 +166,25 @@ export const editions = [
     },
 
     {
-        title: "South Americanésque",
-        slug: "southamericanesque",
-        cover: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=800",
-        pdf: "/pdf/southamericanesque.pdf",
-        region: "Americas",
-        year: 2004,
+        title: "Norvégésque",
+        slug: "norvegesque",
+        cover: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800",
+        pdf: "/pdf/norvegesque.pdf",
+        region: "Europe",
+        year: 2021,
         description:
-            "Mountains, density and expressive South American energy."
+            "Cold Nordic atmosphere, fjord landscapes and restrained spatial calm."
+    },
+
+    {
+        title: "Saudiésque",
+        slug: "saudiesque",
+        cover: "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?q=80&w=800",
+        pdf: "/pdf/saudiesque.pdf",
+        region: "Middle East",
+        year: 2025,
+        description:
+            "Desert geometry, silence and contemporary Arabian architecture."
     },
 
     {
@@ -130,6 +196,17 @@ export const editions = [
         year: 2010,
         description:
             "Nordic light, restraint and architectural calmness."
+    },
+
+    {
+        title: "South Americanésque",
+        slug: "southamericanesque",
+        cover: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=800",
+        pdf: "/pdf/southamericanesque.pdf",
+        region: "Americas",
+        year: 2004,
+        description:
+            "Mountains, density and expressive South American energy."
     },
 
     {
@@ -152,6 +229,83 @@ export const editions = [
         year: 2023,
         description:
             "Dense cities, neon atmosphere and layered modernism."
+    },
+
+    {
+        title: "Turquésque",
+        slug: "turquesque",
+        cover: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?q=80&w=800",
+        pdf: "/pdf/turquesque.pdf",
+        region: "Middle East",
+        year: 2025,
+        description:
+            "Layered coastlines, evening atmosphere and contemporary Anatolian rhythm."
+    },
+
+    {
+        title: "Egyptianésque",
+        slug: "egyptianesque",
+        cover: "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?q=80&w=800",
+        pdf: "/pdf/egyptianesque.pdf",
+        region: "Africa",
+        year: 2024,
+        description:
+            "Ancient geometry, Nile atmosphere and cinematic desert silence."
+    },
+
+        {
+            title: "Moroccanésque",
+            slug: "moroccanesque",
+            cover: "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800",
+            pdf: "/pdf/moroccanesque.pdf",
+            region: "Africa",
+            year: 2025,
+            description:
+                "Terracotta textures, desert light and layered Moroccan atmosphere."
+        },
+
+    {
+        title: "Kenyanésque",
+        slug: "kenyanesque",
+        cover: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=800",
+        pdf: "/pdf/kenyanesque.pdf",
+        region: "Africa",
+        year: 2025,
+        description:
+            "Savannah horizons, warm evening tones and contemporary East African rhythm."
+    },
+
+    {
+        title: "Ethiopianésque",
+        slug: "ethiopianesque",
+        cover: "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=800",
+        pdf: "/pdf/ethiopianesque.pdf",
+        region: "Africa",
+        year: 2025,
+        description:
+            "Highland landscapes, layered history and textured urban atmosphere."
+    },
+
+    {
+        title: "Tanzanianésque",
+        slug: "tanzanianesque",
+        cover: "https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=800",
+        pdf: "/pdf/tanzanianesque.pdf",
+        region: "Africa",
+        year: 2024,
+        description:
+            "Coastal stillness, tropical light and cinematic East African landscapes."
+    },
+
+    {
+        title: "South Africanésque",
+        slug: "southafricanesque",
+        cover: "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=800",
+        pdf: "/pdf/southafricanesque.pdf",
+        region: "Africa",
+        year: 2026,
+        description:
+            "Urban contrast, coastline atmosphere and layered Southern African identity."
     }
 
 ]

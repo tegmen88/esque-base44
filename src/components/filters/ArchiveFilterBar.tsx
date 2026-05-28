@@ -21,19 +21,22 @@ export default function ArchiveFilterBar({
 
     return (
         <div className="flex flex-wrap gap-6 mb-12 text-sm">
-            <select
-                value={region}
-                onChange={(e) => setRegion(e.target.value)}
-                className={inputClass}
-            >
-                <option value="All">All regions</option>
 
-                {regions.map((r) => (
-                    <option key={r} value={r}>
-                        {r}
-                    </option>
-                ))}
-            </select>
+            {regions.length > 0 && (
+                <select
+                    value={region}
+                    onChange={(e) => setRegion(e.target.value)}
+                    className={inputClass}
+                >
+                    <option value="All">All regions</option>
+
+                    {regions.map((r) => (
+                        <option key={r} value={r}>
+                            {r}
+                        </option>
+                    ))}
+                </select>
+            )}
 
             <select
                 value={sort}

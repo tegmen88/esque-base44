@@ -3,13 +3,13 @@ import Layout from "./layout/Layout";
 
 import Navigation from "./components/navigations/Navigation.tsx";
 
-import Photogenesque from "./pages/Photogenesque";
+import Photogenesque from "./pages/PhotogenesqueNew";
 import PhotogenesqueCountry from "./pages/PhotogenesqueCountryNew";
 
 import Architectesque from "./pages/Architectesque";
 import ArchitectDetail from "./pages/ArchitectDetail";
 
-import Bibliothesque from "./pages/Bibliothesque";
+import Bibliothesque from "./pages/BibliothesqueNew";
 import EditionDetail from "./pages/EditionDetail";
 
 import SearchPage from "./pages/others/ai/search/SearchPage";
