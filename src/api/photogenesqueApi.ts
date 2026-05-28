@@ -1,5 +1,5 @@
 const API_BASE = import.meta.env.VITE_GALLERY_API_URL
-console.log("VITE_GALLERY_API_URL:", API_BASE)
+//console.log("VITE_GALLERY_API_URL:", API_BASE)
 
 export type GalleryImage = {
     key: string

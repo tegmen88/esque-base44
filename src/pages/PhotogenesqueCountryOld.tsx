@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { photosold1 } from "../ts/old/photosold1.ts";
 import type { Country } from "../ts/old/photosold1.ts";
 
-export default function PhotogenesqueCountry() {
+export default function PhotogenesqueCountryOld() {
     const { country } = useParams<{ country: Country }>();
 
     const [activeIndex, setActiveIndex] = useState<number | null>(null);
