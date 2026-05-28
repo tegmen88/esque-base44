@@ -2,33 +2,32 @@ import { useEffect, useState } from "react"
 import { getArchitectGalleryImages } from "../../api/api"
 
 type ArchitectGalleryProps = {
+    city: string
     project: string
-    fallbackImages?: readonly string[]
 }
 
 export default function ArchitectGallery({
+                                             city,
                                              project,
-                                             fallbackImages = [],
                                          }: ArchitectGalleryProps) {
     const [selected, setSelected] = useState(0)
-    const [images, setImages] = useState<string[]>([...fallbackImages])
+    const [images, setImages] = useState<string[]>([])
 
     useEffect(() => {
         async function loadImages() {
             try {
-                const result = await getArchitectGalleryImages(project)
+                const result = await getArchitectGalleryImages(city, project)
 
-                if (result.length > 0) {
-                    setImages(result.map((img) => img.url))
-                    setSelected(0)
-                }
+                setImages(result.map((img) => img.url))
+                setSelected(0)
             } catch (error) {
                 console.error(error)
+                setImages([])
             }
         }
 
         void loadImages()
-    }, [project])
+    }, [city, project])
 
     if (!images || images.length === 0) return null
 
