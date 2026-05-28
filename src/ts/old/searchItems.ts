@@ -1,6 +1,6 @@
-import {editions} from "./bibliothequeEditions.ts";
+import {editions} from "../bibliothequeEditions.ts";
 import {photogenesqueCountries} from "./photogenesqueCountries.ts";
-import {architectProjects} from "./architectProjects.ts";
+import {architectProjects} from "../architectProjects.ts";
 
 
 export const searchItems = [

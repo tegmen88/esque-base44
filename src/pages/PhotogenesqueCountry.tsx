@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { photosold1 } from "../ts/photosold1.ts";
-import type { Country } from "../ts/photosold1.ts";
+import { photosold1 } from "../ts/old/photosold1.ts";
+import type { Country } from "../ts/old/photosold1.ts";
 
 export default function PhotogenesqueCountry() {
     const { country } = useParams<{ country: Country }>();

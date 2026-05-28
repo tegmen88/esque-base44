@@ -1,5 +1,5 @@
 import Fuse from "fuse.js"
-import { searchItems } from "../ts/searchItems"
+import { searchItems } from "../ts/old/searchItems.ts"
 
 const fuse = new Fuse(searchItems, {
     keys: ["title", "region", "location"],

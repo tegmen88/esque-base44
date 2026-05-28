@@ -7,7 +7,7 @@ import { Autoplay, EffectFade } from "swiper/modules";
 import "swiper/css/effect-fade";
 
 import "../../css/swiper.css";
-import { photos } from "../../ts/photosold.ts";
+import { photos } from "../../ts/old/photosold.ts";
 import {useMemo} from "react";
 
 export default function HomeSwiper() {

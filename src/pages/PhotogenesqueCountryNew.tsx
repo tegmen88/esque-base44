@@ -143,7 +143,7 @@ export default function PhotogenesqueCountry() {
     return (
         <main className="bg-white min-h-screen overflow-x-hidden">
             <section className="max-w-6xl mx-auto px-5 sm:px-6 py-20 md:py-24">
-                <div className="mb-14 md:mb-20">
+                <div className="mb-8 md:mb-10">
                     <p className="text-xs tracking-[0.3em] text-black/45 mb-4">
                         PHOTOGÉNÉSQUE
                     </p>

@@ -1,6 +1,6 @@
-import { architectProjects } from "./architectProjects";
+import { architectProjects } from "../architectProjects.ts";
 import { photosold1 } from "./photosold1.ts";
-import { editions } from "./bibliothequeEditions";
+import { editions } from "../bibliothequeEditions.ts";
 
 export const searchIndex = [
     ...Object.entries(architectProjects).map(([slug, item]) => ({

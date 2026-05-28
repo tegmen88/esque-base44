@@ -17,12 +17,14 @@ export default function ArchiveFilterBar({
                                              search,
                                              setSearch,
                                          }: ArchiveFilterBarProps) {
+    const inputClass = "border px-3 py-1 bg-white text-sm"
+
     return (
-        <div className="flex flex-wrap gap-6 mb-16 text-sm">
+        <div className="flex flex-wrap gap-6 mb-12 text-sm">
             <select
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
-                className="border border-black px-4 py-2 bg-white font-serif text-base"
+                className={inputClass}
             >
                 <option value="All">All regions</option>
 
@@ -36,7 +38,7 @@ export default function ArchiveFilterBar({
             <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="border border-black px-4 py-2 bg-white font-serif text-base"
+                className={inputClass}
             >
                 <option value="newest">Newest</option>
                 <option value="oldest">Oldest</option>
@@ -49,7 +51,7 @@ export default function ArchiveFilterBar({
                 placeholder="Search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="border border-black px-4 py-2 bg-white font-serif text-base"
+                className={inputClass}
             />
         </div>
     )
