@@ -4,7 +4,7 @@ export const editions = [
         title: "Aegeanésque",
         slug: "aegeanesque",
         cover: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800",
-        pdf: "/pdf/aegeanesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/aegeanesque.pdf",
         region: "Europe",
         year: 2023,
         description:
@@ -15,7 +15,7 @@ export const editions = [
         title: "Albanésque",
         slug: "albanesque",
         cover: "https://images.unsplash.com/photo-1526481280695-3c4691f9f5d3?q=80&w=800",
-        pdf: "/pdf/albanesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/albanesque.pdf",
         region: "Europe",
         year: 2025,
         description:
@@ -26,7 +26,7 @@ export const editions = [
         title: "Anatolianésque",
         slug: "anatolianesque",
         cover: "https://images.unsplash.com/photo-1544989164-31dc3c645987?q=80&w=800",
-        pdf: "/pdf/anatolianesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/anatolianesque.pdf",
         region: "Asia",
         year: 2024,
         description:
@@ -37,7 +37,7 @@ export const editions = [
         title: "Arabésque",
         slug: "arabesque",
         cover: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=800",
-        pdf: "/pdf/arabesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/arabesque.pdf",
         region: "Middle East",
         year: 2024,
         description:
@@ -48,7 +48,7 @@ export const editions = [
         title: "Balkanésque",
         slug: "balkanesque",
         cover: "https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=800",
-        pdf: "/pdf/balkanesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/balkanesque.pdf",
         region: "Europe",
         year: 2013,
         description:
@@ -59,7 +59,7 @@ export const editions = [
         title: "Chinésque",
         slug: "chinesque",
         cover: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=800",
-        pdf: "/pdf/chinesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/chinesque.pdf",
         region: "Asia",
         year: 2020,
         description:
@@ -70,7 +70,7 @@ export const editions = [
         title: "Danésque",
         slug: "danesque",
         cover: "https://images.unsplash.com/photo-1507578207840-8f5c1c8b3c3c?q=80&w=800",
-        pdf: "/pdf/danesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/danesque.pdf",
         region: "Europe",
         year: 2022,
         description:
@@ -81,7 +81,7 @@ export const editions = [
         title: "Françésque",
         slug: "francesque",
         cover: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=800",
-        pdf: "/pdf/francesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/francesque.pdf",
         region: "Europe",
         year: 2026,
         description:
@@ -92,7 +92,7 @@ export const editions = [
         title: "Grecianésque",
         slug: "grecianesque",
         cover: "https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=800",
-        pdf: "/pdf/grecianesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/grecianesque.pdf",
         region: "Europe",
         year: 2023,
         description:
@@ -103,7 +103,7 @@ export const editions = [
         title: "Indonésque",
         slug: "indonesque",
         cover: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?q=80&w=800",
-        pdf: "/pdf/indonesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/indonesque.pdf",
         region: "Asia",
         year: 2025,
         description:
@@ -114,7 +114,7 @@ export const editions = [
         title: "Italiésque",
         slug: "italiesque",
         cover: "https://images.unsplash.com/photo-1529260830199-42c24126f198?q=80&w=800",
-        pdf: "/pdf/italiesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/italiesque.pdf",
         region: "Europe",
         year: 2023,
         description:
@@ -125,7 +125,7 @@ export const editions = [
         title: "Japanésque",
         slug: "japanesque",
         cover: "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=800",
-        pdf: "/pdf/japanesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/japanesque.pdf",
         region: "Asia",
         year: 2024,
         description:
@@ -136,7 +136,7 @@ export const editions = [
         title: "Maldivésque",
         slug: "maldivesque",
         cover: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=800",
-        pdf: "/pdf/maldivesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/maldivesque.pdf",
         region: "Asia",
         year: 2025,
         description:
@@ -147,7 +147,7 @@ export const editions = [
         title: "Maltésque",
         slug: "maltesque",
         cover: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?q=80&w=800",
-        pdf: "/pdf/maltesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/maltesque.pdf",
         region: "Europe",
         year: 2022,
         description:
@@ -158,7 +158,7 @@ export const editions = [
         title: "North Americanésque",
         slug: "northamericanesque",
         cover: "https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=800",
-        pdf: "/pdf/northamericanesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/northamericanesque.pdf",
         region: "Americas",
         year: 2024,
         description:
@@ -169,7 +169,7 @@ export const editions = [
         title: "Norvégésque",
         slug: "norvegesque",
         cover: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800",
-        pdf: "/pdf/norvegesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/norvegesque.pdf",
         region: "Europe",
         year: 2021,
         description:
@@ -180,7 +180,7 @@ export const editions = [
         title: "Saudiésque",
         slug: "saudiesque",
         cover: "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?q=80&w=800",
-        pdf: "/pdf/saudiesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/saudiesque.pdf",
         region: "Middle East",
         year: 2025,
         description:
@@ -191,7 +191,7 @@ export const editions = [
         title: "Scandinaviésque",
         slug: "scandinavesque",
         cover: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800",
-        pdf: "/pdf/scandinavesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/scandinavesque.pdf",
         region: "Europe",
         year: 2010,
         description:
@@ -202,7 +202,7 @@ export const editions = [
         title: "South Americanésque",
         slug: "southamericanesque",
         cover: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=800",
-        pdf: "/pdf/southamericanesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/southamericanesque.pdf",
         region: "Americas",
         year: 2004,
         description:
@@ -213,7 +213,7 @@ export const editions = [
         title: "Spaniésque",
         slug: "spaniesque",
         cover: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=800",
-        pdf: "/pdf/spaniesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/spaniesque.pdf",
         region: "Europe",
         year: 2014,
         description:
@@ -224,7 +224,7 @@ export const editions = [
         title: "Taiwanésque",
         slug: "taiwanesque",
         cover: "https://images.unsplash.com/photo-1519885277449-12eee5564d1a?q=80&w=800",
-        pdf: "/pdf/taiwanesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/taiwanesque.pdf",
         region: "Asia",
         year: 2023,
         description:
@@ -235,7 +235,7 @@ export const editions = [
         title: "Turquésque",
         slug: "turquesque",
         cover: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?q=80&w=800",
-        pdf: "/pdf/turquesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/turquesque.pdf",
         region: "Middle East",
         year: 2025,
         description:
@@ -246,29 +246,29 @@ export const editions = [
         title: "Egyptianésque",
         slug: "egyptianesque",
         cover: "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?q=80&w=800",
-        pdf: "/pdf/egyptianesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/egyptianesque.pdf",
         region: "Africa",
         year: 2024,
         description:
             "Ancient geometry, Nile atmosphere and cinematic desert silence."
     },
 
-        {
-            title: "Moroccanésque",
-            slug: "moroccanesque",
-            cover: "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800",
-            pdf: "/pdf/moroccanesque.pdf",
-            region: "Africa",
-            year: 2025,
-            description:
-                "Terracotta textures, desert light and layered Moroccan atmosphere."
-        },
+    {
+        title: "Moroccanésque",
+        slug: "moroccanesque",
+        cover: "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/moroccanesque.pdf",
+        region: "Africa",
+        year: 2025,
+        description:
+            "Terracotta textures, desert light and layered Moroccan atmosphere."
+    },
 
     {
         title: "Kenyanésque",
         slug: "kenyanesque",
         cover: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=800",
-        pdf: "/pdf/kenyanesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/kenyanesque.pdf",
         region: "Africa",
         year: 2025,
         description:
@@ -279,7 +279,7 @@ export const editions = [
         title: "Ethiopianésque",
         slug: "ethiopianesque",
         cover: "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=800",
-        pdf: "/pdf/ethiopianesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/ethiopianesque.pdf",
         region: "Africa",
         year: 2025,
         description:
@@ -290,7 +290,7 @@ export const editions = [
         title: "Tanzanianésque",
         slug: "tanzanianesque",
         cover: "https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=800",
-        pdf: "/pdf/tanzanianesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/tanzanianesque.pdf",
         region: "Africa",
         year: 2024,
         description:
@@ -301,7 +301,7 @@ export const editions = [
         title: "South Africanésque",
         slug: "southafricanesque",
         cover: "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=800",
-        pdf: "/pdf/southafricanesque.pdf",
+        pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/southafricanesque.pdf",
         region: "Africa",
         year: 2026,
         description:
