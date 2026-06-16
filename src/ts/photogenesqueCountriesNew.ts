@@ -3,7 +3,7 @@ export const photogenesqueCountries = [
         name: "Italy",
         slug: "italy",
         region: "Europe",
-        cover: "https://images.unsplash.com/photo-1529260830199-42c24126f198?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/manarola/DJI_0009.jpg?q=80&w=800",
     },
     {
         name: "Japan",
@@ -15,13 +15,13 @@ export const photogenesqueCountries = [
         name: "Sweden",
         slug: "sweden",
         region: "Europe",
-        cover: "https://images.unsplash.com/photo-1509356843151-3e7d96241e11?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/IMG_7724.jpg?q=80&w=800",
     },
     {
         name: "Turkey",
         slug: "turkey",
         region: "Middle East",
-        cover: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/istanbul/IMG_9111.jpg?q=80&w=800",
     },
     {
         name: "Taiwan",
@@ -39,7 +39,7 @@ export const photogenesqueCountries = [
         name: "Malta",
         slug: "malta",
         region: "Europe",
-        cover: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/malta/valetta/20231025_132850.jpg?q=80&w=800",
     },
     {
         name: "China",
@@ -51,7 +51,7 @@ export const photogenesqueCountries = [
         name: "Norway",
         slug: "norway",
         region: "Europe",
-        cover: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/norway/20190622_003507374_iOS.jpg?q=80&w=800",
     },
     {
         name: "Albania",
@@ -63,7 +63,7 @@ export const photogenesqueCountries = [
         name: "France",
         slug: "france",
         region: "Europe",
-        cover: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/bonifacio/20260605_104825.jpg?q=80&w=800",
     },
     {
         name: "Greece",
@@ -87,7 +87,7 @@ export const photogenesqueCountries = [
         name: "Saudi Arabia",
         slug: "saudiarabia",
         region: "Middle East",
-        cover: "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/saudiarabia/medina/20191030_084919772_iOS.jpg?q=80&w=800",
     },
     {
         name: "Spain",
