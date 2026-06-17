@@ -69,7 +69,7 @@ export const photogenesqueCountries = [
         name: "Greece",
         slug: "greece",
         region: "Europe",
-        cover: "https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/santorini/20230509_125646.jpg?q=80&w=800",
     },
     {
         name: "Indonesia",
