@@ -57,7 +57,7 @@ export const photogenesqueCountries = [
         name: "Albania",
         slug: "albania",
         region: "Europe",
-        cover: "https://images.unsplash.com/photo-1526481280695-3c4691f9f5d3?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/albania/DJI_0072.jpg?q=80&w=800",
     },
     {
         name: "France",

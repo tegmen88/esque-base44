@@ -69,7 +69,7 @@ export default function ContactA() {
                 {/* FORM */}
 
                 <form
-                    action="https://formspree.io/f/xdawnpba"
+                    action="https://formspree.io/f/xpqgplqq"
                     method="POST"
                     className="space-y-8"
                 >

@@ -3,7 +3,7 @@ export const editions = [
     {
         title: "Aegeanésque",
         slug: "aegeanesque",
-        cover: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/mykonos/20230520_163816.jpg?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/aegeanesque.pdf",
         region: "Europe",
         year: 2023,
@@ -14,7 +14,7 @@ export const editions = [
     {
         title: "Albanésque",
         slug: "albanesque",
-        cover: "https://images.unsplash.com/photo-1526481280695-3c4691f9f5d3?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/albania/Screenshot_20260617-203046.jpg?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/albanesque.pdf",
         region: "Europe",
         year: 2025,
@@ -80,7 +80,7 @@ export const editions = [
     {
         title: "Françésque",
         slug: "francesque",
-        cover: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/bastia/20260612_193351.jpg",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/francesque.pdf",
         region: "Europe",
         year: 2026,
@@ -91,7 +91,7 @@ export const editions = [
     {
         title: "Grecianésque",
         slug: "grecianesque",
-        cover: "https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/santorini/IMG_0201.jpg?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/grecianesque.pdf",
         region: "Europe",
         year: 2023,
@@ -113,7 +113,7 @@ export const editions = [
     {
         title: "Italiésque",
         slug: "italiesque",
-        cover: "https://images.unsplash.com/photo-1529260830199-42c24126f198?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/riomaggiore/20230810_182201+(7).jpg?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/italiesque.pdf",
         region: "Europe",
         year: 2023,
@@ -146,7 +146,7 @@ export const editions = [
     {
         title: "Maltésque",
         slug: "maltesque",
-        cover: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/malta/mdina/20231025_110749.jpg?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/maltesque.pdf",
         region: "Europe",
         year: 2022,
@@ -179,7 +179,7 @@ export const editions = [
     {
         title: "Saudiésque",
         slug: "saudiesque",
-        cover: "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/saudiarabia/medina/20191030_035026267_iOS.jpg?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/saudiesque.pdf",
         region: "Middle East",
         year: 2025,
@@ -234,7 +234,7 @@ export const editions = [
     {
         title: "Turquésque",
         slug: "turquesque",
-        cover: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/istanbul/20230714_174741.jpg?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/turquesque.pdf",
         region: "Middle East",
         year: 2025,
