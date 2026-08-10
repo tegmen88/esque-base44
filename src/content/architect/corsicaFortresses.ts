@@ -4,7 +4,7 @@ const corsicaFortresses = {
     location: "Corsica, France",
     year: "2026",
 
-    hero: "?q=80&w=1200",
+    hero: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/calvi/20260610_153255.jpg?q=80&w=1200",
 
     intro:
         "An exploration of Corsica's fortified architecture, where citadels, defensive walls and stone settlements occupy dramatic positions between mountains and the Mediterranean Sea.",
@@ -12,21 +12,21 @@ const corsicaFortresses = {
     sections: [
         {
             type: "image-text",
-            image: "?q=80&w=1200",
+            image: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/bonifacio/20260605_104825.jpg?q=80&w=1200",
             text: "Corsica's historic fortifications were shaped by strategic geography, using cliffs, elevated terrain and massive stone walls to control access from both land and sea."
         },
 
         {
             type: "full-image",
-            image: "",
+            image: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/bonifacio/20260604_151733+(1).jpg?q=80&w=1200",
             caption: "Fortified settlements rise dramatically above the Mediterranean coastline."
         },
 
         {
             type: "two-images",
             images: [
-                "?q=80&w=1200",
-                "?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/bastia/20260612_193351.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/lilerousse/20260611_115128.jpg?q=80&w=1200"
             ],
             caption: "Stone walls, narrow passages and defensive structures reveal centuries of Mediterranean military architecture."
         },

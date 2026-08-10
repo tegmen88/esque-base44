@@ -4,7 +4,7 @@ const cinqueTerre = {
     location: "Liguria, Italy",
     year: "2025",
 
-    hero: "?q=80&w=1200",
+    hero: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/vernazza/20230812_130132.jpg?q=80&w=1200",
 
     intro:
         "An exploration of Cinque Terre, where compact villages, terraced hillsides and colorful buildings adapt to one of Italy's most dramatic coastal landscapes.",
@@ -12,7 +12,7 @@ const cinqueTerre = {
     sections: [
         {
             type: "image-text",
-            image: "?q=80&w=1200",
+            image: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/vernazza/Screenshot_20260621-200653+(2).jpg?q=80&w=1200",
             text: "The villages grow vertically between steep mountains and the Ligurian Sea, creating dense architectural compositions shaped by the limited terrain."
         },
 
@@ -25,8 +25,8 @@ const cinqueTerre = {
         {
             type: "two-images",
             images: [
-                "?q=80&w=1200",
-                "?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/manarola/DJI_0007.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/riomaggiore/20230810_182201+(7).jpg?q=80&w=1200"
             ],
             caption: "Terraces, narrow passages and tightly grouped façades reveal an architecture adapted to extreme topography."
         },

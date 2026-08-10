@@ -4,7 +4,7 @@ const cycladesWhiteCubes = {
     location: "Cyclades, Greece",
     year: "2026",
 
-    hero: "?q=80&w=1200",
+    hero: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/milos/20230513_153348.jpg?q=80&w=1200",
 
     intro:
         "An exploration of Cycladic architecture, where white cubic volumes, narrow passages and blue details create a distinctive built landscape shaped by intense sunlight and the Aegean Sea.",
@@ -12,21 +12,21 @@ const cycladesWhiteCubes = {
     sections: [
         {
             type: "image-text",
-            image: "?q=80&w=1200",
+            image: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/mykonos/20230520_163816.jpg?q=80&w=1200",
             text: "Simple geometric volumes and thick whitewashed walls respond to the hot Mediterranean climate while creating the characteristic architectural language of the Cycladic islands."
         },
 
         {
             type: "full-image",
-            image: "?q=80&w=1200",
+            image: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/milos/20230513_085447.jpg?q=80&w=1200",
             caption: "White cubic forms descend across the landscape toward the Aegean Sea."
         },
 
         {
             type: "two-images",
             images: [
-                "?q=80&w=1200",
-                "?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/santorini/20230509_125646.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/sifnos/20230519_113517.jpg?q=80&w=1200"
             ],
             caption: "Whitewashed surfaces, blue details and narrow passages create strong contrasts of light and shadow."
         },
