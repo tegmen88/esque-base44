@@ -2,7 +2,7 @@ const cinqueTerre = {
     title: "Cinque Terre",
     city: "cinque-terre",
     location: "Liguria, Italy",
-    year: "2025",
+    year: "2024",
 
     hero: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/vernazza/20230812_130132.jpg?q=80&w=1200",
 

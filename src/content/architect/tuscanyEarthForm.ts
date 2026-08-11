@@ -35,7 +35,7 @@ const tuscanyEarthForm = {
         // 🎬 VIDEO
         {
             type: "video",
-            url: "",
+            url: "https://www.w3schools.com/html/mov_bbb.mp4",
             caption: "A journey through Tuscany traces architecture from enclosed medieval streets to open villas, vineyards and cypress-lined landscapes."
         },
 

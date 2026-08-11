@@ -34,7 +34,7 @@ const stockholmNordic = {
         // 🎬 VIDEO
         {
             type: "video",
-            url: "",
+            url: "https://www.w3schools.com/html/mov_bbb.mp4",
             caption: "Moving through Stockholm reveals a city where architecture constantly interacts with water, landscape and northern light."
         },
 

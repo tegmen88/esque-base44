@@ -2,7 +2,7 @@ const cycladesWhiteCubes = {
     title: "Cyclades White Cubes",
     city: "cyclades",
     location: "Cyclades, Greece",
-    year: "2026",
+    year: "2024",
 
     hero: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/milos/20230513_153348.jpg?q=80&w=1200",
 

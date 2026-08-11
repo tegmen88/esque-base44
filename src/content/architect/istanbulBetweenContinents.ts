@@ -2,7 +2,7 @@ const istanbulBetweenContinents = {
     title: "Istanbul Between Continents",
     city: "istanbul",
     location: "Istanbul, Türkiye",
-    year: "2026",
+    year: "2022",
 
     hero: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/istanbul/20220517_193114.jpg?q=80&w=1200",
 
@@ -34,7 +34,7 @@ const istanbulBetweenContinents = {
         // 🎬 VIDEO
         {
             type: "video",
-            url: "",
+            url: "https://www.w3schools.com/html/mov_bbb.mp4",
             caption: "Moving through Istanbul reveals a city continuously shifting between water and land, monument and street, Europe and Asia."
         },
 

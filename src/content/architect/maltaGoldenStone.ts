@@ -34,7 +34,7 @@ const maltaGoldenStone = {
         // 🎬 VIDEO
         {
             type: "video",
-            url: "",
+            url: "https://www.w3schools.com/html/mov_bbb.mp4",
             caption: "Moving through Malta reveals fortified streets, monumental stone architecture and intimate spaces shaped by Mediterranean light."
         },
 

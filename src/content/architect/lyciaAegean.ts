@@ -2,7 +2,7 @@ const lyciaAegean = {
     title: "Lycia Aegean",
     city: "lycia",
     location: "Lycia, Türkiye",
-    year: "2026",
+    year: "2023",
 
     hero: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/lycia/IMG_3031.jpg?q=80&w=1200",
 

@@ -2,7 +2,7 @@ const saudiArabiaSacredCities = {
     title: "Saudi Arabia Sacred Cities",
     city: "saudi-arabia",
     location: "Mecca & Medina, Saudi Arabia",
-    year: "2026",
+    year: "2019",
 
     hero: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/saudiarabia/medina/20191102_134258845_iOS+(1).jpg?q=80&w=1200",
 
@@ -34,7 +34,7 @@ const saudiArabiaSacredCities = {
         // 🎬 VIDEO
         {
             type: "video",
-            url: "",
+            url: "https://www.w3schools.com/html/mov_bbb.mp4",
             caption: "The movement of pilgrims through courtyards, colonnades and surrounding streets gives the architecture of the sacred cities a unique rhythm."
         },
 
