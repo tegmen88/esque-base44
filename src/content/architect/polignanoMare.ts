@@ -18,7 +18,7 @@ const polignanoMare = {
 
         {
             type: "full-image",
-            image: "",
+            image: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/polignano/DJI_0145.jpg?q=80&w=1200",
             caption: "Historic buildings rise directly from the limestone cliffs above the Adriatic."
         },
 
