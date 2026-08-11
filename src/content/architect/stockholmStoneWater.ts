@@ -4,7 +4,7 @@ const stockholmNordic = {
     location: "Stockholm, Sweden",
     year: "2026",
 
-    hero: "?q=80&w=1200",
+    hero: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260625_093619.jpg?q=80&w=1200",
 
     intro:
         "An exploration of Stockholm, where Nordic architecture, historic stone façades and contemporary design unfold across a city shaped by islands, water and changing northern light.",
@@ -18,7 +18,7 @@ const stockholmNordic = {
 
         {
             type: "full-image",
-            image: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260627_135758.jpg?q=80&w=1200",
+            image: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260627_135809.jpg?q=80&w=1200",
             caption: "Architecture and water define the layered urban landscape of Stockholm."
         },
 
