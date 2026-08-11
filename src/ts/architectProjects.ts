@@ -10,6 +10,7 @@ import lyciaAegean from "../content/architect/lyciaAegean.ts";
 import ostuniWhiteCity from "../content/architect/ostuniWhiteCity.ts";
 import stockholmNordic from "../content/architect/stockholmStoneWater.ts";
 import istanbulBetweenContinents from "../content/architect/istanbulBetweenContinents.ts";
+import maltaGoldenStone from "../content/architect/maltaGoldenStone.ts";
 
 
 export const architectProjects = {
@@ -30,5 +31,6 @@ export const architectProjects = {
     "lycia-aegean": lyciaAegean,
     "ostuni-white-city": ostuniWhiteCity,
     "stockholm-stone-water": stockholmNordic,
-    "istanbul-between-continents": istanbulBetweenContinents
+    "istanbul-between-continents": istanbulBetweenContinents,
+    "malta-golden-stone": maltaGoldenStone
 }
