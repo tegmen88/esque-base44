@@ -11,6 +11,8 @@ import ostuniWhiteCity from "../content/architect/ostuniWhiteCity.ts";
 import stockholmNordic from "../content/architect/stockholmStoneWater.ts";
 import istanbulBetweenContinents from "../content/architect/istanbulBetweenContinents.ts";
 import maltaGoldenStone from "../content/architect/maltaGoldenStone.ts";
+import saudiArabiaSacredCities from "../content/architect/saudiArabiaSacredCities.ts";
+import tuscanyEarthForm from "../content/architect/tuscanyEarthForm.ts";
 
 
 export const architectProjects = {
@@ -32,5 +34,7 @@ export const architectProjects = {
     "ostuni-white-city": ostuniWhiteCity,
     "stockholm-stone-water": stockholmNordic,
     "istanbul-between-continents": istanbulBetweenContinents,
-    "malta-golden-stone": maltaGoldenStone
+    "malta-golden-stone": maltaGoldenStone,
+    "saudi-arabia-sacred-cities": saudiArabiaSacredCities,
+    "tuscany-earth-form": tuscanyEarthForm,
 }
