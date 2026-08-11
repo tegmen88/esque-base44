@@ -8,6 +8,7 @@ import sardiniaEastCoast from "../content/architect/sardiniaEastCoast.ts";
 import cycladesWhiteCubes from "../content/architect/cycladesWhiteCubes.ts";
 import lyciaAegean from "../content/architect/lyciaAegean.ts";
 import ostuniWhiteCity from "../content/architect/ostuniWhiteCity.ts";
+import stockholmNordic from "../content/architect/stockholmStoneWater.ts";
 
 
 export const architectProjects = {
@@ -26,5 +27,6 @@ export const architectProjects = {
     "corsica-fortresses": corsicaFortresses,
     "cyclades-white-cubes": cycladesWhiteCubes,
     "lycia-aegean": lyciaAegean,
-    "ostuni-white-city": ostuniWhiteCity
+    "ostuni-white-city": ostuniWhiteCity,
+    "stockholm-stone-water": stockholmNordic
 }
