@@ -75,7 +75,7 @@ export default function Footer() {
                                 </Link>
 
                                 <a
-                                    href="https://instagram.com"
+                                    href="https://www.instagram.com/esque.trilogy"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-black/60 hover:text-black transition-colors duration-500"
@@ -84,7 +84,7 @@ export default function Footer() {
                                 </a>
 
                                 <a
-                                    href="https://youtube.com"
+                                    href="https://youtube.com/playlist?list=PLNcZNn9VSAHg&si=bUsNL2Mdkz3zoaEL"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-black/60 hover:text-black transition-colors duration-500"
