@@ -44,7 +44,7 @@ export const editions = [
             "Geometry, desert atmosphere and architectural silence."
     },
 
-    {
+/*    {
         title: "Balkanésque",
         slug: "balkanesque",
         cover: "https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=800",
@@ -64,9 +64,9 @@ export const editions = [
         year: 2020,
         description:
             "Contemporary China through urban rhythm and visual contrast."
-    },
+    },*/
 
-    {
+/*    {
         title: "Danésque",
         slug: "danesque",
         cover: "https://images.unsplash.com/photo-1507578207840-8f5c1c8b3c3c?q=80&w=800",
@@ -75,7 +75,7 @@ export const editions = [
         year: 2022,
         description:
             "Copenhagen minimalism, Nordic light and restrained urban form."
-    },
+    },*/
 
     {
         title: "Françésque",
@@ -99,7 +99,7 @@ export const editions = [
             "White stone villages, island rhythm and Mediterranean silence."
     },
 
-    {
+/*    {
         title: "Indonésque",
         slug: "indonesque",
         cover: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?q=80&w=800",
@@ -108,7 +108,7 @@ export const editions = [
         year: 2025,
         description:
             "Tropical atmosphere, layered density and humid cinematic light."
-    },
+    },*/
 
     {
         title: "Italiésque",
@@ -121,7 +121,7 @@ export const editions = [
             "Italian form, light, stone and timeless spatial beauty."
     },
 
-    {
+/*    {
         title: "Japanésque",
         slug: "japanesque",
         cover: "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=800",
@@ -141,7 +141,7 @@ export const editions = [
         year: 2025,
         description:
             "Ocean atmosphere, soft horizons and isolated tropical stillness."
-    },
+    },*/
 
     {
         title: "Maltésque",
@@ -153,7 +153,7 @@ export const editions = [
         description:
             "Warm limestone, coastal cities and Mediterranean heritage."
     },
-
+/*
     {
         title: "North Americanésque",
         slug: "northamericanesque",
@@ -163,7 +163,7 @@ export const editions = [
         year: 2024,
         description:
             "Modern skylines, highways and cinematic urbanism."
-    },
+    },*/
 
     {
         title: "Norvégésque",
@@ -198,7 +198,7 @@ export const editions = [
             "Nordic light, restraint and architectural calmness."
     },
 
-    {
+  /*  {
         title: "South Americanésque",
         slug: "southamericanesque",
         cover: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=800",
@@ -229,9 +229,9 @@ export const editions = [
         year: 2023,
         description:
             "Dense cities, neon atmosphere and layered modernism."
-    },
+    },*/
 
-    {
+/*    {
         title: "Turquésque",
         slug: "turquesque",
         cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/istanbul/20230714_174741.jpg?q=80&w=800",
@@ -240,9 +240,9 @@ export const editions = [
         year: 2025,
         description:
             "Layered coastlines, evening atmosphere and contemporary Anatolian rhythm."
-    },
+    },*/
 
-    {
+/*    {
         title: "Egyptianésque",
         slug: "egyptianesque",
         cover: "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?q=80&w=800",
@@ -262,9 +262,9 @@ export const editions = [
         year: 2025,
         description:
             "Terracotta textures, desert light and layered Moroccan atmosphere."
-    },
+    },*/
 
-    {
+   /* {
         title: "Kenyanésque",
         slug: "kenyanesque",
         cover: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=800",
@@ -306,6 +306,6 @@ export const editions = [
         year: 2026,
         description:
             "Urban contrast, coastline atmosphere and layered Southern African identity."
-    }
+    }*/
 
 ]
