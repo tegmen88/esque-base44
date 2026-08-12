@@ -168,7 +168,7 @@ export const editions = [
     {
         title: "Norvégésque",
         slug: "norvegesque",
-        cover: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/norway/20190621_180953823_iOS.jpg?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/norvegesque.pdf",
         region: "Europe",
         year: 2021,
@@ -190,7 +190,7 @@ export const editions = [
     {
         title: "Scandinaviésque",
         slug: "scandinavesque",
-        cover: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800",
+        cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260627_135756.jpg?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/scandinavesque.pdf",
         region: "Europe",
         year: 2010,

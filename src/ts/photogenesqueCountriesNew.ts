@@ -5,12 +5,12 @@ export const photogenesqueCountries = [
         region: "Europe",
         cover: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/manarola/DJI_0009.jpg?q=80&w=800",
     },
-    {
+/*    {
         name: "Japan",
         slug: "japan",
         region: "Asia",
         cover: "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=800",
-    },
+    },*/
     {
         name: "Sweden",
         slug: "sweden",
@@ -29,12 +29,12 @@ export const photogenesqueCountries = [
         region: "Asia",
         cover: "https://images.unsplash.com/photo-1519885277449-12eee5564d1a?q=80&w=800",
     },*/
-    {
+/*    {
         name: "Denmark",
         slug: "denmark",
         region: "Europe",
         cover: "https://images.unsplash.com/photo-1507578207840-8f5c1c8b3c3c?q=80&w=800",
-    },
+    },*/
     {
         name: "Malta",
         slug: "malta",
