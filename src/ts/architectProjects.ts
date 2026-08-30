@@ -14,6 +14,7 @@ import maltaGoldenStone from "../content/architect/maltaGoldenStone.ts";
 import saudiArabiaSacredCities from "../content/architect/saudiArabiaSacredCities.ts";
 import tuscanyEarthForm from "../content/architect/tuscanyEarthForm.ts";
 import norwayFjordTimber from "../content/architect/norwayFjordTimber.ts";
+import artipelagLandscape from "../content/architect/artipelagLandscape.ts";
 
 
 export const architectProjects = {
@@ -39,4 +40,5 @@ export const architectProjects = {
     "saudi-arabia-sacred-cities": saudiArabiaSacredCities,
     "tuscany-earth-form": tuscanyEarthForm,
     "norway-fjord-timber": norwayFjordTimber,
+    "artipelag-landscape": artipelagLandscape,
 }
