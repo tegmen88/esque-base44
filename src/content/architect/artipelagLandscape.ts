@@ -1,10 +1,10 @@
 const artipelagLandscape = {
     title: "Artipelag Into the Landscape",
     city: "stockholm-archipelago",
-    location: "Värmdö, Stockholm Archipelago, Sweden",
+    location: "Stockholm Archipelago, Sweden",
     year: "2026",
 
-    hero: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260829_162923.jpg?q=80&w=1200",
+    hero: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260711_160420.jpg?q=80&w=1200",
 
     intro:
         "Artipelag sits quietly within the Stockholm archipelago, where contemporary architecture, art and nature are brought together without competing for attention. Surrounded by pine forest, exposed rock and water, the building becomes part of the landscape rather than an object placed upon it.",
@@ -32,6 +32,8 @@ const artipelagLandscape = {
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260829_162945.jpg?q=80&w=1200",
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260829_163322.jpg?q=80&w=1200",
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260829_161915.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260829_172250.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260829_162007.jpg?q=80&w=1200",
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260829_171814.jpg?q=80&w=1200",
             ],
             caption: "Glass, stone and dark surfaces create a quiet transition between gallery spaces and the rugged landscape outside."
