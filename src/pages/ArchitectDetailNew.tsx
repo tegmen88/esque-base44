@@ -1,12 +1,19 @@
-import { useParams } from "react-router-dom"
-import type { ReactNode } from "react"
+import { useEffect, useRef } from "react"
+import { Link, useParams } from "react-router-dom"
+import mapboxgl from "mapbox-gl"
+import "mapbox-gl/dist/mapbox-gl.css"
+
 import { architectProjects } from "../ts/architectProjects"
 
 export default function ArchitectDetail() {
     const { project } = useParams<{ project: string }>()
 
     if (!project) {
-        return <div className="py-40 text-center">Project not found</div>
+        return (
+            <div className="py-32 text-center text-sm">
+                Project not found
+            </div>
+        )
     }
 
     const data = architectProjects[
@@ -14,7 +21,11 @@ export default function ArchitectDetail() {
         ] as any
 
     if (!data) {
-        return <div className="py-40 text-center">Project not found</div>
+        return (
+            <div className="py-32 text-center text-sm">
+                Project not found
+            </div>
+        )
     }
 
     const imageText = data.sections?.find(
@@ -41,196 +52,135 @@ export default function ArchitectDetail() {
         (section: any) => section.type === "arch-magazine"
     )
 
-    const detailImage =
-        data.detailImage ||
-        imageText?.image ||
-        data.hero
-
     return (
-        <article className="min-h-screen bg-[#f8f6f1] text-[#181816]">
-            <div className="max-w-[1180px] mx-auto px-5 sm:px-7 py-5 md:py-7">
+        <article className="w-full bg-white text-[#171717]">
+            <div className="mx-auto max-w-[1180px] px-5 py-5 sm:px-7 md:py-7">
 
-                {/* ===================================================== */}
                 {/* BREADCRUMB */}
-                {/* ===================================================== */}
+                <nav className="mb-[22px] flex flex-wrap items-center gap-[7px] text-[11px] leading-none text-[#747474]">
+                    <Link
+                        to="/"
+                        className="transition-opacity hover:opacity-50"
+                    >
+                        Home
+                    </Link>
 
-                <div className="flex items-center flex-wrap gap-[7px] text-[11px] text-black/45 mb-7">
-                    <span>Home</span>
-                    <Chevron />
-                    <span>Destinations</span>
-                    <Chevron />
-                    <span>{prettyCity(data.city)}</span>
-                    <Chevron />
-                    <span>{data.title}</span>
-                </div>
+                    <BreadcrumbArrow />
+
+                    <Link
+                        to="/architecture"
+                        className="transition-opacity hover:opacity-50"
+                    >
+                        Destinations
+                    </Link>
+
+                    <BreadcrumbArrow />
+
+                    <Link
+                        to={`/architecture?city=${encodeURIComponent(data.city)}`}
+                        className="transition-opacity hover:opacity-50"
+                    >
+                        {prettyCity(data.city)}
+                    </Link>
+
+                    <BreadcrumbArrow />
+
+                    <span className="text-[#555]">
+                        {data.title}
+                    </span>
+                </nav>
 
 
-                {/* ===================================================== */}
-                {/* MAIN TWO-COLUMN PAGE */}
-                {/* ===================================================== */}
+                {/* PAGE GRID */}
+                <div className="grid grid-cols-1 gap-[24px] xl:grid-cols-[minmax(0,1fr)_220px]">
 
-                <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_220px] gap-[26px]">
-
-                    {/* ================================================= */}
-                    {/* LEFT SIDE */}
-                    {/* ================================================= */}
-
-                    <div>
+                    {/* LEFT CONTENT */}
+                    <div className="min-w-0">
 
                         {/* TITLE */}
-
-                        <h1
-                            className="
-                                font-serif
-                                text-[44px]
-                                sm:text-[52px]
-                                md:text-[58px]
-                                leading-[1]
-                                tracking-[-0.04em]
-                            "
-                        >
+                        <h1 className="font-serif text-[48px] leading-[0.98] tracking-[-0.045em] sm:text-[56px] md:text-[62px]">
                             {data.title}
                         </h1>
 
-
                         {/* SUBTITLE */}
-
-                        <p className="mt-4 text-[14px] font-medium text-black/80">
-                            {data.subtitle ||
-                                `The architecture of ${data.location}`}
-                        </p>
-
+                        {data.subtitle && (
+                            <p className="mt-[13px] text-[14px] font-medium leading-[1.4]">
+                                {data.subtitle}
+                            </p>
+                        )}
 
                         {/* META */}
-
-                        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] text-black/55">
+                        <div className="mt-[18px] flex flex-wrap items-center gap-[10px] text-[11px] text-[#686868]">
                             <span className="flex items-center gap-[7px]">
-                                <PinIcon />
+                                <MetaPinIcon />
                                 {data.location}
                             </span>
 
-                            <span className="text-black/25">•</span>
+                            <span className="text-[#aaa]">
+                                •
+                            </span>
 
                             <span className="flex items-center gap-[7px]">
-                                <CalendarIcon />
+                                <MetaCalendarIcon />
                                 {data.year}
                             </span>
 
-                            <span className="text-black/25">•</span>
+                            <span className="text-[#aaa]">
+                                •
+                            </span>
 
                             <span className="flex items-center gap-[7px]">
-                                <LayersIcon />
+                                <MetaLayersIcon />
                                 Architecture Guide
                             </span>
                         </div>
 
 
-                        {/* ================================================= */}
-                        {/* HERO — EXACT 2 + 1 LAYOUT */}
-                        {/* ================================================= */}
+                        {/* HERO GRID */}
+                        <div className="mt-[22px] grid grid-cols-1 gap-[8px] md:grid-cols-[minmax(0,2.7fr)_minmax(180px,.95fr)]">
 
-                        <div
-                            className="
-                                mt-6
-                                grid
-                                grid-cols-1
-                                md:grid-cols-[minmax(0,2.65fr)_minmax(180px,.95fr)]
-                                gap-[7px]
-                            "
-                        >
-
-                            {/* LARGE HERO */}
-
-                            <div className="overflow-hidden rounded-[5px]">
+                            {/* HERO */}
+                            <div className="h-[420px] overflow-hidden rounded-[5px] sm:h-[470px] md:h-[500px]">
                                 <img
                                     src={data.hero}
                                     alt={data.title}
-                                    className="
-                                        w-full
-                                        h-[390px]
-                                        sm:h-[430px]
-                                        md:h-[445px]
-                                        object-cover
-                                    "
+                                    className="h-full w-full object-cover"
                                 />
                             </div>
 
+                            {/* SIDE STACK */}
+                            <div className="grid grid-rows-2 gap-[8px]">
 
-                            {/* RIGHT STACK */}
-
-                            <div className="grid grid-rows-2 gap-[7px]">
-
-                                {/* DETAIL IMAGE */}
-
+                                {/* DETAIL */}
                                 <div className="overflow-hidden rounded-[5px]">
                                     <img
-                                        src={detailImage}
+                                        src={
+                                            data.detailImage ||
+                                            imageText?.image ||
+                                            data.hero
+                                        }
                                         alt={`${data.title} detail`}
-                                        className="
-                                            w-full
-                                            h-full
-                                            object-cover
-                                        "
+                                        className="h-full w-full object-cover"
                                     />
                                 </div>
 
-
                                 {/* MAP */}
-
-                                <div className="relative overflow-hidden rounded-[5px] bg-[#dce9eb]">
-                                    {data.mapImage ? (
-                                        <img
-                                            src={data.mapImage}
-                                            alt={`${data.title} map`}
-                                            className="w-full h-full object-cover"
-                                        />
-                                    ) : (
-                                        <MapPlaceholder
-                                            city={prettyCity(data.city)}
-                                            title={data.title}
-                                        />
-                                    )}
-
-                                    <div className="absolute bottom-[10px] left-[10px] w-[27px] h-[27px] rounded-full border border-black/50 bg-[#f8f6f1]/90 flex items-center justify-center">
-                                        <Compass />
-                                    </div>
-                                </div>
+                                <MapboxPanel
+                                    position={data.map}
+                                    title={data.title}
+                                />
                             </div>
                         </div>
 
 
-                        {/* ================================================= */}
                         {/* INTRO */}
-                        {/* ================================================= */}
-
-                        <p
-                            className="
-                                mt-7
-                                max-w-[720px]
-                                text-[13px]
-                                leading-[1.65]
-                                text-black/75
-                            "
-                        >
+                        <p className="mt-[28px] max-w-[760px] text-[13px] leading-[1.72] text-[#363636]">
                             {data.intro}
                         </p>
 
 
-                        {/* ================================================= */}
-                        {/* CARD ROW ONE */}
-                        {/* ================================================= */}
-
-                        <div
-                            className="
-                                mt-[48px]
-                                grid
-                                grid-cols-1
-                                md:grid-cols-3
-                                gap-[10px]
-                            "
-                        >
-
-                            {/* IMAGE + TEXT */}
+                        {/* FIRST ROW */}
+                        <div className="mt-[48px] grid grid-cols-1 gap-[10px] md:grid-cols-3">
 
                             {imageText && (
                                 <ArticleCard
@@ -243,9 +193,6 @@ export default function ArchitectDetail() {
                                 />
                             )}
 
-
-                            {/* FULL IMAGE */}
-
                             {fullImage && (
                                 <ArticleCard
                                     title={
@@ -257,337 +204,214 @@ export default function ArchitectDetail() {
                                 />
                             )}
 
-
-                            {/* ARCHITECTURAL LAYERS */}
-
                             {twoImages && (
-                                <div className={card}>
-                                    <h2 className={cardHeading}>
+                                <article className={cardClass}>
+                                    <h2 className={cardHeadingClass}>
                                         {twoImages.title ||
                                             "Architectural layers"}
                                     </h2>
 
-                                    <div className="grid grid-cols-4 gap-[2px] overflow-hidden rounded-[4px]">
+                                    <div className="grid h-[128px] grid-cols-4 gap-[2px] overflow-hidden rounded-[4px]">
                                         {twoImages.images
                                             ?.slice(0, 4)
                                             .map(
                                                 (
-                                                    img: string,
-                                                    i: number
+                                                    src: string,
+                                                    index: number
                                                 ) => (
                                                     <img
-                                                        key={i}
-                                                        src={img}
-                                                        alt=""
-                                                        className="
-                                                            w-full
-                                                            h-[125px]
-                                                            object-cover
-                                                        "
+                                                        key={index}
+                                                        src={src}
+                                                        alt={`${data.title} detail ${index + 1}`}
+                                                        className="h-full w-full object-cover"
                                                     />
                                                 )
                                             )}
                                     </div>
 
-                                    <p className={cardParagraph}>
+                                    <p className={cardTextClass}>
                                         {twoImages.caption}
                                     </p>
 
                                     <ReadMore />
-                                </div>
+                                </article>
                             )}
                         </div>
 
 
-                        {/* ================================================= */}
-                        {/* CARD ROW TWO */}
-                        {/* ================================================= */}
-
-                        <div
-                            className="
-                                mt-[10px]
-                                grid
-                                grid-cols-1
-                                md:grid-cols-3
-                                gap-[10px]
-                            "
-                        >
+                        {/* SECOND ROW */}
+                        <div className="mt-[10px] grid grid-cols-1 gap-[10px] md:grid-cols-3">
 
                             {/* VIDEO */}
-
                             {video && (
-                                <div className={card}>
-                                    <h2 className={cardHeading}>
-                                        Experience{" "}
-                                        {prettyCity(data.city)}
+                                <article className={cardClass}>
+                                    <h2 className={cardHeadingClass}>
+                                        Experience {prettyCity(data.city)}
                                     </h2>
 
-                                    <div className="relative overflow-hidden rounded-[4px] aspect-[16/9] bg-black">
+                                    <div className="relative h-[128px] overflow-hidden rounded-[4px] bg-black">
                                         {video.url ? (
                                             <video
                                                 src={video.url}
                                                 controls
                                                 playsInline
-                                                className="w-full h-full object-cover"
+                                                preload="metadata"
+                                                className="h-full w-full object-cover"
                                             />
                                         ) : (
-                                            <img
-                                                src={
-                                                    imageText?.image ||
-                                                    data.hero
-                                                }
-                                                alt=""
-                                                className="w-full h-full object-cover"
-                                            />
-                                        )}
+                                            <>
+                                                <img
+                                                    src={
+                                                        imageText?.image ||
+                                                        data.hero
+                                                    }
+                                                    alt=""
+                                                    className="h-full w-full object-cover"
+                                                />
 
-                                        {!video.url && (
-                                            <div className="absolute inset-0 flex items-center justify-center">
-                                                <div className="w-[50px] h-[50px] rounded-full border border-white bg-black/20 flex items-center justify-center">
-                                                    <Play />
+                                                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                                                    <div className="flex h-[48px] w-[48px] items-center justify-center rounded-full border border-white bg-black/20">
+                                                        <PlayIcon />
+                                                    </div>
                                                 </div>
-                                            </div>
+                                            </>
                                         )}
                                     </div>
 
-                                    <p className={cardParagraph}>
+                                    <p className={cardTextClass}>
                                         {video.caption}
                                     </p>
 
-                                    <div className="mt-4 flex items-center gap-2 text-[10px] font-semibold">
+                                    <a
+                                        href={video.url || "#"}
+                                        target={video.url ? "_blank" : undefined}
+                                        rel="noreferrer"
+                                        className="mt-[13px] inline-flex items-center gap-[6px] text-[10px] font-semibold transition-opacity hover:opacity-50"
+                                    >
                                         Watch the full video
-                                        <Arrow />
-                                    </div>
-                                </div>
+                                        <ArrowIcon />
+                                    </a>
+                                </article>
                             )}
 
 
                             {/* QUOTE */}
-
                             {quote && (
-                                <div
-                                    className="
-                                        min-h-[280px]
-                                        border
-                                        border-black/[0.09]
-                                        rounded-[5px]
-                                        bg-[#eeebe4]
-                                        px-6
-                                        py-5
-                                        flex
-                                        items-center
-                                        justify-center
-                                        text-center
-                                    "
-                                >
+                                <article className="flex min-h-[282px] items-center justify-center rounded-[5px] border border-[#dedede] bg-[#f5f3ee] px-[22px] text-center">
                                     <div>
-                                        <QuoteMark />
+                                        <QuoteIcon />
 
-                                        <blockquote
-                                            className="
-                                                max-w-[220px]
-                                                mx-auto
-                                                mt-3
-                                                font-serif
-                                                text-[21px]
-                                                leading-[1.35]
-                                            "
-                                        >
+                                        <blockquote className="mx-auto mt-[10px] max-w-[210px] font-serif text-[21px] leading-[1.33]">
                                             {quote.text}
                                         </blockquote>
                                     </div>
-                                </div>
+                                </article>
                             )}
 
 
                             {/* MAGAZINE */}
-
                             {magazine && (
-                                <div className={card}>
-                                    <h2 className={cardHeading}>
+                                <article className={cardClass}>
+                                    <h2 className={cardHeadingClass}>
                                         Architecture Magazine
                                     </h2>
 
-                                    <div className="grid grid-cols-[102px_1fr] gap-[13px] mt-4 items-start">
-
-                                        <div className="relative overflow-hidden rounded-[3px] aspect-[3/4]">
+                                    <div className="mt-[18px] grid grid-cols-[103px_1fr] gap-[14px]">
+                                        <div className="relative h-[145px] overflow-hidden rounded-[3px]">
                                             <img
                                                 src={
                                                     data.magazineCover ||
                                                     data.hero
                                                 }
-                                                alt=""
-                                                className="w-full h-full object-cover"
+                                                alt={`${data.title} magazine`}
+                                                className="h-full w-full object-cover"
                                             />
 
-                                            <div
-                                                className="
-                                                    absolute
-                                                    top-0
-                                                    inset-x-0
-                                                    bg-[#f8f6f1]/90
-                                                    py-[6px]
-                                                    text-center
-                                                    text-[8px]
-                                                    tracking-[0.10em]
-                                                "
-                                            >
+                                            <div className="absolute inset-x-0 top-0 bg-white/90 py-[7px] text-center text-[8px] tracking-[0.09em]">
                                                 ARCHTESQUE
                                             </div>
                                         </div>
 
                                         <div>
-                                            <p className="text-[10px] leading-[1.55] text-black/70">
-                                                A deeper look at the
-                                                architecture, history
-                                                and urban structure of{" "}
+                                            <p className="text-[10px] leading-[1.55] text-[#555]">
+                                                A deeper look at the architecture,
+                                                history and urban structure of{" "}
                                                 {data.title}.
                                             </p>
 
-                                            <a
-                                                href={
-                                                    magazine.archUrl ||
-                                                    "#"
-                                                }
-                                                target={
-                                                    magazine.archUrl
-                                                        ? "_blank"
-                                                        : undefined
-                                                }
-                                                rel="noreferrer"
-                                                className="
-                                                    inline-flex
-                                                    items-center
-                                                    gap-1
-                                                    mt-5
-                                                    bg-[#1b1b19]
-                                                    text-white
-                                                    rounded-[3px]
-                                                    px-[10px]
-                                                    py-[8px]
-                                                    text-[9px]
-                                                    whitespace-nowrap
-                                                "
-                                            >
-                                                Read the magazine
-                                                <ArrowWhite />
-                                            </a>
+                                            {magazine.archUrl && (
+                                                <a
+                                                    href={magazine.archUrl}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    className="mt-[18px] inline-flex items-center gap-[5px] rounded-[3px] bg-[#171717] px-[10px] py-[8px] text-[9px] text-white transition-opacity hover:opacity-80"
+                                                >
+                                                    Read the magazine
+                                                    <ArrowWhiteIcon />
+                                                </a>
+                                            )}
                                         </div>
                                     </div>
-                                </div>
+                                </article>
                             )}
                         </div>
                     </div>
 
 
-                    {/* ================================================= */}
-                    {/* RIGHT SIDEBAR */}
-                    {/* ================================================= */}
-
-                    <aside
-                        className="
-                            xl:border-l
-                            xl:border-black/[0.10]
-                            xl:pl-[25px]
-                        "
-                    >
-
-                        {/* PERIOD */}
+                    {/* SIDEBAR */}
+                    <aside className="border-l border-[#e4e4e4] pl-[23px]">
 
                         <SidebarItem
-                            icon={<Temple />}
+                            icon={<PeriodIcon />}
                             title="Period"
                         >
-                            <p className="font-medium text-black/80">
-                                {data.period ||
-                                    data.year}
+                            <p className="font-medium">
+                                {data.period}
                             </p>
 
                             {data.periodDescription && (
-                                <p className="mt-3">
+                                <p className="mt-[11px]">
                                     {data.periodDescription}
                                 </p>
                             )}
                         </SidebarItem>
 
-
-                        {/* STYLES */}
-
                         <SidebarItem
-                            icon={<Column />}
+                            icon={<StyleIcon />}
                             title="Styles"
                         >
-                            <p>
-                                {data.styles ||
-                                    "Architecture, local tradition"}
-                            </p>
+                            <p>{data.styles}</p>
                         </SidebarItem>
 
-
-                        {/* CITY */}
-
                         <SidebarItem
-                            icon={<LargePin />}
+                            icon={<SidebarPinIcon />}
                             title="City"
                         >
-                            <p>
-                                {prettyCity(data.city)}
-                            </p>
+                            <p>{prettyCity(data.city)}</p>
                         </SidebarItem>
 
-
-                        {/* MATERIALS */}
-
                         <SidebarItem
-                            icon={<Bricks />}
+                            icon={<MaterialsIcon />}
                             title="Typical materials"
                         >
-                            <p>
-                                {data.materials ||
-                                    "Stone, plaster, wood"}
-                            </p>
+                            <p>{data.materials}</p>
                         </SidebarItem>
 
-
-                        {/* BEST TIME */}
-
                         <SidebarItem
-                            icon={<SmallCalendar />}
+                            icon={<BestTimeIcon />}
                             title="Best time to visit"
                             last
                         >
-                            <p>
-                                {data.bestTime ||
-                                    "April – October"}
-                            </p>
+                            <p>{data.bestTime}</p>
                         </SidebarItem>
 
-
-                        {/* ARCHITECTURE NOTES */}
-
-                        <div
-                            className="
-                                mt-[20px]
-                                bg-[#efede7]
-                                rounded-[5px]
-                                px-[17px]
-                                py-[17px]
-                            "
-                        >
-                            <h3 className="text-[13px] font-semibold">
+                        <div className="mt-[22px] rounded-[5px] bg-[#f5f3ee] px-[17px] py-[17px]">
+                            <h3 className="text-[12px] font-semibold">
                                 Architecture notes
                             </h3>
 
-                            <p
-                                className="
-                                    mt-4
-                                    text-[10.5px]
-                                    leading-[1.65]
-                                    text-black/70
-                                "
-                            >
-                                {data.architectureNotes ||
-                                    data.intro}
+                            <p className="mt-[12px] text-[10px] leading-[1.65] text-[#444]">
+                                {data.architectureNotes}
                             </p>
 
                             <ReadMore />
@@ -596,6 +420,87 @@ export default function ArchitectDetail() {
                 </div>
             </div>
         </article>
+    )
+}
+
+
+/* ============================================================= */
+/* MAPBOX */
+/* ============================================================= */
+
+function MapboxPanel({
+                         position,
+                         title,
+                     }: {
+    position: {
+        lng: number
+        lat: number
+        zoom: number
+    }
+    title: string
+}) {
+    const containerRef = useRef<HTMLDivElement | null>(null)
+
+    useEffect(() => {
+        const token = import.meta.env.VITE_MAPBOX_TOKEN
+
+        if (!containerRef.current || !token || !position) {
+            return
+        }
+
+        mapboxgl.accessToken = token
+
+        const map = new mapboxgl.Map({
+            container: containerRef.current,
+            style: "mapbox://styles/mapbox/light-v11",
+            center: [position.lng, position.lat],
+            zoom: position.zoom,
+            attributionControl: false,
+            interactive: true,
+        })
+
+        map.addControl(
+            new mapboxgl.NavigationControl({
+                showCompass: true,
+                showZoom: false,
+            }),
+            "bottom-left"
+        )
+
+        new mapboxgl.Marker({
+            color: "#8f8774",
+        })
+            .setLngLat([position.lng, position.lat])
+            .setPopup(
+                new mapboxgl.Popup({
+                    offset: 16,
+                }).setText(title)
+            )
+            .addTo(map)
+
+        return () => {
+            map.remove()
+        }
+    }, [
+        position?.lng,
+        position?.lat,
+        position?.zoom,
+        title,
+    ])
+
+    return (
+        <div className="relative min-h-[210px] overflow-hidden rounded-[5px] bg-[#e4eef0]">
+            <div
+                ref={containerRef}
+                className="absolute inset-0"
+            />
+
+            {!import.meta.env.VITE_MAPBOX_TOKEN && (
+                <div className="absolute inset-0 flex items-center justify-center bg-[#e4eef0] px-5 text-center text-[10px] text-[#555]">
+                    Add VITE_MAPBOX_TOKEN to your .env
+                </div>
+            )}
+        </div>
     )
 }
 
@@ -610,42 +515,33 @@ function ArticleCard({
                          text,
                      }: {
     title: string
-    image?: string
-    text?: string
+    image: string
+    text: string
 }) {
     return (
-        <div className={card}>
-            <h2 className={cardHeading}>
+        <article className={cardClass}>
+            <h2 className={cardHeadingClass}>
                 {title}
             </h2>
 
-            {image && (
-                <img
-                    src={image}
-                    alt={title}
-                    className="
-                        w-full
-                        h-[125px]
-                        object-cover
-                        rounded-[4px]
-                    "
-                />
-            )}
+            <img
+                src={image}
+                alt={title}
+                className="h-[128px] w-full rounded-[4px] object-cover"
+            />
 
-            {text && (
-                <p className={cardParagraph}>
-                    {text}
-                </p>
-            )}
+            <p className={cardTextClass}>
+                {text}
+            </p>
 
             <ReadMore />
-        </div>
+        </article>
     )
 }
 
 
 /* ============================================================= */
-/* SIDEBAR ITEM */
+/* SIDEBAR */
 /* ============================================================= */
 
 function SidebarItem({
@@ -654,37 +550,35 @@ function SidebarItem({
                          children,
                          last = false,
                      }: {
-    icon: ReactNode
+    icon: React.ReactNode
     title: string
-    children: ReactNode
+    children: React.ReactNode
     last?: boolean
 }) {
     return (
-        <div
-            className={`
-                py-[18px]
-                ${last
-                ? ""
-                : "border-b border-black/[0.09]"
+        <section
+            className={
+                last
+                    ? "py-[17px]"
+                    : "border-b border-[#e4e4e4] py-[17px]"
             }
-            `}
         >
-            <div className="grid grid-cols-[28px_1fr] gap-[11px]">
+            <div className="grid grid-cols-[28px_1fr] gap-[10px]">
                 <div className="text-[#9a9079]">
                     {icon}
                 </div>
 
                 <div>
-                    <h3 className="text-[11px] font-semibold mb-[9px]">
+                    <h3 className="mb-[9px] text-[10px] font-semibold">
                         {title}
                     </h3>
 
-                    <div className="text-[10.5px] leading-[1.65] text-black/70">
+                    <div className="text-[10px] leading-[1.65] text-[#444]">
                         {children}
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     )
 }
 
@@ -695,68 +589,13 @@ function SidebarItem({
 
 function ReadMore() {
     return (
-        <div
-            className="
-                mt-4
-                flex
-                items-center
-                gap-[6px]
-                text-[10px]
-                font-semibold
-            "
+        <button
+            type="button"
+            className="mt-[13px] inline-flex items-center gap-[6px] text-[10px] font-semibold transition-opacity hover:opacity-50"
         >
             Read more
-            <Arrow />
-        </div>
-    )
-}
-
-
-/* ============================================================= */
-/* MAP */
-/* ============================================================= */
-
-function MapPlaceholder({
-                            city,
-                            title,
-                        }: {
-    city: string
-    title: string
-}) {
-    return (
-        <div className="relative w-full h-full min-h-[210px] bg-[#dce9eb]">
-
-            <div
-                className="
-                    absolute
-                    left-[14%]
-                    top-[7%]
-                    w-[72%]
-                    h-[86%]
-                    bg-[#efece4]
-                    rounded-[45%_55%_48%_52%/36%_42%_58%_64%]
-                    rotate-[-7deg]
-                "
-            />
-
-            <div className="absolute left-[27%] top-[28%] w-[50%] h-px bg-black/10 rotate-[11deg]" />
-            <div className="absolute left-[24%] top-[43%] w-[55%] h-px bg-black/10 rotate-[-8deg]" />
-            <div className="absolute left-[30%] top-[57%] w-[48%] h-px bg-black/10 rotate-[14deg]" />
-
-            <div className="absolute left-[42%] top-[20%] w-px h-[58%] bg-black/10 rotate-[8deg]" />
-            <div className="absolute left-[57%] top-[18%] w-px h-[64%] bg-black/10 rotate-[-7deg]" />
-            <div className="absolute left-[67%] top-[25%] w-px h-[50%] bg-black/10 rotate-[5deg]" />
-
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="text-[8px] text-black/50">
-                    {city}
-                </span>
-
-                <span className="mt-2 text-[10px] font-medium">
-                    {title}
-                </span>
-            </div>
-        </div>
+            <ArrowIcon />
+        </button>
     )
 }
 
@@ -765,27 +604,28 @@ function MapPlaceholder({
 /* SHARED CLASSES */
 /* ============================================================= */
 
-const card = `
-    min-h-[280px]
-    border
-    border-black/[0.09]
+const cardClass = `
+    min-h-[282px]
     rounded-[5px]
-    bg-[#faf9f6]
+    border
+    border-[#dedede]
+    bg-white
     px-[13px]
     py-[13px]
 `
 
-const cardHeading = `
+const cardHeadingClass = `
+    mb-[12px]
     text-[12px]
     font-semibold
-    mb-[12px]
+    leading-[1.2]
 `
 
-const cardParagraph = `
+const cardTextClass = `
     mt-[11px]
     text-[9.5px]
-    leading-[1.6]
-    text-black/70
+    leading-[1.58]
+    text-[#444]
 `
 
 
@@ -793,10 +633,8 @@ const cardParagraph = `
 /* HELPERS */
 /* ============================================================= */
 
-function prettyCity(city: string) {
-    if (!city) return ""
-
-    return city
+function prettyCity(value: string) {
+    return value
         .split("-")
         .map(
             word =>
@@ -808,45 +646,45 @@ function prettyCity(city: string) {
 
 
 /* ============================================================= */
-/* SVG ICONS */
+/* ICONS */
 /* ============================================================= */
 
-function Chevron() {
+function BreadcrumbArrow() {
     return (
         <svg
-            width="8"
-            height="8"
+            width="7"
+            height="7"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.5"
+            strokeWidth="1.6"
         >
             <path d="m9 18 6-6-6-6" />
         </svg>
     )
 }
 
-function PinIcon() {
+function MetaPinIcon() {
     return (
         <svg
-            width="14"
-            height="14"
+            width="13"
+            height="13"
             viewBox="0 0 24 24"
             fill="none"
             stroke="#9a9079"
             strokeWidth="1.7"
         >
             <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
-            <circle cx="12" cy="10" r="2.3" />
+            <circle cx="12" cy="10" r="2.2" />
         </svg>
     )
 }
 
-function CalendarIcon() {
+function MetaCalendarIcon() {
     return (
         <svg
-            width="14"
-            height="14"
+            width="13"
+            height="13"
             viewBox="0 0 24 24"
             fill="none"
             stroke="#9a9079"
@@ -858,15 +696,15 @@ function CalendarIcon() {
     )
 }
 
-function LayersIcon() {
+function MetaLayersIcon() {
     return (
         <svg
-            width="14"
-            height="14"
+            width="13"
+            height="13"
             viewBox="0 0 24 24"
             fill="none"
             stroke="#9a9079"
-            strokeWidth="1.5"
+            strokeWidth="1.55"
         >
             <path d="m12 3 9 5-9 5-9-5 9-5Z" />
             <path d="m3 12 9 5 9-5" />
@@ -875,15 +713,15 @@ function LayersIcon() {
     )
 }
 
-function Temple() {
+function PeriodIcon() {
     return (
         <svg
-            width="23"
-            height="23"
+            width="24"
+            height="24"
             viewBox="0 0 32 32"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.5"
+            strokeWidth="1.45"
         >
             <path d="M4 11h24L16 4 4 11Z" />
             <path d="M6 14h20M5 25h22M3 28h26" />
@@ -892,15 +730,15 @@ function Temple() {
     )
 }
 
-function Column() {
+function StyleIcon() {
     return (
         <svg
-            width="23"
-            height="23"
+            width="24"
+            height="24"
             viewBox="0 0 32 32"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.5"
+            strokeWidth="1.45"
         >
             <path d="M7 5h18M8 8h16M10 11h12" />
             <path d="M12 11v14M16 11v14M20 11v14" />
@@ -909,15 +747,15 @@ function Column() {
     )
 }
 
-function LargePin() {
+function SidebarPinIcon() {
     return (
         <svg
-            width="23"
-            height="23"
+            width="24"
+            height="24"
             viewBox="0 0 32 32"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth="1.55"
         >
             <path d="M26 13c0 7-10 15-10 15S6 20 6 13a10 10 0 1 1 20 0Z" />
             <circle cx="16" cy="13" r="3" />
@@ -925,11 +763,11 @@ function LargePin() {
     )
 }
 
-function Bricks() {
+function MaterialsIcon() {
     return (
         <svg
-            width="23"
-            height="23"
+            width="24"
+            height="24"
             viewBox="0 0 32 32"
             fill="none"
             stroke="currentColor"
@@ -942,44 +780,28 @@ function Bricks() {
     )
 }
 
-function SmallCalendar() {
+function BestTimeIcon() {
     return (
         <svg
-            width="23"
-            height="23"
+            width="24"
+            height="24"
             viewBox="0 0 32 32"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.4"
+            strokeWidth="1.45"
         >
             <rect x="5" y="7" width="22" height="20" rx="1" />
             <path d="M10 4v6M22 4v6M5 12h22" />
-            <path d="M12 19h8M12 22h5" />
+            <path d="M11 18h10M11 22h7" />
         </svg>
     )
 }
 
-function Compass() {
+function PlayIcon() {
     return (
         <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-        >
-            <circle cx="12" cy="12" r="9" />
-            <path d="m15 9-2 5-5 2 2-5 5-2Z" />
-        </svg>
-    )
-}
-
-function Play() {
-    return (
-        <svg
-            width="20"
-            height="20"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="white"
         >
@@ -988,25 +810,25 @@ function Play() {
     )
 }
 
-function QuoteMark() {
+function QuoteIcon() {
     return (
         <svg
-            width="31"
-            height="27"
+            className="mx-auto"
+            width="29"
+            height="25"
             viewBox="0 0 40 34"
             fill="#9a9079"
-            className="mx-auto"
         >
             <path d="M4 19C4 10 9 5 17 3v5c-5 2-7 5-7 9h7v14H4V19Zm19 0c0-9 5-14 13-16v5c-5 2-7 5-7 9h7v14H23V19Z" />
         </svg>
     )
 }
 
-function Arrow() {
+function ArrowIcon() {
     return (
         <svg
-            width="11"
-            height="11"
+            width="10"
+            height="10"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -1017,11 +839,11 @@ function Arrow() {
     )
 }
 
-function ArrowWhite() {
+function ArrowWhiteIcon() {
     return (
         <svg
-            width="10"
-            height="10"
+            width="9"
+            height="9"
             viewBox="0 0 24 24"
             fill="none"
             stroke="white"
