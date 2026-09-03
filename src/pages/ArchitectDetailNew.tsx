@@ -1,15 +1,12 @@
 import { useParams } from "react-router-dom"
+import type { ReactNode } from "react"
 import { architectProjects } from "../ts/architectProjects"
 
 export default function ArchitectDetail() {
     const { project } = useParams<{ project: string }>()
 
     if (!project) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-[#f7f5ef]">
-                Project not found
-            </div>
-        )
+        return <div className="py-40 text-center">Project not found</div>
     }
 
     const data = architectProjects[
@@ -17,18 +14,8 @@ export default function ArchitectDetail() {
         ] as any
 
     if (!data) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-[#f7f5ef]">
-                Project not found
-            </div>
-        )
+        return <div className="py-40 text-center">Project not found</div>
     }
-
-    /*
-     * ---------------------------------------------------------
-     * EXISTING ARTICLE SECTIONS
-     * ---------------------------------------------------------
-     */
 
     const imageText = data.sections?.find(
         (section: any) => section.type === "image-text"
@@ -54,250 +41,38 @@ export default function ArchitectDetail() {
         (section: any) => section.type === "arch-magazine"
     )
 
-    /*
-     * ---------------------------------------------------------
-     * FALLBACK / OPTIONAL DATA
-     * ---------------------------------------------------------
-     */
-
-    const subtitle =
-        data.subtitle ||
-        `An architectural study of ${data.location}`
-
-    const period =
-        data.period ||
-        data.year ||
-        "Contemporary"
-
-    const styles =
-        data.styles ||
-        "Architecture, urban form, local tradition"
-
-    const materials =
-        data.materials ||
-        "Stone, plaster, wood, glass and local materials"
-
-    const bestTime =
-        data.bestTime ||
-        "April – October"
-
-    const architectureNotes =
-        data.architectureNotes ||
-        data.intro
-
-    /*
-     * ---------------------------------------------------------
-     * GALLERY IMAGES
-     * ---------------------------------------------------------
-     */
-
-    const galleryImages = [
-        imageText?.image,
-        fullImage?.image,
-        ...(twoImages?.images || []),
-        data.hero,
-    ].filter(Boolean)
-
-    /*
-     * ---------------------------------------------------------
-     * HERO SIDE IMAGES
-     * ---------------------------------------------------------
-     */
-
     const detailImage =
         data.detailImage ||
         imageText?.image ||
-        galleryImages[1] ||
         data.hero
 
-    const mapImage =
-        data.mapImage || null
-
     return (
-        <div className="min-h-screen bg-[#f7f5ef] text-[#171712]">
+        <article className="min-h-screen bg-[#f8f6f1] text-[#181816]">
+            <div className="max-w-[1180px] mx-auto px-5 sm:px-7 py-5 md:py-7">
 
-            {/* ================================================= */}
-            {/* TOP NAVIGATION                                    */}
-            {/* ================================================= */}
+                {/* ===================================================== */}
+                {/* BREADCRUMB */}
+                {/* ===================================================== */}
 
-            <header className="border-b border-black/[0.09] bg-[#f7f5ef]">
-                <div
-                    className="
-                        max-w-[1560px]
-                        mx-auto
-                        h-[96px]
-                        px-6
-                        md:px-10
-                        lg:px-14
-                        flex
-                        items-center
-                        justify-between
-                    "
-                >
-                    {/* BRAND */}
-
-                    <a
-                        href="/"
-                        className="
-                            text-[20px]
-                            sm:text-[23px]
-                            tracking-[0.13em]
-                            font-light
-                            whitespace-nowrap
-                        "
-                    >
-                        ARCHTESQUE
-                        <span className="ml-3 text-[10px] align-middle">
-                            •
-                        </span>
-                    </a>
-
-                    {/* DESKTOP NAV */}
-
-                    <nav
-                        className="
-                            hidden
-                            lg:flex
-                            items-center
-                            gap-[58px]
-                            text-[14px]
-                            font-medium
-                        "
-                    >
-                        <a
-                            href="/destinations"
-                            className="hover:opacity-50 transition"
-                        >
-                            Destinations
-                        </a>
-
-                        <a
-                            href="/architecture"
-                            className="hover:opacity-50 transition"
-                        >
-                            Architecture
-                        </a>
-
-                        <a
-                            href="/guides"
-                            className="hover:opacity-50 transition"
-                        >
-                            Guides
-                        </a>
-
-                        <a
-                            href="/map"
-                            className="hover:opacity-50 transition"
-                        >
-                            Map
-                        </a>
-
-                        <a
-                            href="/magazine"
-                            className="hover:opacity-50 transition"
-                        >
-                            Magazine
-                        </a>
-
-                        <a
-                            href="/about"
-                            className="hover:opacity-50 transition"
-                        >
-                            About
-                        </a>
-                    </nav>
-
-                    {/* RIGHT ICONS */}
-
-                    <div className="flex items-center gap-6">
-                        <button
-                            aria-label="Dark mode"
-                            className="hover:opacity-50 transition"
-                        >
-                            <MoonIcon />
-                        </button>
-
-                        <button
-                            aria-label="Search"
-                            className="hover:opacity-50 transition"
-                        >
-                            <SearchIcon />
-                        </button>
-                    </div>
-                </div>
-            </header>
-
-
-            {/* ================================================= */}
-            {/* MAIN                                             */}
-            {/* ================================================= */}
-
-            <main
-                className="
-                    max-w-[1560px]
-                    mx-auto
-                    px-6
-                    md:px-10
-                    lg:px-14
-                    pt-9
-                    pb-20
-                "
-            >
-
-                {/* ================================================= */}
-                {/* BREADCRUMB                                        */}
-                {/* ================================================= */}
-
-                <div
-                    className="
-                        flex
-                        flex-wrap
-                        items-center
-                        gap-2
-                        text-[12px]
-                        md:text-[13px]
-                        text-black/45
-                        mb-8
-                    "
-                >
-                    <a href="/">Home</a>
-
-                    <ChevronIcon />
-
-                    <a href="/destinations">
-                        Destinations
-                    </a>
-
-                    <ChevronIcon />
-
-                    <span>
-                        {prettyCity(data.city)}
-                    </span>
-
-                    <ChevronIcon />
-
-                    <span className="text-black/70">
-                        {data.title}
-                    </span>
+                <div className="flex items-center flex-wrap gap-[7px] text-[11px] text-black/45 mb-7">
+                    <span>Home</span>
+                    <Chevron />
+                    <span>Destinations</span>
+                    <Chevron />
+                    <span>{prettyCity(data.city)}</span>
+                    <Chevron />
+                    <span>{data.title}</span>
                 </div>
 
 
-                {/* ================================================= */}
-                {/* PAGE GRID                                         */}
-                {/* ================================================= */}
+                {/* ===================================================== */}
+                {/* MAIN TWO-COLUMN PAGE */}
+                {/* ===================================================== */}
 
-                <div
-                    className="
-                        grid
-                        grid-cols-1
-                        xl:grid-cols-[minmax(0,1fr)_300px]
-                        gap-9
-                        xl:gap-11
-                    "
-                >
+                <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_220px] gap-[26px]">
 
                     {/* ================================================= */}
-                    {/* LEFT MAIN CONTENT                                 */}
+                    {/* LEFT SIDE */}
                     {/* ================================================= */}
 
                     <div>
@@ -307,12 +82,11 @@ export default function ArchitectDetail() {
                         <h1
                             className="
                                 font-serif
-                                text-[48px]
-                                sm:text-[58px]
-                                md:text-[70px]
-                                lg:text-[76px]
-                                leading-[0.98]
-                                tracking-[-0.045em]
+                                text-[44px]
+                                sm:text-[52px]
+                                md:text-[58px]
+                                leading-[1]
+                                tracking-[-0.04em]
                             "
                         >
                             {data.title}
@@ -321,120 +95,77 @@ export default function ArchitectDetail() {
 
                         {/* SUBTITLE */}
 
-                        <p
-                            className="
-                                mt-6
-                                text-[17px]
-                                md:text-[18px]
-                                text-black/75
-                            "
-                        >
-                            {subtitle}
+                        <p className="mt-4 text-[14px] font-medium text-black/80">
+                            {data.subtitle ||
+                                `The architecture of ${data.location}`}
                         </p>
 
 
                         {/* META */}
 
-                        <div
-                            className="
-                                mt-7
-                                flex
-                                flex-wrap
-                                items-center
-                                gap-x-4
-                                gap-y-3
-                                text-[13px]
-                                text-black/55
-                            "
-                        >
-                            <div className="flex items-center gap-2">
-                                <LocationIcon />
-                                <span>{data.location}</span>
-                            </div>
-
-                            <span className="text-black/20">
-                                •
+                        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] text-black/55">
+                            <span className="flex items-center gap-[7px]">
+                                <PinIcon />
+                                {data.location}
                             </span>
 
-                            <div className="flex items-center gap-2">
+                            <span className="text-black/25">•</span>
+
+                            <span className="flex items-center gap-[7px]">
                                 <CalendarIcon />
-                                <span>{data.year}</span>
-                            </div>
-
-                            <span className="text-black/20">
-                                •
+                                {data.year}
                             </span>
 
-                            <div className="flex items-center gap-2">
+                            <span className="text-black/25">•</span>
+
+                            <span className="flex items-center gap-[7px]">
                                 <LayersIcon />
-                                <span>
-                                    Architecture Guide
-                                </span>
-                            </div>
+                                Architecture Guide
+                            </span>
                         </div>
 
 
                         {/* ================================================= */}
-                        {/* HERO IMAGE GRID                                    */}
+                        {/* HERO — EXACT 2 + 1 LAYOUT */}
                         {/* ================================================= */}
 
                         <div
                             className="
-                                mt-9
+                                mt-6
                                 grid
                                 grid-cols-1
-                                lg:grid-cols-[minmax(0,2.35fr)_minmax(220px,.88fr)]
-                                gap-[10px]
+                                md:grid-cols-[minmax(0,2.65fr)_minmax(180px,.95fr)]
+                                gap-[7px]
                             "
                         >
 
-                            {/* MAIN HERO */}
+                            {/* LARGE HERO */}
 
-                            <div
-                                className="
-                                    overflow-hidden
-                                    rounded-[7px]
-                                    bg-[#e7e4dd]
-                                "
-                            >
+                            <div className="overflow-hidden rounded-[5px]">
                                 <img
                                     src={data.hero}
                                     alt={data.title}
                                     className="
                                         w-full
-                                        h-[480px]
-                                        sm:h-[570px]
-                                        md:h-[650px]
+                                        h-[390px]
+                                        sm:h-[430px]
+                                        md:h-[445px]
                                         object-cover
                                     "
                                 />
                             </div>
 
 
-                            {/* TWO SMALLER IMAGES */}
+                            {/* RIGHT STACK */}
 
-                            <div
-                                className="
-                                    grid
-                                    grid-rows-2
-                                    gap-[10px]
-                                    min-h-[500px]
-                                    md:min-h-[650px]
-                                "
-                            >
+                            <div className="grid grid-rows-2 gap-[7px]">
 
                                 {/* DETAIL IMAGE */}
 
-                                <div
-                                    className="
-                                        overflow-hidden
-                                        rounded-[7px]
-                                        bg-[#e7e4dd]
-                                    "
-                                >
+                                <div className="overflow-hidden rounded-[5px]">
                                     <img
                                         src={detailImage}
-                                        alt={`${data.title} architectural detail`}
+                                        alt={`${data.title} detail`}
                                         className="
                                             w-full
                                             h-full
@@ -446,48 +177,22 @@ export default function ArchitectDetail() {
 
                                 {/* MAP */}
 
-                                <div
-                                    className="
-                                        relative
-                                        overflow-hidden
-                                        rounded-[7px]
-                                        bg-[#dce8e8]
-                                    "
-                                >
-                                    {mapImage ? (
+                                <div className="relative overflow-hidden rounded-[5px] bg-[#dce9eb]">
+                                    {data.mapImage ? (
                                         <img
-                                            src={mapImage}
+                                            src={data.mapImage}
                                             alt={`${data.title} map`}
-                                            className="
-                                                w-full
-                                                h-full
-                                                object-cover
-                                            "
+                                            className="w-full h-full object-cover"
                                         />
                                     ) : (
-                                        <ArchitectureMap
-                                            title={data.title}
+                                        <MapPlaceholder
                                             city={prettyCity(data.city)}
+                                            title={data.title}
                                         />
                                     )}
 
-                                    <div
-                                        className="
-                                            absolute
-                                            bottom-4
-                                            left-4
-                                            w-9
-                                            h-9
-                                            bg-[#f7f5ef]/90
-                                            rounded-full
-                                            border
-                                            border-black/15
-                                            flex
-                                            items-center
-                                            justify-center
-                                        "
-                                    >
-                                        <CompassIcon />
+                                    <div className="absolute bottom-[10px] left-[10px] w-[27px] h-[27px] rounded-full border border-black/50 bg-[#f8f6f1]/90 flex items-center justify-center">
+                                        <Compass />
                                     </div>
                                 </div>
                             </div>
@@ -495,50 +200,43 @@ export default function ArchitectDetail() {
 
 
                         {/* ================================================= */}
-                        {/* INTRO                                             */}
+                        {/* INTRO */}
                         {/* ================================================= */}
 
-                        <div
+                        <p
                             className="
-                                mt-9
-                                max-w-[940px]
+                                mt-7
+                                max-w-[720px]
+                                text-[13px]
+                                leading-[1.65]
+                                text-black/75
                             "
                         >
-                            <p
-                                className="
-                                    text-[16px]
-                                    sm:text-[17px]
-                                    leading-[1.65]
-                                    text-black/78
-                                "
-                            >
-                                {data.intro}
-                            </p>
-                        </div>
+                            {data.intro}
+                        </p>
 
 
                         {/* ================================================= */}
-                        {/* FIRST THREE CARDS                                 */}
+                        {/* CARD ROW ONE */}
                         {/* ================================================= */}
 
                         <div
                             className="
-                                mt-[72px]
+                                mt-[48px]
                                 grid
                                 grid-cols-1
-                                md:grid-cols-2
-                                xl:grid-cols-3
-                                gap-[18px]
+                                md:grid-cols-3
+                                gap-[10px]
                             "
                         >
 
-                            {/* CARD 1 */}
+                            {/* IMAGE + TEXT */}
 
                             {imageText && (
-                                <EditorialCard
+                                <ArticleCard
                                     title={
                                         imageText.title ||
-                                        getImageTextTitle(data)
+                                        "Architecture & place"
                                     }
                                     image={imageText.image}
                                     text={imageText.text}
@@ -546,13 +244,13 @@ export default function ArchitectDetail() {
                             )}
 
 
-                            {/* CARD 2 */}
+                            {/* FULL IMAGE */}
 
                             {fullImage && (
-                                <EditorialCard
+                                <ArticleCard
                                     title={
                                         fullImage.title ||
-                                        getFullImageTitle(data)
+                                        "The historic heart"
                                     }
                                     image={fullImage.image}
                                     text={fullImage.caption}
@@ -560,39 +258,30 @@ export default function ArchitectDetail() {
                             )}
 
 
-                            {/* CARD 3 - COLLAGE */}
+                            {/* ARCHITECTURAL LAYERS */}
 
                             {twoImages && (
-                                <div className={cardClass}>
-                                    <h2 className={cardTitleClass}>
+                                <div className={card}>
+                                    <h2 className={cardHeading}>
                                         {twoImages.title ||
                                             "Architectural layers"}
                                     </h2>
 
-                                    <div
-                                        className="
-                                            grid
-                                            grid-cols-4
-                                            gap-[3px]
-                                            rounded-[5px]
-                                            overflow-hidden
-                                            bg-[#e4e0d7]
-                                        "
-                                    >
+                                    <div className="grid grid-cols-4 gap-[2px] overflow-hidden rounded-[4px]">
                                         {twoImages.images
                                             ?.slice(0, 4)
                                             .map(
                                                 (
-                                                    image: string,
-                                                    index: number
+                                                    img: string,
+                                                    i: number
                                                 ) => (
                                                     <img
-                                                        key={index}
-                                                        src={image}
-                                                        alt={`${data.title} detail ${index + 1}`}
+                                                        key={i}
+                                                        src={img}
+                                                        alt=""
                                                         className="
                                                             w-full
-                                                            h-[180px]
+                                                            h-[125px]
                                                             object-cover
                                                         "
                                                     />
@@ -600,7 +289,7 @@ export default function ArchitectDetail() {
                                             )}
                                     </div>
 
-                                    <p className={cardTextClass}>
+                                    <p className={cardParagraph}>
                                         {twoImages.caption}
                                     </p>
 
@@ -611,112 +300,63 @@ export default function ArchitectDetail() {
 
 
                         {/* ================================================= */}
-                        {/* SECOND THREE CARDS                                */}
+                        {/* CARD ROW TWO */}
                         {/* ================================================= */}
 
                         <div
                             className="
-                                mt-[18px]
+                                mt-[10px]
                                 grid
                                 grid-cols-1
-                                md:grid-cols-2
-                                xl:grid-cols-3
-                                gap-[18px]
+                                md:grid-cols-3
+                                gap-[10px]
                             "
                         >
 
                             {/* VIDEO */}
 
                             {video && (
-                                <div className={cardClass}>
-                                    <h2 className={cardTitleClass}>
+                                <div className={card}>
+                                    <h2 className={cardHeading}>
                                         Experience{" "}
                                         {prettyCity(data.city)}
                                     </h2>
 
-                                    <div
-                                        className="
-                                            relative
-                                            overflow-hidden
-                                            rounded-[5px]
-                                            bg-black
-                                            aspect-[16/9]
-                                        "
-                                    >
+                                    <div className="relative overflow-hidden rounded-[4px] aspect-[16/9] bg-black">
                                         {video.url ? (
                                             <video
                                                 src={video.url}
-                                                muted
-                                                playsInline
                                                 controls
-                                                className="
-                                                    w-full
-                                                    h-full
-                                                    object-cover
-                                                "
+                                                playsInline
+                                                className="w-full h-full object-cover"
                                             />
                                         ) : (
                                             <img
                                                 src={
-                                                    galleryImages[0] ||
+                                                    imageText?.image ||
                                                     data.hero
                                                 }
-                                                alt={data.title}
-                                                className="
-                                                    w-full
-                                                    h-full
-                                                    object-cover
-                                                "
+                                                alt=""
+                                                className="w-full h-full object-cover"
                                             />
                                         )}
 
                                         {!video.url && (
-                                            <div
-                                                className="
-                                                    absolute
-                                                    inset-0
-                                                    flex
-                                                    items-center
-                                                    justify-center
-                                                "
-                                            >
-                                                <div
-                                                    className="
-                                                        w-[66px]
-                                                        h-[66px]
-                                                        rounded-full
-                                                        border
-                                                        border-white
-                                                        bg-black/15
-                                                        backdrop-blur-[2px]
-                                                        flex
-                                                        items-center
-                                                        justify-center
-                                                    "
-                                                >
-                                                    <PlayIcon />
+                                            <div className="absolute inset-0 flex items-center justify-center">
+                                                <div className="w-[50px] h-[50px] rounded-full border border-white bg-black/20 flex items-center justify-center">
+                                                    <Play />
                                                 </div>
                                             </div>
                                         )}
                                     </div>
 
-                                    <p className={cardTextClass}>
+                                    <p className={cardParagraph}>
                                         {video.caption}
                                     </p>
 
-                                    <div
-                                        className="
-                                            mt-5
-                                            flex
-                                            items-center
-                                            gap-2
-                                            text-[13px]
-                                            font-semibold
-                                        "
-                                    >
+                                    <div className="mt-4 flex items-center gap-2 text-[10px] font-semibold">
                                         Watch the full video
-
-                                        <ArrowIcon />
+                                        <Arrow />
                                     </div>
                                 </div>
                             )}
@@ -727,13 +367,13 @@ export default function ArchitectDetail() {
                             {quote && (
                                 <div
                                     className="
+                                        min-h-[280px]
                                         border
-                                        border-black/[0.10]
-                                        rounded-[7px]
+                                        border-black/[0.09]
+                                        rounded-[5px]
                                         bg-[#eeebe4]
-                                        min-h-[390px]
-                                        px-8
-                                        py-8
+                                        px-6
+                                        py-5
                                         flex
                                         items-center
                                         justify-center
@@ -741,16 +381,16 @@ export default function ArchitectDetail() {
                                     "
                                 >
                                     <div>
-                                        <QuoteIcon />
+                                        <QuoteMark />
 
                                         <blockquote
                                             className="
-                                                mt-4
+                                                max-w-[220px]
+                                                mx-auto
+                                                mt-3
                                                 font-serif
-                                                text-[27px]
-                                                md:text-[30px]
+                                                text-[21px]
                                                 leading-[1.35]
-                                                tracking-[-0.02em]
                                             "
                                         >
                                             {quote.text}
@@ -763,126 +403,75 @@ export default function ArchitectDetail() {
                             {/* MAGAZINE */}
 
                             {magazine && (
-                                <div className={cardClass}>
-                                    <h2 className={cardTitleClass}>
+                                <div className={card}>
+                                    <h2 className={cardHeading}>
                                         Architecture Magazine
                                     </h2>
 
-                                    <div
-                                        className="
-                                            mt-5
-                                            grid
-                                            grid-cols-[120px_1fr]
-                                            gap-5
-                                            items-start
-                                        "
-                                    >
-                                        {/* MAG COVER */}
+                                    <div className="grid grid-cols-[102px_1fr] gap-[13px] mt-4 items-start">
 
-                                        <div
-                                            className="
-                                                relative
-                                                aspect-[3/4]
-                                                overflow-hidden
-                                                rounded-[4px]
-                                                bg-[#ddd8cd]
-                                            "
-                                        >
+                                        <div className="relative overflow-hidden rounded-[3px] aspect-[3/4]">
                                             <img
                                                 src={
                                                     data.magazineCover ||
                                                     data.hero
                                                 }
-                                                alt={`${data.title} magazine`}
-                                                className="
-                                                    w-full
-                                                    h-full
-                                                    object-cover
-                                                "
+                                                alt=""
+                                                className="w-full h-full object-cover"
                                             />
 
                                             <div
                                                 className="
                                                     absolute
-                                                    inset-x-0
                                                     top-0
-                                                    px-2
-                                                    py-3
+                                                    inset-x-0
+                                                    bg-[#f8f6f1]/90
+                                                    py-[6px]
                                                     text-center
-                                                    text-[10px]
-                                                    tracking-[0.12em]
-                                                    bg-[#f7f5ef]/85
+                                                    text-[8px]
+                                                    tracking-[0.10em]
                                                 "
                                             >
                                                 ARCHTESQUE
                                             </div>
                                         </div>
 
-
-                                        {/* MAG TEXT */}
-
                                         <div>
-                                            <p
-                                                className="
-                                                    text-[13px]
-                                                    leading-[1.55]
-                                                    text-black/70
-                                                "
-                                            >
+                                            <p className="text-[10px] leading-[1.55] text-black/70">
                                                 A deeper look at the
                                                 architecture, history
                                                 and urban structure of{" "}
                                                 {data.title}.
                                             </p>
 
-                                            {magazine.archUrl && (
-                                                <a
-                                                    href={
-                                                        magazine.archUrl
-                                                    }
-                                                    target="_blank"
-                                                    rel="noreferrer"
-                                                    className="
-                                                        inline-flex
-                                                        items-center
-                                                        gap-2
-                                                        mt-7
-                                                        bg-[#191917]
-                                                        text-white
-                                                        rounded-[4px]
-                                                        px-4
-                                                        py-3
-                                                        text-[12px]
-                                                        font-medium
-                                                    "
-                                                >
-                                                    Read the magazine
-
-                                                    <ArrowWhiteIcon />
-                                                </a>
-                                            )}
-
-                                            {!magazine.archUrl && (
-                                                <button
-                                                    className="
-                                                        inline-flex
-                                                        items-center
-                                                        gap-2
-                                                        mt-7
-                                                        bg-[#191917]
-                                                        text-white
-                                                        rounded-[4px]
-                                                        px-4
-                                                        py-3
-                                                        text-[12px]
-                                                        font-medium
-                                                    "
-                                                >
-                                                    Read the magazine
-
-                                                    <ArrowWhiteIcon />
-                                                </button>
-                                            )}
+                                            <a
+                                                href={
+                                                    magazine.archUrl ||
+                                                    "#"
+                                                }
+                                                target={
+                                                    magazine.archUrl
+                                                        ? "_blank"
+                                                        : undefined
+                                                }
+                                                rel="noreferrer"
+                                                className="
+                                                    inline-flex
+                                                    items-center
+                                                    gap-1
+                                                    mt-5
+                                                    bg-[#1b1b19]
+                                                    text-white
+                                                    rounded-[3px]
+                                                    px-[10px]
+                                                    py-[8px]
+                                                    text-[9px]
+                                                    whitespace-nowrap
+                                                "
+                                            >
+                                                Read the magazine
+                                                <ArrowWhite />
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
@@ -892,265 +481,159 @@ export default function ArchitectDetail() {
 
 
                     {/* ================================================= */}
-                    {/* RIGHT SIDEBAR                                     */}
+                    {/* RIGHT SIDEBAR */}
                     {/* ================================================= */}
 
                     <aside
                         className="
                             xl:border-l
                             xl:border-black/[0.10]
-                            xl:pl-8
-                            mt-4
-                            xl:mt-0
+                            xl:pl-[25px]
                         "
                     >
 
                         {/* PERIOD */}
 
-                        <SideSection
-                            icon={<TempleIcon />}
+                        <SidebarItem
+                            icon={<Temple />}
                             title="Period"
                         >
-                            <strong className="font-medium">
-                                {period}
-                            </strong>
+                            <p className="font-medium text-black/80">
+                                {data.period ||
+                                    data.year}
+                            </p>
 
                             {data.periodDescription && (
-                                <p className="mt-4">
+                                <p className="mt-3">
                                     {data.periodDescription}
                                 </p>
                             )}
-                        </SideSection>
+                        </SidebarItem>
 
 
                         {/* STYLES */}
 
-                        <SideSection
-                            icon={<ColumnIcon />}
+                        <SidebarItem
+                            icon={<Column />}
                             title="Styles"
                         >
                             <p>
-                                {styles}
+                                {data.styles ||
+                                    "Architecture, local tradition"}
                             </p>
-                        </SideSection>
+                        </SidebarItem>
 
 
                         {/* CITY */}
 
-                        <SideSection
-                            icon={<LocationLargeIcon />}
+                        <SidebarItem
+                            icon={<LargePin />}
                             title="City"
                         >
                             <p>
                                 {prettyCity(data.city)}
                             </p>
-                        </SideSection>
+                        </SidebarItem>
 
 
-                        {/* MATERIAL */}
+                        {/* MATERIALS */}
 
-                        <SideSection
-                            icon={<BrickIcon />}
+                        <SidebarItem
+                            icon={<Bricks />}
                             title="Typical materials"
                         >
                             <p>
-                                {materials}
+                                {data.materials ||
+                                    "Stone, plaster, wood"}
                             </p>
-                        </SideSection>
+                        </SidebarItem>
 
 
-                        {/* VISIT */}
+                        {/* BEST TIME */}
 
-                        <SideSection
-                            icon={<VisitIcon />}
+                        <SidebarItem
+                            icon={<SmallCalendar />}
                             title="Best time to visit"
                             last
                         >
                             <p>
-                                {bestTime}
+                                {data.bestTime ||
+                                    "April – October"}
                             </p>
-                        </SideSection>
+                        </SidebarItem>
 
 
-                        {/* ARCH NOTES */}
+                        {/* ARCHITECTURE NOTES */}
 
                         <div
                             className="
-                                mt-8
-                                bg-[#efede6]
-                                rounded-[7px]
-                                px-6
-                                py-6
+                                mt-[20px]
+                                bg-[#efede7]
+                                rounded-[5px]
+                                px-[17px]
+                                py-[17px]
                             "
                         >
-                            <h3
-                                className="
-                                    text-[17px]
-                                    font-semibold
-                                "
-                            >
+                            <h3 className="text-[13px] font-semibold">
                                 Architecture notes
                             </h3>
 
                             <p
                                 className="
                                     mt-4
-                                    text-[13px]
-                                    leading-[1.7]
-                                    text-black/72
+                                    text-[10.5px]
+                                    leading-[1.65]
+                                    text-black/70
                                 "
                             >
-                                {architectureNotes}
+                                {data.architectureNotes ||
+                                    data.intro}
                             </p>
 
                             <ReadMore />
                         </div>
                     </aside>
                 </div>
-
-
-                {/* ================================================= */}
-                {/* GALLERY                                           */}
-                {/* ================================================= */}
-
-                {galleryImages.length > 0 && (
-                    <section
-                        className="
-                            mt-[30px]
-                            border
-                            border-black/[0.10]
-                            rounded-[7px]
-                            bg-[#faf9f5]
-                            px-5
-                            py-5
-                            md:px-6
-                            md:py-6
-                        "
-                    >
-                        <div
-                            className="
-                                flex
-                                items-center
-                                justify-between
-                                gap-5
-                                mb-5
-                            "
-                        >
-                            <h2
-                                className="
-                                    text-[18px]
-                                    font-semibold
-                                "
-                            >
-                                Explore{" "}
-                                {prettyCity(data.city)}
-                            </h2>
-
-                            <button
-                                className="
-                                    flex
-                                    items-center
-                                    gap-2
-                                    text-[12px]
-                                    font-semibold
-                                    whitespace-nowrap
-                                "
-                            >
-                                View all photos
-
-                                <ArrowIcon />
-                            </button>
-                        </div>
-
-                        <div
-                            className="
-                                grid
-                                grid-cols-2
-                                sm:grid-cols-4
-                                lg:grid-cols-8
-                                gap-4
-                            "
-                        >
-                            {galleryImages
-                                .slice(0, 8)
-                                .map(
-                                    (
-                                        image: string,
-                                        index: number
-                                    ) => (
-                                        <div
-                                            key={`${image}-${index}`}
-                                            className="
-                                                overflow-hidden
-                                                rounded-[4px]
-                                                bg-[#e5e1d8]
-                                            "
-                                        >
-                                            <img
-                                                src={image}
-                                                alt={`${data.title} gallery ${index + 1}`}
-                                                className="
-                                                    w-full
-                                                    aspect-[4/5]
-                                                    object-cover
-                                                    transition
-                                                    duration-500
-                                                    hover:scale-[1.025]
-                                                "
-                                            />
-                                        </div>
-                                    )
-                                )}
-                        </div>
-                    </section>
-                )}
-            </main>
-        </div>
+            </div>
+        </article>
     )
 }
 
 
 /* ============================================================= */
-/* CARD COMPONENT                                                  */
+/* ARTICLE CARD */
 /* ============================================================= */
 
-function EditorialCard({
-                           title,
-                           image,
-                           text,
-                       }: {
+function ArticleCard({
+                         title,
+                         image,
+                         text,
+                     }: {
     title: string
     image?: string
     text?: string
 }) {
     return (
-        <div className={cardClass}>
-            <h2 className={cardTitleClass}>
+        <div className={card}>
+            <h2 className={cardHeading}>
                 {title}
             </h2>
 
             {image && (
-                <div
+                <img
+                    src={image}
+                    alt={title}
                     className="
-                        overflow-hidden
-                        rounded-[5px]
-                        bg-[#e4e1da]
+                        w-full
+                        h-[125px]
+                        object-cover
+                        rounded-[4px]
                     "
-                >
-                    <img
-                        src={image}
-                        alt={title}
-                        className="
-                            w-full
-                            h-[220px]
-                            object-cover
-                        "
-                    />
-                </div>
+                />
             )}
 
             {text && (
-                <p className={cardTextClass}>
+                <p className={cardParagraph}>
                     {text}
                 </p>
             )}
@@ -1162,64 +645,41 @@ function EditorialCard({
 
 
 /* ============================================================= */
-/* SIDE SECTION                                                    */
+/* SIDEBAR ITEM */
 /* ============================================================= */
 
-function SideSection({
+function SidebarItem({
                          icon,
                          title,
                          children,
                          last = false,
                      }: {
-    icon: React.ReactNode
+    icon: ReactNode
     title: string
-    children: React.ReactNode
+    children: ReactNode
     last?: boolean
 }) {
     return (
         <div
             className={`
-                py-6
+                py-[18px]
                 ${last
                 ? ""
-                : "border-b border-black/[0.10]"
+                : "border-b border-black/[0.09]"
             }
             `}
         >
-            <div
-                className="
-                    grid
-                    grid-cols-[34px_1fr]
-                    gap-3
-                "
-            >
-                <div
-                    className="
-                        text-[#9a9079]
-                        pt-[1px]
-                    "
-                >
+            <div className="grid grid-cols-[28px_1fr] gap-[11px]">
+                <div className="text-[#9a9079]">
                     {icon}
                 </div>
 
                 <div>
-                    <h3
-                        className="
-                            text-[13px]
-                            font-semibold
-                            mb-3
-                        "
-                    >
+                    <h3 className="text-[11px] font-semibold mb-[9px]">
                         {title}
                     </h3>
 
-                    <div
-                        className="
-                            text-[12.5px]
-                            leading-[1.7]
-                            text-black/70
-                        "
-                    >
+                    <div className="text-[10.5px] leading-[1.65] text-black/70">
                         {children}
                     </div>
                 </div>
@@ -1230,171 +690,69 @@ function SideSection({
 
 
 /* ============================================================= */
-/* READ MORE                                                       */
+/* READ MORE */
 /* ============================================================= */
 
 function ReadMore() {
     return (
         <div
             className="
-                mt-5
-                inline-flex
+                mt-4
+                flex
                 items-center
-                gap-2
-                text-[12.5px]
+                gap-[6px]
+                text-[10px]
                 font-semibold
             "
         >
             Read more
-
-            <ArrowIcon />
+            <Arrow />
         </div>
     )
 }
 
 
 /* ============================================================= */
-/* MAP PLACEHOLDER                                                 */
+/* MAP */
 /* ============================================================= */
 
-function ArchitectureMap({
-                             title,
-                             city,
-                         }: {
-    title: string
+function MapPlaceholder({
+                            city,
+                            title,
+                        }: {
     city: string
+    title: string
 }) {
     return (
-        <div
-            className="
-                relative
-                w-full
-                h-full
-                min-h-[280px]
-                bg-[#dce8e8]
-                overflow-hidden
-            "
-        >
-            {/* water */}
+        <div className="relative w-full h-full min-h-[210px] bg-[#dce9eb]">
 
             <div
                 className="
                     absolute
-                    inset-0
-                    bg-[#d9e6e7]
+                    left-[14%]
+                    top-[7%]
+                    w-[72%]
+                    h-[86%]
+                    bg-[#efece4]
+                    rounded-[45%_55%_48%_52%/36%_42%_58%_64%]
+                    rotate-[-7deg]
                 "
             />
 
-            {/* island */}
+            <div className="absolute left-[27%] top-[28%] w-[50%] h-px bg-black/10 rotate-[11deg]" />
+            <div className="absolute left-[24%] top-[43%] w-[55%] h-px bg-black/10 rotate-[-8deg]" />
+            <div className="absolute left-[30%] top-[57%] w-[48%] h-px bg-black/10 rotate-[14deg]" />
 
-            <div
-                className="
-                    absolute
-                    left-[17%]
-                    top-[10%]
-                    w-[68%]
-                    h-[80%]
-                    rounded-[48%_52%_45%_55%/38%_42%_58%_62%]
-                    bg-[#eeeae0]
-                    border
-                    border-black/[0.05]
-                    rotate-[-8deg]
-                "
-            />
+            <div className="absolute left-[42%] top-[20%] w-px h-[58%] bg-black/10 rotate-[8deg]" />
+            <div className="absolute left-[57%] top-[18%] w-px h-[64%] bg-black/10 rotate-[-7deg]" />
+            <div className="absolute left-[67%] top-[25%] w-px h-[50%] bg-black/10 rotate-[5deg]" />
 
-            {/* street lines */}
-
-            <div
-                className="
-                    absolute
-                    left-[28%]
-                    top-[28%]
-                    w-[45%]
-                    h-px
-                    bg-black/10
-                    rotate-[12deg]
-                "
-            />
-
-            <div
-                className="
-                    absolute
-                    left-[25%]
-                    top-[43%]
-                    w-[52%]
-                    h-px
-                    bg-black/10
-                    rotate-[-9deg]
-                "
-            />
-
-            <div
-                className="
-                    absolute
-                    left-[35%]
-                    top-[60%]
-                    w-[40%]
-                    h-px
-                    bg-black/10
-                    rotate-[16deg]
-                "
-            />
-
-            <div
-                className="
-                    absolute
-                    left-[45%]
-                    top-[18%]
-                    h-[62%]
-                    w-px
-                    bg-black/10
-                    rotate-[8deg]
-                "
-            />
-
-            <div
-                className="
-                    absolute
-                    left-[60%]
-                    top-[23%]
-                    h-[54%]
-                    w-px
-                    bg-black/10
-                    rotate-[-5deg]
-                "
-            />
-
-            {/* labels */}
-
-            <div
-                className="
-                    absolute
-                    inset-0
-                    flex
-                    flex-col
-                    items-center
-                    justify-center
-                    text-center
-                    px-5
-                "
-            >
-                <span
-                    className="
-                        text-[11px]
-                        text-black/60
-                    "
-                >
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span className="text-[8px] text-black/50">
                     {city}
                 </span>
 
-                <span
-                    className="
-                        mt-3
-                        font-serif
-                        text-[17px]
-                        leading-tight
-                    "
-                >
+                <span className="mt-2 text-[10px] font-medium">
                     {title}
                 </span>
             </div>
@@ -1404,31 +762,36 @@ function ArchitectureMap({
 
 
 /* ============================================================= */
-/* HELPERS                                                         */
+/* SHARED CLASSES */
 /* ============================================================= */
 
-const cardClass = `
+const card = `
+    min-h-[280px]
     border
-    border-black/[0.10]
-    rounded-[7px]
-    bg-[#faf9f5]
-    px-4
-    py-4
-    min-h-[390px]
+    border-black/[0.09]
+    rounded-[5px]
+    bg-[#faf9f6]
+    px-[13px]
+    py-[13px]
 `
 
-const cardTitleClass = `
-    text-[17px]
+const cardHeading = `
+    text-[12px]
     font-semibold
-    mb-4
+    mb-[12px]
 `
 
-const cardTextClass = `
-    mt-4
-    text-[12.5px]
-    leading-[1.65]
+const cardParagraph = `
+    mt-[11px]
+    text-[9.5px]
+    leading-[1.6]
     text-black/70
 `
+
+
+/* ============================================================= */
+/* HELPERS */
+/* ============================================================= */
 
 function prettyCity(city: string) {
     if (!city) return ""
@@ -1443,103 +806,38 @@ function prettyCity(city: string) {
         .join(" ")
 }
 
-function getImageTextTitle(data: any) {
-    if (
-        data.city === "stockholm" &&
-        data.title
-            ?.toLowerCase()
-            .includes("old town")
-    ) {
-        return "Österlånggatan & Västerlånggatan"
-    }
-
-    return "Architecture & place"
-}
-
-function getFullImageTitle(data: any) {
-    if (
-        data.city === "stockholm" &&
-        data.title
-            ?.toLowerCase()
-            .includes("old town")
-    ) {
-        return "Stortorget – the historic heart"
-    }
-
-    return "The architectural setting"
-}
-
 
 /* ============================================================= */
-/* SVG ICONS                                                       */
+/* SVG ICONS */
 /* ============================================================= */
 
-function SearchIcon() {
+function Chevron() {
     return (
         <svg
-            width="19"
-            height="19"
+            width="8"
+            height="8"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.6"
-        >
-            <circle
-                cx="11"
-                cy="11"
-                r="7"
-            />
-            <path d="M20 20L16.5 16.5" />
-        </svg>
-    )
-}
-
-function MoonIcon() {
-    return (
-        <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-        >
-            <path d="M20.5 14.5A8 8 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
-        </svg>
-    )
-}
-
-function ChevronIcon() {
-    return (
-        <svg
-            width="10"
-            height="10"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.5"
         >
             <path d="m9 18 6-6-6-6" />
         </svg>
     )
 }
 
-function LocationIcon() {
+function PinIcon() {
     return (
         <svg
-            width="17"
-            height="17"
+            width="14"
+            height="14"
             viewBox="0 0 24 24"
             fill="none"
             stroke="#9a9079"
             strokeWidth="1.7"
         >
             <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
-            <circle
-                cx="12"
-                cy="10"
-                r="2.3"
-            />
+            <circle cx="12" cy="10" r="2.3" />
         </svg>
     )
 }
@@ -1547,20 +845,14 @@ function LocationIcon() {
 function CalendarIcon() {
     return (
         <svg
-            width="17"
-            height="17"
+            width="14"
+            height="14"
             viewBox="0 0 24 24"
             fill="none"
             stroke="#9a9079"
-            strokeWidth="1.7"
+            strokeWidth="1.6"
         >
-            <rect
-                x="3"
-                y="5"
-                width="18"
-                height="16"
-                rx="1"
-            />
+            <rect x="3" y="5" width="18" height="16" rx="1" />
             <path d="M7 3v4M17 3v4M3 10h18" />
         </svg>
     )
@@ -1569,12 +861,12 @@ function CalendarIcon() {
 function LayersIcon() {
     return (
         <svg
-            width="18"
-            height="18"
+            width="14"
+            height="14"
             viewBox="0 0 24 24"
             fill="none"
             stroke="#9a9079"
-            strokeWidth="1.6"
+            strokeWidth="1.5"
         >
             <path d="m12 3 9 5-9 5-9-5 9-5Z" />
             <path d="m3 12 9 5 9-5" />
@@ -1583,11 +875,11 @@ function LayersIcon() {
     )
 }
 
-function TempleIcon() {
+function Temple() {
     return (
         <svg
-            width="28"
-            height="28"
+            width="23"
+            height="23"
             viewBox="0 0 32 32"
             fill="none"
             stroke="currentColor"
@@ -1600,11 +892,11 @@ function TempleIcon() {
     )
 }
 
-function ColumnIcon() {
+function Column() {
     return (
         <svg
-            width="28"
-            height="28"
+            width="23"
+            height="23"
             viewBox="0 0 32 32"
             fill="none"
             stroke="currentColor"
@@ -1617,35 +909,31 @@ function ColumnIcon() {
     )
 }
 
-function LocationLargeIcon() {
+function LargePin() {
     return (
         <svg
-            width="28"
-            height="28"
+            width="23"
+            height="23"
             viewBox="0 0 32 32"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.6"
         >
             <path d="M26 13c0 7-10 15-10 15S6 20 6 13a10 10 0 1 1 20 0Z" />
-            <circle
-                cx="16"
-                cy="13"
-                r="3"
-            />
+            <circle cx="16" cy="13" r="3" />
         </svg>
     )
 }
 
-function BrickIcon() {
+function Bricks() {
     return (
         <svg
-            width="28"
-            height="28"
+            width="23"
+            height="23"
             viewBox="0 0 32 32"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.4"
+            strokeWidth="1.3"
         >
             <path d="M3 6h26v20H3z" />
             <path d="M3 13h26M3 20h26" />
@@ -1654,54 +942,44 @@ function BrickIcon() {
     )
 }
 
-function VisitIcon() {
+function SmallCalendar() {
     return (
         <svg
-            width="28"
-            height="28"
+            width="23"
+            height="23"
             viewBox="0 0 32 32"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.5"
+            strokeWidth="1.4"
         >
-            <rect
-                x="5"
-                y="7"
-                width="22"
-                height="20"
-                rx="1"
-            />
+            <rect x="5" y="7" width="22" height="20" rx="1" />
             <path d="M10 4v6M22 4v6M5 12h22" />
             <path d="M12 19h8M12 22h5" />
         </svg>
     )
 }
 
-function CompassIcon() {
+function Compass() {
     return (
         <svg
-            width="18"
-            height="18"
+            width="14"
+            height="14"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
         >
-            <circle
-                cx="12"
-                cy="12"
-                r="9"
-            />
+            <circle cx="12" cy="12" r="9" />
             <path d="m15 9-2 5-5 2 2-5 5-2Z" />
         </svg>
     )
 }
 
-function PlayIcon() {
+function Play() {
     return (
         <svg
-            width="24"
-            height="24"
+            width="20"
+            height="20"
             viewBox="0 0 24 24"
             fill="white"
         >
@@ -1710,11 +988,11 @@ function PlayIcon() {
     )
 }
 
-function QuoteIcon() {
+function QuoteMark() {
     return (
         <svg
-            width="40"
-            height="34"
+            width="31"
+            height="27"
             viewBox="0 0 40 34"
             fill="#9a9079"
             className="mx-auto"
@@ -1724,11 +1002,11 @@ function QuoteIcon() {
     )
 }
 
-function ArrowIcon() {
+function Arrow() {
     return (
         <svg
-            width="15"
-            height="15"
+            width="11"
+            height="11"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -1739,11 +1017,11 @@ function ArrowIcon() {
     )
 }
 
-function ArrowWhiteIcon() {
+function ArrowWhite() {
     return (
         <svg
-            width="14"
-            height="14"
+            width="10"
+            height="10"
             viewBox="0 0 24 24"
             fill="none"
             stroke="white"
