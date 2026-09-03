@@ -7,7 +7,7 @@ import Photogenesque from "./pages/PhotogenesqueNew";
 import PhotogenesqueCountry from "./pages/PhotogenesqueCountryNew";
 
 import Architectesque from "./pages/ArchitectesqueNew";
-import ArchitectDetail from "./pages/ArchitectDetail";
+import ArchitectDetailNew from "./pages/ArchitectDetailNew.tsx";
 
 import Bibliothesque from "./pages/BibliothesqueNew";
 import EditionDetail from "./pages/EditionDetail";
@@ -32,7 +32,7 @@ export default function App() {
                 <Route path="/photogenesque/:country" element={<PhotogenesqueCountry />} />
 
                 <Route path="/architectesque" element={<Architectesque />} />
-                <Route path="/architectesque/:project" element={<ArchitectDetail />} />
+                <Route path="/architectesque/:project" element={<ArchitectDetailNew />} />
 
                 <Route path="/bibliothesque" element={<Bibliothesque />} />
                 <Route path="/bibliothesque/:edition" element={<EditionDetail />} />
