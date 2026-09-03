@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom"
-import { architectProjects } from "../ts/architectProjects"
+import { architectProjects } from "../../ts/architectProjects.ts"
 
 export default function ArchitectDetail() {
     const { project } = useParams<{ project: string }>()
@@ -137,7 +137,7 @@ export default function ArchitectDetail() {
                     {/* BRAND */}
 
                     <a
-                        href="/"
+                        href="/public"
                         className="
                             text-[20px]
                             sm:text-[23px]
@@ -260,7 +260,7 @@ export default function ArchitectDetail() {
                         mb-8
                     "
                 >
-                    <a href="/">Home</a>
+                    <a href="/public">Home</a>
 
                     <ChevronIcon />
 

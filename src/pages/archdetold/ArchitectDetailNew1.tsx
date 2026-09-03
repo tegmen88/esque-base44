@@ -1,9 +1,9 @@
 import { useParams } from "react-router-dom"
-import { architectProjects } from "../ts/architectProjects"
+import { architectProjects } from "../../ts/architectProjects.ts"
 
-import Button from "./buttons/ButtonNew.tsx"
-import ShareButton from "./buttons/ShareButtonNew.tsx"
-import ArchitectGallery from "./architectesque/ArchitectGallery.tsx"
+import Button from "../buttons/ButtonNew.tsx"
+import ShareButton from "../buttons/ShareButtonNew.tsx"
+import ArchitectGallery from "../architectesque/ArchitectGallery.tsx"
 
 export default function ArchitectDetail() {
     const { project } = useParams<{ project: string }>()

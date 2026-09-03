@@ -7,7 +7,7 @@ import Photogenesque from "./pages/PhotogenesqueNew";
 import PhotogenesqueCountry from "./pages/PhotogenesqueCountryNew";
 
 import Architectesque from "./pages/ArchitectesqueNew";
-import ArchitectDetailNew from "./pages/ArchitectDetailNew.tsx";
+import ArchitectDetailNew from "./pages/archdetold/ArchitectDetailNew6.tsx";
 
 import Bibliothesque from "./pages/BibliothesqueNew";
 import EditionDetail from "./pages/EditionDetail";

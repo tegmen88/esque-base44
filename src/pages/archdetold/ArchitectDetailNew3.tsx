@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom"
 import mapboxgl from "mapbox-gl"
 import "mapbox-gl/dist/mapbox-gl.css"
 
-import { architectProjects } from "../ts/architectProjects"
+import { architectProjects } from "../../ts/architectProjects.ts"
 
 export default function ArchitectDetail() {
     const { project } = useParams<{ project: string }>()
@@ -54,10 +54,10 @@ export default function ArchitectDetail() {
 
     return (
         <article className="w-full bg-white text-[#171717]">
-            <div className="mx-auto max-w-[1120px] px-5 pt-5 pb-10 sm:px-6 md:px-7">
+            <div className="mx-auto max-w-[1180px] px-5 py-5 sm:px-7 md:py-7">
 
-                {/* Breadcrumb */}
-                <nav className="mb-[24px] flex flex-wrap items-center gap-[7px] text-[11px] leading-none text-[#777]">
+                {/* BREADCRUMB */}
+                <nav className="mb-[22px] flex flex-wrap items-center gap-[7px] text-[11px] leading-none text-[#747474]">
                     <Link
                         to="/"
                         className="transition-opacity hover:opacity-50"
@@ -90,25 +90,27 @@ export default function ArchitectDetail() {
                     </span>
                 </nav>
 
-                {/* Main layout */}
+
+                {/* PAGE GRID */}
                 <div className="grid grid-cols-1 gap-[24px] xl:grid-cols-[minmax(0,1fr)_220px]">
 
-                    {/* LEFT */}
+                    {/* LEFT CONTENT */}
                     <div className="min-w-0">
 
-                        {/* Heading */}
-                        <h1 className="font-serif text-[47px] leading-[0.98] tracking-[-0.045em] sm:text-[54px] md:text-[60px]">
+                        {/* TITLE */}
+                        <h1 className="font-serif text-[48px] leading-[0.98] tracking-[-0.045em] sm:text-[56px] md:text-[62px]">
                             {data.title}
                         </h1>
 
+                        {/* SUBTITLE */}
                         {data.subtitle && (
-                            <p className="mt-[13px] text-[14px] font-medium leading-[1.4] text-[#333]">
+                            <p className="mt-[13px] text-[14px] font-medium leading-[1.4]">
                                 {data.subtitle}
                             </p>
                         )}
 
-                        {/* Meta */}
-                        <div className="mt-[18px] flex flex-wrap items-center gap-[10px] text-[11px] text-[#676767]">
+                        {/* META */}
+                        <div className="mt-[18px] flex flex-wrap items-center gap-[10px] text-[11px] text-[#686868]">
                             <span className="flex items-center gap-[7px]">
                                 <MetaPinIcon />
                                 {data.location}
@@ -133,11 +135,12 @@ export default function ArchitectDetail() {
                             </span>
                         </div>
 
-                        {/* Hero grid */}
-                        <div className="mt-[22px] grid grid-cols-1 gap-[8px] md:grid-cols-[minmax(0,2.72fr)_minmax(185px,.96fr)]">
 
-                            {/* Big image */}
-                            <div className="h-[420px] overflow-hidden rounded-[5px] sm:h-[460px] md:h-[470px]">
+                        {/* HERO GRID */}
+                        <div className="mt-[22px] grid grid-cols-1 gap-[8px] md:grid-cols-[minmax(0,2.7fr)_minmax(180px,.95fr)]">
+
+                            {/* HERO */}
+                            <div className="h-[420px] overflow-hidden rounded-[5px] sm:h-[470px] md:h-[500px]">
                                 <img
                                     src={data.hero}
                                     alt={data.title}
@@ -145,9 +148,10 @@ export default function ArchitectDetail() {
                                 />
                             </div>
 
-                            {/* Detail + map */}
-                            <div className="grid h-[470px] grid-rows-[230px_232px] gap-[8px]">
+                            {/* SIDE STACK */}
+                            <div className="grid grid-rows-2 gap-[8px]">
 
+                                {/* DETAIL */}
                                 <div className="overflow-hidden rounded-[5px]">
                                     <img
                                         src={
@@ -160,6 +164,7 @@ export default function ArchitectDetail() {
                                     />
                                 </div>
 
+                                {/* MAP */}
                                 <MapboxPanel
                                     position={data.map}
                                     title={data.title}
@@ -167,13 +172,15 @@ export default function ArchitectDetail() {
                             </div>
                         </div>
 
-                        {/* Intro */}
-                        <p className="mt-[28px] max-w-[760px] text-[13px] leading-[1.7] text-[#393939]">
+
+                        {/* INTRO */}
+                        <p className="mt-[28px] max-w-[760px] text-[13px] leading-[1.72] text-[#363636]">
                             {data.intro}
                         </p>
 
-                        {/* Cards row 1 */}
-                        <div className="mt-[46px] grid grid-cols-1 gap-[10px] md:grid-cols-3">
+
+                        {/* FIRST ROW */}
+                        <div className="mt-[48px] grid grid-cols-1 gap-[10px] md:grid-cols-3">
 
                             {imageText && (
                                 <ArticleCard
@@ -231,10 +238,11 @@ export default function ArchitectDetail() {
                             )}
                         </div>
 
-                        {/* Cards row 2 */}
+
+                        {/* SECOND ROW */}
                         <div className="mt-[10px] grid grid-cols-1 gap-[10px] md:grid-cols-3">
 
-                            {/* Video */}
+                            {/* VIDEO */}
                             {video && (
                                 <article className={cardClass}>
                                     <h2 className={cardHeadingClass}>
@@ -242,7 +250,6 @@ export default function ArchitectDetail() {
                                     </h2>
 
                                     <div className="relative h-[128px] overflow-hidden rounded-[4px] bg-black">
-
                                         {video.url ? (
                                             <video
                                                 src={video.url}
@@ -263,7 +270,7 @@ export default function ArchitectDetail() {
                                                 />
 
                                                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                                                    <div className="flex h-[49px] w-[49px] items-center justify-center rounded-full border border-white bg-black/20">
+                                                    <div className="flex h-[48px] w-[48px] items-center justify-center rounded-full border border-white bg-black/20">
                                                         <PlayIcon />
                                                     </div>
                                                 </div>
@@ -287,7 +294,8 @@ export default function ArchitectDetail() {
                                 </article>
                             )}
 
-                            {/* Quote */}
+
+                            {/* QUOTE */}
                             {quote && (
                                 <article className="flex min-h-[282px] items-center justify-center rounded-[5px] border border-[#dedede] bg-[#f5f3ee] px-[22px] text-center">
                                     <div>
@@ -300,7 +308,8 @@ export default function ArchitectDetail() {
                                 </article>
                             )}
 
-                            {/* Magazine */}
+
+                            {/* MAGAZINE */}
                             {magazine && (
                                 <article className={cardClass}>
                                     <h2 className={cardHeadingClass}>
@@ -348,7 +357,8 @@ export default function ArchitectDetail() {
                         </div>
                     </div>
 
-                    {/* RIGHT SIDEBAR */}
+
+                    {/* SIDEBAR */}
                     <aside className="border-l border-[#e4e4e4] pl-[23px]">
 
                         <SidebarItem
@@ -370,27 +380,21 @@ export default function ArchitectDetail() {
                             icon={<StyleIcon />}
                             title="Styles"
                         >
-                            <p>
-                                {data.styles}
-                            </p>
+                            <p>{data.styles}</p>
                         </SidebarItem>
 
                         <SidebarItem
                             icon={<SidebarPinIcon />}
                             title="City"
                         >
-                            <p>
-                                {prettyCity(data.city)}
-                            </p>
+                            <p>{prettyCity(data.city)}</p>
                         </SidebarItem>
 
                         <SidebarItem
                             icon={<MaterialsIcon />}
                             title="Typical materials"
                         >
-                            <p>
-                                {data.materials}
-                            </p>
+                            <p>{data.materials}</p>
                         </SidebarItem>
 
                         <SidebarItem
@@ -398,12 +402,9 @@ export default function ArchitectDetail() {
                             title="Best time to visit"
                             last
                         >
-                            <p>
-                                {data.bestTime}
-                            </p>
+                            <p>{data.bestTime}</p>
                         </SidebarItem>
 
-                        {/* Architecture notes */}
                         <div className="mt-[22px] rounded-[5px] bg-[#f5f3ee] px-[17px] py-[17px]">
                             <h3 className="text-[12px] font-semibold">
                                 Architecture notes
@@ -467,7 +468,7 @@ function MapboxPanel({
         )
 
         new mapboxgl.Marker({
-            color: "#958a73",
+            color: "#8f8774",
         })
             .setLngLat([position.lng, position.lat])
             .setPopup(
@@ -488,7 +489,7 @@ function MapboxPanel({
     ])
 
     return (
-        <div className="relative h-full overflow-hidden rounded-[5px] bg-[#e4eef0]">
+        <div className="relative min-h-[210px] overflow-hidden rounded-[5px] bg-[#e4eef0]">
             <div
                 ref={containerRef}
                 className="absolute inset-0"
@@ -540,7 +541,7 @@ function ArticleCard({
 
 
 /* ============================================================= */
-/* SIDEBAR ITEM */
+/* SIDEBAR */
 /* ============================================================= */
 
 function SidebarItem({
@@ -563,7 +564,6 @@ function SidebarItem({
             }
         >
             <div className="grid grid-cols-[28px_1fr] gap-[10px]">
-
                 <div className="text-[#9a9079]">
                     {icon}
                 </div>
@@ -601,7 +601,7 @@ function ReadMore() {
 
 
 /* ============================================================= */
-/* SHARED CARD CLASSES */
+/* SHARED CLASSES */
 /* ============================================================= */
 
 const cardClass = `
@@ -630,12 +630,10 @@ const cardTextClass = `
 
 
 /* ============================================================= */
-/* HELPER */
+/* HELPERS */
 /* ============================================================= */
 
 function prettyCity(value: string) {
-    if (!value) return ""
-
     return value
         .split("-")
         .map(
@@ -648,7 +646,7 @@ function prettyCity(value: string) {
 
 
 /* ============================================================= */
-/* SVG ICONS */
+/* ICONS */
 /* ============================================================= */
 
 function BreadcrumbArrow() {
@@ -666,7 +664,6 @@ function BreadcrumbArrow() {
     )
 }
 
-
 function MetaPinIcon() {
     return (
         <svg
@@ -678,15 +675,10 @@ function MetaPinIcon() {
             strokeWidth="1.7"
         >
             <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
-            <circle
-                cx="12"
-                cy="10"
-                r="2.2"
-            />
+            <circle cx="12" cy="10" r="2.2" />
         </svg>
     )
 }
-
 
 function MetaCalendarIcon() {
     return (
@@ -698,19 +690,11 @@ function MetaCalendarIcon() {
             stroke="#9a9079"
             strokeWidth="1.6"
         >
-            <rect
-                x="3"
-                y="5"
-                width="18"
-                height="16"
-                rx="1"
-            />
-
+            <rect x="3" y="5" width="18" height="16" rx="1" />
             <path d="M7 3v4M17 3v4M3 10h18" />
         </svg>
     )
 }
-
 
 function MetaLayersIcon() {
     return (
@@ -729,7 +713,6 @@ function MetaLayersIcon() {
     )
 }
 
-
 function PeriodIcon() {
     return (
         <svg
@@ -746,7 +729,6 @@ function PeriodIcon() {
         </svg>
     )
 }
-
 
 function StyleIcon() {
     return (
@@ -765,7 +747,6 @@ function StyleIcon() {
     )
 }
 
-
 function SidebarPinIcon() {
     return (
         <svg
@@ -777,16 +758,10 @@ function SidebarPinIcon() {
             strokeWidth="1.55"
         >
             <path d="M26 13c0 7-10 15-10 15S6 20 6 13a10 10 0 1 1 20 0Z" />
-
-            <circle
-                cx="16"
-                cy="13"
-                r="3"
-            />
+            <circle cx="16" cy="13" r="3" />
         </svg>
     )
 }
-
 
 function MaterialsIcon() {
     return (
@@ -799,14 +774,11 @@ function MaterialsIcon() {
             strokeWidth="1.3"
         >
             <path d="M3 6h26v20H3z" />
-
             <path d="M3 13h26M3 20h26" />
-
             <path d="M10 6v7M21 6v7M7 13v7M18 13v7M25 13v7M11 20v6M22 20v6" />
         </svg>
     )
 }
-
 
 function BestTimeIcon() {
     return (
@@ -818,21 +790,12 @@ function BestTimeIcon() {
             stroke="currentColor"
             strokeWidth="1.45"
         >
-            <rect
-                x="5"
-                y="7"
-                width="22"
-                height="20"
-                rx="1"
-            />
-
+            <rect x="5" y="7" width="22" height="20" rx="1" />
             <path d="M10 4v6M22 4v6M5 12h22" />
-
             <path d="M11 18h10M11 22h7" />
         </svg>
     )
 }
-
 
 function PlayIcon() {
     return (
@@ -846,7 +809,6 @@ function PlayIcon() {
         </svg>
     )
 }
-
 
 function QuoteIcon() {
     return (
@@ -862,7 +824,6 @@ function QuoteIcon() {
     )
 }
 
-
 function ArrowIcon() {
     return (
         <svg
@@ -877,7 +838,6 @@ function ArrowIcon() {
         </svg>
     )
 }
-
 
 function ArrowWhiteIcon() {
     return (
