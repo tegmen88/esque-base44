@@ -17,6 +17,7 @@ export default function ArchitectureHero({
                                              data,
                                              imageText
                                          }: Props) {
+    console.log("ARCHITECTURE HERO RENDER", data.map)
     return (
         <>
             {/* META */}
