@@ -15,6 +15,9 @@ import saudiArabiaSacredCities from "../content/architect/saudiArabiaSacredCitie
 import tuscanyEarthForm from "../content/architect/tuscanyEarthForm.ts";
 import norwayFjordTimber from "../content/architect/norwayFjordTimber.ts";
 import artipelagLandscape from "../content/architect/artipelagLandscape.ts";
+import liguriaPaintedCoast from "../content/architect/liguriaPaintedCoast.ts";
+import stockholmModernCity from "../content/architect/stockholmModernCity.ts";
+import stockholmOldTownLayers from "../content/architect/stockholmOldTownLayers.ts";
 
 
 export const architectProjects = {
@@ -35,10 +38,17 @@ export const architectProjects = {
     "lycia-aegean": lyciaAegean,
     "ostuni-white-city": ostuniWhiteCity,
     "stockholm-stone-water": stockholmNordic,
+    "stockholm-old-town-layers": stockholmOldTownLayers,
     "istanbul-between-continents": istanbulBetweenContinents,
     "malta-golden-stone": maltaGoldenStone,
     "saudi-arabia-sacred-cities": saudiArabiaSacredCities,
     "tuscany-earth-form": tuscanyEarthForm,
     "norway-fjord-timber": norwayFjordTimber,
     "artipelag-landscape": artipelagLandscape,
+    "liguria-painted-coast": liguriaPaintedCoast,
+    "stockholm-modern-city": stockholmModernCity,
+
+
+
+
 }
