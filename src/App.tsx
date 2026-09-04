@@ -14,11 +14,11 @@ import EditionDetail from "./pages/EditionDetail";
 
 import SearchPage from "./pages/garbage/search/SearchPage";
 
-import About from "./pages/about/About";
-import ContactA from "./pages/contact/ContactA";
+import ContactC from "./pages/contact/ContactC";
 import Footer from "./pages/footer/FooterNew";
 import ChatWidget from "./pages/aichat/ChatWidget.tsx";
-import HomeHero from "./pages/home/HomeHero.tsx";
+import HomeHeroNew from "./pages/home/HomeHeroNew.tsx";
+import AboutNew from "./pages/about/AboutNew";
 
 export default function App() {
 
@@ -26,7 +26,7 @@ export default function App() {
         <Layout>
             <Navigation />
             <Routes>
-                <Route path="/" element={<HomeHero />} />
+                <Route path="/" element={<HomeHeroNew />} />
 
                 <Route path="/photogenesque" element={<Photogenesque />} />
                 <Route path="/photogenesque/:country" element={<PhotogenesqueCountry />} />
@@ -39,8 +39,8 @@ export default function App() {
 
                 <Route path="/search" element={<SearchPage />} />
 
-                <Route path="/about" element={<About />} />
-                <Route path="/contact" element={<ContactA />} />
+                <Route path="/about" element={<AboutNew />} />
+                <Route path="/contact" element={<ContactC />} />
 
             </Routes>
 

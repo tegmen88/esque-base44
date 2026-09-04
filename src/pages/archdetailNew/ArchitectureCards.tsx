@@ -85,7 +85,7 @@ export default function ArchitectureCards({
                             {twoImages.caption}
                         </p>
 
-                        <ReadMore href={twoImages.href} />
+                        {/*<ReadMore href={twoImages.href} />*/}
 
                     </div>
                 )}
@@ -259,7 +259,7 @@ function ArticleCard({
                          title,
                          image,
                          text,
-                         href
+                         // href
                      }: {
     title: string
     image: string
@@ -283,7 +283,7 @@ function ArticleCard({
                 {text}
             </p>
 
-            <ReadMore href={href} />
+            {/*<ReadMore href={href} />*/}
 
         </div>
     )
@@ -294,7 +294,7 @@ function ArticleCard({
 /* READ MORE                                                      */
 /* ============================================================= */
 
-function ReadMore({
+/*function ReadMore({
                       href
                   }: {
     href?: string
@@ -317,7 +317,7 @@ function ReadMore({
             <ArrowIcon />
         </a>
     )
-}
+}*/
 
 
 /* ============================================================= */
