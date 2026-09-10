@@ -38,7 +38,7 @@ const polignanoMare = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/polignano/20260725_120448.jpg",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "An exploration of Polignano a Mare, where a dense historic town rises directly above the Adriatic Sea, shaped by limestone cliffs, narrow streets and dramatic vertical relationships between architecture and landscape.",

@@ -38,7 +38,7 @@ const ostuniWhiteCity = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/ostuni/20260801_164201.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "An exploration of Ostuni, the White City of Puglia, where layers of whitewashed buildings form a dense hilltop settlement shaped by light, topography and Mediterranean tradition.",

@@ -38,7 +38,7 @@ const istanbulBetweenContinents = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/istanbul/IMG_9115.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "An exploration of Istanbul, where Byzantine, Ottoman and modern architecture form a layered cityscape between Europe and Asia, shaped by centuries of history and the waters of the Bosphorus.",

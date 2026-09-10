@@ -38,7 +38,7 @@ const lecceBaroque = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/lecce/20260802_185212.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "An exploration of Lecce and its distinctive Baroque architecture, where richly carved local limestone transforms façades, churches and public spaces into elaborate compositions of light and ornament.",

@@ -38,7 +38,7 @@ const cinqueTerre = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/vernazza/Screenshot_20260621-200653+(2).jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "An exploration of Cinque Terre, where compact villages, terraced hillsides and colorful buildings adapt to one of Italy's most dramatic coastal landscapes.",

@@ -38,7 +38,7 @@ const norwayFjordTimber = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/norway/20190622_005943813_iOS.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "Norwegian architecture is shaped by an unusually powerful landscape. Timber settlements, steep roofs and contemporary structures sit between mountains, forests and fjords, creating an architecture that often feels inseparable from its surroundings.",

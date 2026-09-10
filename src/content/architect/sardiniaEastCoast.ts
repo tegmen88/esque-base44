@@ -38,7 +38,7 @@ const sardiniaEastCoast = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/sardegna/baunei/DJI_0085.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "An exploration of Sardinia's eastern coast, where Mediterranean architecture, rugged limestone landscapes and small coastal settlements form a close relationship with the sea.",
@@ -67,7 +67,9 @@ const sardiniaEastCoast = {
             title: "Stone, landscape & coast",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/sardegna/giunco/DJI_0009+(1)+(2).jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/sardegna/baunei/DJI_0064+(1).jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/sardegna/baunei/DJI_0064+(1).jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/sardegna/lamaddalena/20260601_111324.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/sardegna/castelsardo/Screenshot_20260622-194538.jpg?q=80&w=1200"
             ],
             caption:
                 "Natural stone, Mediterranean vegetation and restrained architecture define the character of Sardinia's eastern coastline."

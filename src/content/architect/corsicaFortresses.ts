@@ -38,7 +38,7 @@ const corsicaFortresses = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/bonifacio/20260605_104825.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "An exploration of Corsica's fortified architecture, where citadels, defensive walls and stone settlements occupy dramatic positions between mountains and the Mediterranean Sea.",

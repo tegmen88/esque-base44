@@ -38,7 +38,7 @@ const maltaGoldenStone = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/malta/valetta/20231025_171047.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "An exploration of Malta, where golden limestone, fortified cities and Mediterranean light create an architectural landscape shaped by centuries of history and the sea.",

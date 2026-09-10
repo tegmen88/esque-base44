@@ -35,10 +35,10 @@ const tuscanyEarthForm = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/toscana/florence/20230814_072048.jpg?q=80&w=1200",
 
     detailImage:
-        "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/toscana/pisa/20230809_192642.jpg?q=80&w=1200",
+        "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/toscana/pisa/20230809_190216.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "Tuscany is a landscape where architecture rarely stands apart from its surroundings. Hill towns, Renaissance palaces and rural farmhouses seem to grow from the same earth, connected by proportion, craftsmanship and centuries of adaptation.",
@@ -48,7 +48,7 @@ const tuscanyEarthForm = {
             type: "image-text",
             title: "Architecture & place",
             image:
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/toscana/pisa/20230809_192642.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/toscana/siena/20230815_110851+(2).jpg?q=80&w=1200",
             text:
                 "Across the Tuscan countryside, farmhouses and villas are composed from local stone, weathered plaster and terracotta roofs. Their restrained forms follow the contours of the hills, creating a quiet continuity between cultivated land and architecture."
         },
@@ -67,7 +67,9 @@ const tuscanyEarthForm = {
             title: "Stone, proportion & craftsmanship",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/toscana/siena/20230815_111942 (1).jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/toscana/pisa/20230809_203038+(1).jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/toscana/pisa/20230809_203038+(1).jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/toscana/florence/20230814_201428.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/toscana/montalcino/20230814_121316.jpg?q=80&w=1200"
             ],
             caption:
                 "From Renaissance geometry to rural craftsmanship, Tuscany balances precise human proportions with materials that age naturally."

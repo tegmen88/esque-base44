@@ -38,7 +38,7 @@ const cycladesWhiteCubes = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/mykonos/20230520_163816.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "An exploration of Cycladic architecture, where white cubic volumes, narrow passages and blue details create a distinctive built landscape shaped by intense sunlight and the Aegean Sea.",

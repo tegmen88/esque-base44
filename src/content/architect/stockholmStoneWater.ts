@@ -32,13 +32,13 @@ const stockholmNordic = {
     },
 
     hero:
-        "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260625_093619.jpg?q=80&w=1200",
+        "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/IMG_7724.jpg?q=80&w=1200",
 
     detailImage:
-        "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/IMG_5957+(2).jpg?q=80&w=1200",
+        "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260625_104832.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "An exploration of Stockholm, where Nordic architecture, historic stone façades and contemporary design unfold across a city shaped by islands, water and changing northern light.",
@@ -67,7 +67,9 @@ const stockholmNordic = {
             title: "Stone, detail & Nordic form",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260625_112646.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/IMG_8099+(1).jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260625_105413.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/IMG_9711 (1).jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/sweden/stockholm/20260625_093619.jpg?q=80&w=1200"
             ],
             caption:
                 "Stone façades, Nordic details and contemporary forms reveal different layers of the city's architectural history."

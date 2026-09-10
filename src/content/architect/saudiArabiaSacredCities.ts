@@ -35,10 +35,10 @@ const saudiArabiaSacredCities = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/saudiarabia/medina/20191102_134258845_iOS+(1).jpg?q=80&w=1200",
 
     detailImage:
-        "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/saudiarabia/medina/20220109_050928509_iOS.jpg?q=80&w=1200",
+        "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/saudiarabia/mecka/20191026_094217205_iOS.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "An architectural journey through Mecca and Medina, two cities whose identity has been shaped by faith, pilgrimage and centuries of continuous transformation. Monumental sacred spaces exist alongside dense urban development created to receive millions of visitors from across the world.",
@@ -67,7 +67,9 @@ const saudiArabiaSacredCities = {
             title: "Geometry, movement & gathering",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/saudiarabia/mecka/20191026_042646011_iOS.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/saudiarabia/mecka/20191026_094217205_iOS.jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/saudiarabia/medina/20220109_050928509_iOS.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/saudiarabia/mecka/20191027_170129273_iOS.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/saudiarabia/medina/20191030_084919772_iOS.jpg?q=80&w=1200"
             ],
             caption:
                 "Mecca and Medina reveal different expressions of Islamic architecture, connected by geometry, repetition and spaces designed around gathering and movement."

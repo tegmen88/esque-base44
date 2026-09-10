@@ -38,7 +38,7 @@ const materaCaves = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/matera/20260806_124539.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "?q=80&w=1200",
 
     intro:
         "An exploration of Matera and its ancient Sassi, where architecture is carved into limestone and buildings, caves and streets merge into a layered urban landscape.",
