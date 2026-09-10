@@ -67,7 +67,9 @@ const cycladesWhiteCubes = {
             title: "Light, shadow & detail",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/santorini/20230509_125646.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/sifnos/20230519_113517.jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/sifnos/20230519_113517.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/mykonos/IMG_0750.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/greece/cyclades/milos/20230514_144318.jpg?q=80&w=1200"
             ],
             caption:
                 "Whitewashed surfaces, blue details and narrow passages create strong contrasts of light and shadow."

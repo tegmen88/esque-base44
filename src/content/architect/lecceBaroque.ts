@@ -67,7 +67,9 @@ const lecceBaroque = {
             title: "Stone, ornament & detail",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/lecce/20260802_201106.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/lecce/20260801_123826.jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/lecce/20260801_123826.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/lecce/20260802_171623.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/lecce/20260802_195712.jpg?q=80&w=1200"
             ],
             caption:
                 "Columns, sculptures and deeply carved details demonstrate the expressive character of Lecce Baroque."

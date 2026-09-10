@@ -67,6 +67,8 @@ const norwayFjordTimber = {
             title: "Timber, landscape & form",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/norway/20190621_180953823_iOS.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/norway/20190622_003507374_iOS.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/norway/20190622_045329926_iOS.jpg?q=80&w=1200",
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/norway/20190622_003507374_iOS.jpg?q=80&w=1200"
             ],
             caption:

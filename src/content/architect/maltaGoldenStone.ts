@@ -67,7 +67,9 @@ const maltaGoldenStone = {
             title: "Stone, balconies & detail",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/malta/mdina/20231025_114514.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/malta/marsaxlokk/20231026_114434.jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/malta/marsaxlokk/20231026_114434.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/malta/mdina/20231025_115558.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/malta/comino/20231024_124802+(1).jpg?q=80&w=1200"
             ],
             caption:
                 "Carved stone façades, enclosed balconies and monumental fortifications reveal the many layers of Maltese architecture."

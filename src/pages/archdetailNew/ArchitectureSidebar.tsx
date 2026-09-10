@@ -10,8 +10,20 @@ import {
 } from "./ArchitectureIcons"
 
 
+type ArchitectureData = {
+    period?: string
+    periodDescription?: string
+    styles?: string
+    city?: string
+    materials?: string
+    bestTime?: string
+    architectureNotes?: string
+    architectureNotesUrl?: string
+}
+
+
 type Props = {
-    data: any
+    data: ArchitectureData
 }
 
 
@@ -30,7 +42,7 @@ export default function ArchitectureSidebar({
                 </strong>
 
                 {data.periodDescription && (
-                    <p className="!mt-2 !mb-0 !max-w-none">
+                    <p className="mt-2! mb-0! max-w-none!">
                         {data.periodDescription}
                     </p>
                 )}
@@ -74,11 +86,11 @@ export default function ArchitectureSidebar({
 
             <div className="mt-5 rounded-md bg-[#f5f3ee] p-4">
 
-                <h3 className="!m-0 text-[11px] font-semibold">
+                <h3 className="m-0! text-[11px] font-semibold">
                     Architecture notes
                 </h3>
 
-                <p className="!mt-3 !mb-0 !max-w-none text-[10px]">
+                <p className="mt-3! mb-0! max-w-none! text-[10px]">
                     {data.architectureNotes}
                 </p>
 
@@ -92,8 +104,6 @@ export default function ArchitectureSidebar({
                     </a>
                 ) : (
                     <span className="mt-4 inline-flex items-center gap-2 text-[10px] font-semibold">
-                        Read more
-                        <ArrowIcon />
                     </span>
                 )}
 
@@ -133,7 +143,7 @@ function SidebarItem({
                 </div>
 
                 <div>
-                    <h3 className="!m-0 text-[10.5px] font-semibold">
+                    <h3 className="m-0! text-[10.5px] font-semibold">
                         {title}
                     </h3>
 
@@ -148,7 +158,11 @@ function SidebarItem({
 }
 
 
-function prettyCity(value: string) {
+function prettyCity(value?: string) {
+    if (!value) {
+        return ""
+    }
+
     return value
         .split("-")
         .map(

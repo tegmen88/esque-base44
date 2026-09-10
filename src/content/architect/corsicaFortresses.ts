@@ -67,7 +67,9 @@ const corsicaFortresses = {
             title: "Walls, passages & defence",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/bastia/20260612_193351.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/lilerousse/20260611_115128.jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/lilerousse/20260611_115128.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/calvi/20260610_143526.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/france/corsica/bastia/20260612_134045.jpg?q=80&w=1200"
             ],
             caption:
                 "Stone walls, narrow passages and defensive structures reveal centuries of Mediterranean military architecture."

@@ -67,7 +67,9 @@ const cinqueTerre = {
             title: "Terraces, façades & passages",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/manarola/DJI_0007.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/riomaggiore/20230810_182201+(7).jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/riomaggiore/20230810_182201+(7).jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/corniglia/Screenshot_20260621-195316.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/liguria/cinqueterra/monterosso/Screenshot_20260621-200335.jpg?q=80&w=1200"
             ],
             caption:
                 "Terraces, narrow passages and tightly grouped façades reveal an architecture adapted to extreme topography."

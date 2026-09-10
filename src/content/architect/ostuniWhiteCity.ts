@@ -67,7 +67,9 @@ const ostuniWhiteCity = {
             title: "Light, passages & layers",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/ostuni/DJI_0165+(1).jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/ostuni/20260801_180251.jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/ostuni/20260801_180251.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/ostuni/20260801_180223+(1).jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/ostuni/20260801_181709+(1).jpg?q=80&w=1200"
             ],
             caption:
                 "Arches, stairways and narrow passages create a continuous composition of white surfaces and Mediterranean light."

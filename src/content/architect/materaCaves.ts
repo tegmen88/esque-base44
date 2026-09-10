@@ -67,7 +67,9 @@ const materaCaves = {
             title: "Caves, stone & layers",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/matera/20260806_132630.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/matera/20260806_120839.jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/matera/20260806_120839.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/matera/20260806_120210.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/matera/20260806_121051.jpg?q=80&w=1200"
             ],
             caption:
                 "Carved interiors and weathered limestone surfaces reveal the close relationship between architecture and geology."

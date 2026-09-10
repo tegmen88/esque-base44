@@ -68,8 +68,8 @@ const alberobelloTrulli = {
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/alberobello/20260726_144349.jpg?q=80&w=1200",
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/alberobello/20260726_142013.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/alberobello/20260726_144349.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/alberobello/20260726_142013.jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/alberobello/20260726_141543.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/alberobello/20260726_144541.jpg?q=80&w=1200"
 
             ],
             caption:

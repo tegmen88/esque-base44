@@ -67,7 +67,9 @@ const polignanoMare = {
             title: "Streets, stone & sea",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/polignano/20260729_184542.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/polignano/20260725_143637.jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/polignano/20260725_143637.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/polignano/20260725_210758.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/italy/puglia/polignano/20260729_190200.jpg?q=80&w=1200"
             ],
             caption:
                 "Narrow streets, stone façades and sudden openings toward the sea shape the spatial character of Polignano a Mare."

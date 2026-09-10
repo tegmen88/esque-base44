@@ -67,7 +67,9 @@ const istanbulBetweenContinents = {
             title: "Layers, streets & detail",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/istanbul/20230715_200208.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/istanbul/20230714_174741.jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/istanbul/20230714_174741.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/istanbul/IMG_0096.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/istanbul/IMG_6772.jpg?q=80&w=1200"
             ],
             caption:
                 "Byzantine stone, Ottoman ornament and dense urban streets reveal the architectural layers of Istanbul."

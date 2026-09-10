@@ -38,7 +38,7 @@ const lyciaAegean = {
         "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/lycia/20220417_143130443_iOS.jpg?q=80&w=1200",
 
     magazineCover:
-        "",
+        "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/lycia/20240409_154627.jpg?q=80&w=1200",
 
     intro:
         "An exploration of ancient Lycia, where monumental rock-cut tombs, stone ruins and coastal settlements reveal an architectural culture deeply connected to the mountains and Mediterranean landscape.",
@@ -67,7 +67,9 @@ const lyciaAegean = {
             title: "Rock, monuments & ruins",
             images: [
                 "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/lycia/20240409_154706.jpg?q=80&w=1200",
-                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/lycia/30645929002_6d00ef430a_o.jpg?q=80&w=1200"
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/lycia/30645929002_6d00ef430a_o.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/lycia/IMG_3014.jpg?q=80&w=1200",
+                "https://esque-trilogy.s3.eu-north-1.amazonaws.com/photogenesque/turkey/lycia/20240409_154627.jpg?q=80&w=1200"
             ],
             caption:
                 "Rock-cut façades, monumental tombs and weathered ruins reveal the distinctive architectural language of ancient Lycia."
