@@ -17,7 +17,7 @@ import SearchPage from "./pages/garbage/search/SearchPage";
 import ContactC from "./pages/contact/ContactC";
 import Footer from "./pages/footer/FooterNew";
 import ChatWidget from "./pages/aichat/ChatWidget.tsx";
-import HomeHeroNew from "./pages/home/HomeHeroNew.tsx";
+import HomeHeroNewNewNew from "./pages/home/HomeHeroNewNewNew.tsx";
 import AboutNew from "./pages/about/AboutNew";
 
 export default function App() {
@@ -26,7 +26,7 @@ export default function App() {
         <Layout>
             <Navigation />
             <Routes>
-                <Route path="/" element={<HomeHeroNew />} />
+                <Route path="/" element={<HomeHeroNewNewNew />} />
 
                 <Route path="/photogenesque" element={<Photogenesque />} />
                 <Route path="/photogenesque/:country" element={<PhotogenesqueCountry />} />
