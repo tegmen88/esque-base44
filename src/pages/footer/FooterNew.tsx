@@ -1,5 +1,7 @@
-import { Link } from "react-router-dom";
-import SubscribeForm from "./SubscribeForm";
+
+import { Link } from "react-router-dom"
+import SubscribeForm from "./SubscribeForm"
+import { footerContent } from "../../ts/footerContent.ts"
 
 export default function Footer() {
     return (
@@ -14,16 +16,15 @@ export default function Footer() {
                     <div className="lg:col-span-5">
 
                         <p className="mb-5 text-xs tracking-[0.28em] uppercase text-black/35">
-                            Ésque Journal
+                            {footerContent.brand.label}
                         </p>
 
                         <h2 className="mb-6 font-serif text-3xl sm:text-4xl md:text-[2.75rem] leading-none">
-                            Ésque
+                            {footerContent.brand.title}
                         </h2>
 
                         <p className="max-w-sm text-sm sm:text-base leading-relaxed text-black/60">
-                            Independent photographic and editorial journal exploring
-                            architecture, atmosphere, travel and visual culture.
+                            {footerContent.brand.description}
                         </p>
 
                     </div>
@@ -38,11 +39,11 @@ export default function Footer() {
                         <div className="max-w-xl">
 
                             <p className="mb-5 text-xs tracking-[0.25em] uppercase text-black/35">
-                                Editorial Letter
+                                {footerContent.newsletter.label}
                             </p>
 
                             <p className="mb-6 max-w-md text-sm sm:text-base leading-relaxed text-black/55">
-                                Selected writings and visual essays. Sent occasionally.
+                                {footerContent.newsletter.description}
                             </p>
 
                             <SubscribeForm />
@@ -55,42 +56,38 @@ export default function Footer() {
                         <div className="mt-10 sm:mt-12">
 
                             <p className="mb-6 text-xs tracking-[0.25em] uppercase text-black/35">
-                                Navigation
+                                {footerContent.navigation.label}
                             </p>
 
                             <nav className="flex flex-wrap gap-x-10 sm:gap-x-12 gap-y-3 text-sm sm:text-base font-serif">
 
-                                <Link
-                                    to="/about"
-                                    className="text-black/60 hover:text-black transition-colors duration-500"
-                                >
-                                    About
-                                </Link>
+                                {footerContent.navigation.links.map((item) => (
 
-                                <Link
-                                    to="/contact"
-                                    className="text-black/60 hover:text-black transition-colors duration-500"
-                                >
-                                    Contact
-                                </Link>
+                                    item.external ? (
 
-                                <a
-                                    href="https://www.instagram.com/esque.trilogy"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-black/60 hover:text-black transition-colors duration-500"
-                                >
-                                    Instagram
-                                </a>
+                                        <a
+                                            key={item.to}
+                                            href={item.to}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-black/60 hover:text-black transition-colors duration-500"
+                                        >
+                                            {item.label}
+                                        </a>
 
-                                <a
-                                    href="https://youtube.com/playlist?list=PLNcZNn9VSAHg&si=bUsNL2Mdkz3zoaEL"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-black/60 hover:text-black transition-colors duration-500"
-                                >
-                                    YouTube
-                                </a>
+                                    ) : (
+
+                                        <Link
+                                            key={item.to}
+                                            to={item.to}
+                                            className="text-black/60 hover:text-black transition-colors duration-500"
+                                        >
+                                            {item.label}
+                                        </Link>
+
+                                    )
+
+                                ))}
 
                             </nav>
 
@@ -122,11 +119,11 @@ export default function Footer() {
                 ">
 
                     <p>
-                        © {new Date().getFullYear()} Ésque
+                        © {new Date().getFullYear()} {footerContent.bottom.copyrightName}
                     </p>
 
                     <p className="sm:text-right">
-                        All visual material protected by copyright
+                        {footerContent.bottom.copyrightNotice}
                     </p>
 
                 </div>
@@ -134,5 +131,5 @@ export default function Footer() {
             </div>
 
         </footer>
-    );
+    )
 }

@@ -1,4 +1,6 @@
+
 import Button from "../buttons/ButtonNew"
+import { contactContent } from "../../ts/contactContent.ts"
 
 export default function ContactA() {
     return (
@@ -11,12 +13,11 @@ export default function ContactA() {
                 <div className="max-w-[720px]">
 
                     <h1 className="text-[48px] sm:text-[58px] md:text-[66px]">
-                        Contact
+                        {contactContent.header.title}
                     </h1>
 
                     <p className="hero !mt-4 !max-w-[620px] text-[15px] leading-[1.65] text-black/65">
-                        For editorial inquiries, licensing requests or questions
-                        regarding Ésque, use the form below.
+                        {contactContent.header.description}
                     </p>
 
                 </div>
@@ -33,15 +34,15 @@ export default function ContactA() {
                         <div>
 
                             <div className="text-[9px] uppercase tracking-[0.25em] text-black/35">
-                                Message
+                                {contactContent.introduction.label}
                             </div>
 
                             <h2 className="!mt-2 !mb-0 text-[26px]">
-                                Write to Ésque
+                                {contactContent.introduction.title}
                             </h2>
 
                             <p className="!mt-3 !mb-0 !max-w-[180px] text-[11px] leading-[1.65] text-black/50">
-                                Editorial, licensing and general inquiries.
+                                {contactContent.introduction.description}
                             </p>
 
                         </div>
@@ -50,177 +51,111 @@ export default function ContactA() {
                         {/* FORM */}
 
                         <form
-                            action="https://formspree.io/f/xnppbzne"
+                            action={contactContent.form.action}
                             method="POST"
                             className="max-w-[650px]"
                         >
 
-                            {/* NAME */}
+                            {contactContent.form.fields.map((field, index) => (
 
-                            <div className="relative">
-
-                                <input
-                                    type="text"
-                                    name="name"
-                                    required
-                                    placeholder=" "
-                                    className="
-                                        peer
-                                        w-full
-                                        border-b
-                                        border-black/15
-                                        bg-transparent
-                                        px-0
-                                        pb-3
-                                        pt-5
-                                        text-[13px]
-                                        text-[#181816]
-                                        outline-none
-                                        transition-colors
-                                        focus:border-black/60
-                                    "
-                                />
-
-                                <label
-                                    className="
-                                        pointer-events-none
-                                        absolute
-                                        left-0
-                                        top-5
-                                        text-[13px]
-                                        text-black/45
-                                        transition-all
-
-                                        peer-focus:top-0
-                                        peer-focus:text-[9px]
-                                        peer-focus:uppercase
-                                        peer-focus:tracking-[0.18em]
-
-                                        peer-not-placeholder-shown:top-0
-                                        peer-not-placeholder-shown:text-[9px]
-                                        peer-not-placeholder-shown:uppercase
-                                        peer-not-placeholder-shown:tracking-[0.18em]
-                                    "
+                                <div
+                                    key={field.name}
+                                    className={
+                                        index === 0
+                                            ? "relative"
+                                            : "relative mt-7"
+                                    }
                                 >
-                                    Name
-                                </label>
 
-                            </div>
+                                    {field.type === "textarea" ? (
 
+                                        <textarea
+                                            id={`contact-${field.name}`}
+                                            name={field.name}
+                                            rows={5}
+                                            required={field.required}
+                                            placeholder=" "
+                                            className="
+                                                peer
+                                                w-full
+                                                resize-none
+                                                border-b
+                                                border-black/15
+                                                bg-transparent
+                                                px-0
+                                                pb-3
+                                                pt-5
+                                                text-[13px]
+                                                leading-[1.7]
+                                                text-[#181816]
+                                                outline-none
+                                                transition-colors
+                                                focus:border-black/60
+                                            "
+                                        />
 
-                            {/* EMAIL */}
+                                    ) : (
 
-                            <div className="relative mt-7">
+                                        <input
+                                            id={`contact-${field.name}`}
+                                            type={field.type}
+                                            name={field.name}
+                                            required={field.required}
+                                            placeholder=" "
+                                            className="
+                                                peer
+                                                w-full
+                                                border-b
+                                                border-black/15
+                                                bg-transparent
+                                                px-0
+                                                pb-3
+                                                pt-5
+                                                text-[13px]
+                                                text-[#181816]
+                                                outline-none
+                                                transition-colors
+                                                focus:border-black/60
+                                            "
+                                        />
 
-                                <input
-                                    type="email"
-                                    name="email"
-                                    required
-                                    placeholder=" "
-                                    className="
-                                        peer
-                                        w-full
-                                        border-b
-                                        border-black/15
-                                        bg-transparent
-                                        px-0
-                                        pb-3
-                                        pt-5
-                                        text-[13px]
-                                        text-[#181816]
-                                        outline-none
-                                        transition-colors
-                                        focus:border-black/60
-                                    "
-                                />
+                                    )}
 
-                                <label
-                                    className="
-                                        pointer-events-none
-                                        absolute
-                                        left-0
-                                        top-5
-                                        text-[13px]
-                                        text-black/45
-                                        transition-all
+                                    <label
+                                        htmlFor={`contact-${field.name}`}
+                                        className="
+                                            pointer-events-none
+                                            absolute
+                                            left-0
+                                            top-5
+                                            text-[13px]
+                                            text-black/45
+                                            transition-all
 
-                                        peer-focus:top-0
-                                        peer-focus:text-[9px]
-                                        peer-focus:uppercase
-                                        peer-focus:tracking-[0.18em]
+                                            peer-focus:top-0
+                                            peer-focus:text-[9px]
+                                            peer-focus:uppercase
+                                            peer-focus:tracking-[0.18em]
 
-                                        peer-not-placeholder-shown:top-0
-                                        peer-not-placeholder-shown:text-[9px]
-                                        peer-not-placeholder-shown:uppercase
-                                        peer-not-placeholder-shown:tracking-[0.18em]
-                                    "
-                                >
-                                    Email
-                                </label>
+                                            peer-not-placeholder-shown:top-0
+                                            peer-not-placeholder-shown:text-[9px]
+                                            peer-not-placeholder-shown:uppercase
+                                            peer-not-placeholder-shown:tracking-[0.18em]
+                                        "
+                                    >
+                                        {field.label}
+                                    </label>
 
-                            </div>
+                                </div>
 
-
-                            {/* MESSAGE */}
-
-                            <div className="relative mt-7">
-
-                                <textarea
-                                    name="message"
-                                    rows={5}
-                                    required
-                                    placeholder=" "
-                                    className="
-                                        peer
-                                        w-full
-                                        resize-none
-                                        border-b
-                                        border-black/15
-                                        bg-transparent
-                                        px-0
-                                        pb-3
-                                        pt-5
-                                        text-[13px]
-                                        leading-[1.7]
-                                        text-[#181816]
-                                        outline-none
-                                        transition-colors
-                                        focus:border-black/60
-                                    "
-                                />
-
-                                <label
-                                    className="
-                                        pointer-events-none
-                                        absolute
-                                        left-0
-                                        top-5
-                                        text-[13px]
-                                        text-black/45
-                                        transition-all
-
-                                        peer-focus:top-0
-                                        peer-focus:text-[9px]
-                                        peer-focus:uppercase
-                                        peer-focus:tracking-[0.18em]
-
-                                        peer-not-placeholder-shown:top-0
-                                        peer-not-placeholder-shown:text-[9px]
-                                        peer-not-placeholder-shown:uppercase
-                                        peer-not-placeholder-shown:tracking-[0.18em]
-                                    "
-                                >
-                                    Message
-                                </label>
-
-                            </div>
+                            ))}
 
 
                             {/* BUTTON */}
 
                             <div className="mt-7">
                                 <Button type="submit">
-                                    Send Message
+                                    {contactContent.form.submitText}
                                 </Button>
                             </div>
 
