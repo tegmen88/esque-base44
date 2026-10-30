@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-30T16:07:09.442Z",
+  "generatedAt": "2026-10-30T19:38:35.151Z",
   "items": [
     {
       "type": "project",
@@ -396,19 +396,19 @@
       "type": "collection",
       "title": "Photogénésque",
       "url": "/photogenesque",
-      "description": "Cinematic photography from places, journeys and visual moments."
+      "description": "An evolving photographic archive capturing places, fleeting moments and the atmosphere of everyday life."
     },
     {
       "type": "collection",
       "title": "Architectésque",
       "url": "/architectesque",
-      "description": "Architectural studies, structures, spaces and visual form."
+      "description": "A visual exploration of architecture through form, material, light and the relationship between people and space."
     },
     {
       "type": "collection",
       "title": "Bibliothésque",
       "url": "/bibliothesque",
-      "description": "Digital magazines, PDF issues and collected editorial editions."
+      "description": "A collection of thoughtfully composed digital publications, bringing photography and visual storytelling into focus."
     }
   ]
 }
