@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 import ArchiveFilterBar from "../components/filters/ArchiveFilterBar.tsx"
 
@@ -12,7 +12,6 @@ import {
 import { photos } from "../ts/photosNew.ts"
 import type { Country } from "../ts/photosNew.ts"
 
-
 export default function PhotogenesqueCountry() {
     const { country } = useParams<{ country: Country }>()
 
@@ -23,17 +22,24 @@ export default function PhotogenesqueCountry() {
     const [sort, setSort] = useState("newest")
     const [search, setSearch] = useState("")
     const [loading, setLoading] = useState(true)
+    const [loadingMore, setLoadingMore] = useState(false)
+    const [nextToken, setNextToken] = useState<string | null>(null)
+    const [hasMore, setHasMore] = useState(false)
 
+    const loadMoreRef = useRef<HTMLDivElement | null>(null)
+    const loadingMoreRef = useRef(false)
+    const requestIdRef = useRef(0)
 
     const validCountry: Country | null =
         country && country in photos
             ? country
             : null
 
-
-    /* ============================================================= */
-    /* LOAD REGIONS */
-    /* ============================================================= */
+    /*
+    =============================================================
+    LOAD REGIONS
+    =============================================================
+    */
 
     useEffect(() => {
         if (!validCountry) {
@@ -41,60 +47,180 @@ export default function PhotogenesqueCountry() {
             return
         }
 
-        const currentCountry: Country = validCountry
+        let cancelled = false
+        const currentCountry = validCountry
+
+        setRegion("All")
+        setRegions([])
 
         async function loadRegions() {
             try {
                 const result = await getCountryRegions(currentCountry)
-                setRegions(result)
+
+                if (!cancelled) {
+                    setRegions(result)
+                }
             } catch (error) {
-                console.error(error)
-                setRegions([])
+                if (!cancelled) {
+                    console.error(error)
+                    setRegions([])
+                }
             }
         }
 
         void loadRegions()
+
+        return () => {
+            cancelled = true
+        }
     }, [validCountry])
 
-
-    /* ============================================================= */
-    /* LOAD IMAGES */
-    /* ============================================================= */
+    /*
+    =============================================================
+    LOAD FIRST 20 IMAGES
+    =============================================================
+    */
 
     useEffect(() => {
+        const requestId = ++requestIdRef.current
+        loadingMoreRef.current = false
+
+        setImages([])
+        setNextToken(null)
+        setHasMore(false)
+        setActiveIndex(null)
+
         if (!validCountry) {
-            setImages([])
             setLoading(false)
             return
         }
 
-        const currentCountry: Country = validCountry
+        const currentCountry = validCountry
+        let cancelled = false
+
+        setLoading(true)
+        setLoadingMore(false)
 
         async function loadImages() {
-            setLoading(true)
-
             try {
                 const result = await getCountryImages(
                     currentCountry,
                     region
                 )
 
-                setImages(result)
+                if (cancelled || requestId !== requestIdRef.current) {
+                    return
+                }
+
+                setImages(result.images)
+                setNextToken(result.nextToken)
+                setHasMore(result.hasMore)
             } catch (error) {
+                if (cancelled || requestId !== requestIdRef.current) {
+                    return
+                }
+
                 console.error(error)
                 setImages([])
             } finally {
-                setLoading(false)
+                if (!cancelled && requestId === requestIdRef.current) {
+                    setLoading(false)
+                }
             }
         }
 
         void loadImages()
+
+        return () => {
+            cancelled = true
+            requestIdRef.current++
+        }
     }, [validCountry, region])
 
+    /*
+    =============================================================
+    LOAD MORE IMAGES ON SCROLL
+    =============================================================
+    */
 
-    /* ============================================================= */
-    /* FILTER + SORT */
-    /* ============================================================= */
+    useEffect(() => {
+        const element = loadMoreRef.current
+
+        if (
+            !element ||
+            loading ||
+            !hasMore ||
+            !nextToken
+        ) {
+            return
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (!entry.isIntersecting || loadingMoreRef.current) {
+                    return
+                }
+
+                loadingMoreRef.current = true
+                setLoadingMore(true)
+
+                const requestId = requestIdRef.current
+
+                getCountryImages(
+                    validCountry!,
+                    region,
+                    nextToken
+                )
+                    .then((result) => {
+                        if (requestId !== requestIdRef.current) {
+                            return
+                        }
+
+                        setImages((previous) => {
+                            const existing = new Set(
+                                previous.map((img) => img.key)
+                            )
+
+                            const newImages = result.images.filter(
+                                (img) => !existing.has(img.key)
+                            )
+
+                            return [...previous, ...newImages]
+                        })
+
+                        setNextToken(result.nextToken)
+                        setHasMore(result.hasMore)
+                    })
+                    .catch((error) => {
+                        if (requestId !== requestIdRef.current) {
+                            return
+                        }
+
+                        console.error(error)
+                        setHasMore(false)
+                    })
+                    .finally(() => {
+                        if (requestId === requestIdRef.current) {
+                            loadingMoreRef.current = false
+                            setLoadingMore(false)
+                        }
+                    })
+            },
+            {
+                rootMargin: "400px",
+            }
+        )
+
+        observer.observe(element)
+
+        return () => observer.disconnect()
+    }, [validCountry, region, loading, hasMore, nextToken])
+
+    /*
+    =============================================================
+    FILTER + SORT
+    =============================================================
+    */
 
     const filteredImages = useMemo(() => {
         let result = [...images]
@@ -122,50 +248,42 @@ export default function PhotogenesqueCountry() {
         if (sort === "newest") {
             result.sort(
                 (a, b) =>
-                    new Date(
-                        b.lastModified ?? 0
-                    ).getTime() -
-                    new Date(
-                        a.lastModified ?? 0
-                    ).getTime()
+                    new Date(b.lastModified ?? 0).getTime() -
+                    new Date(a.lastModified ?? 0).getTime()
             )
         }
 
         if (sort === "oldest") {
             result.sort(
                 (a, b) =>
-                    new Date(
-                        a.lastModified ?? 0
-                    ).getTime() -
-                    new Date(
-                        b.lastModified ?? 0
-                    ).getTime()
+                    new Date(a.lastModified ?? 0).getTime() -
+                    new Date(b.lastModified ?? 0).getTime()
             )
         }
 
         return result
     }, [images, search, sort])
 
-
-    /* ============================================================= */
-    /* LOCK BODY WHEN LIGHTBOX IS OPEN */
-    /* ============================================================= */
+    /*
+    =============================================================
+    LOCK BODY WHEN LIGHTBOX IS OPEN
+    =============================================================
+    */
 
     useEffect(() => {
         document.body.style.overflow =
-            activeIndex !== null
-                ? "hidden"
-                : "auto"
+            activeIndex !== null ? "hidden" : "auto"
 
         return () => {
             document.body.style.overflow = "auto"
         }
     }, [activeIndex])
 
-
-    /* ============================================================= */
-    /* KEYBOARD NAVIGATION */
-    /* ============================================================= */
+    /*
+    =============================================================
+    KEYBOARD NAVIGATION
+    =============================================================
+    */
 
     useEffect(() => {
         const handleKey = (e: KeyboardEvent) => {
@@ -192,11 +310,10 @@ export default function PhotogenesqueCountry() {
                 setActiveIndex((prev) =>
                     prev !== null
                         ? (
-                            prev -
-                            1 +
-                            filteredImages.length
-                        ) %
+                        prev -
+                        1 +
                         filteredImages.length
+                    ) % filteredImages.length
                         : null
                 )
             }
@@ -209,16 +326,16 @@ export default function PhotogenesqueCountry() {
         }
     }, [activeIndex, filteredImages.length])
 
-
-    /* ============================================================= */
-    /* NOT FOUND */
-    /* ============================================================= */
+    /*
+    =============================================================
+    NOT FOUND
+    =============================================================
+    */
 
     if (!validCountry) {
         return (
             <section className="flex min-h-screen items-center justify-center bg-white px-6">
                 <div className="text-center">
-
                     <p className="mb-4 text-xs tracking-[0.3em] text-black/40">
                         PHOTOGÉNÉSQUE
                     </p>
@@ -226,29 +343,26 @@ export default function PhotogenesqueCountry() {
                     <h1 className="text-4xl">
                         Not found
                     </h1>
-
                 </div>
             </section>
         )
     }
 
-
     const countryData = photos[validCountry]
 
-
-    /* ============================================================= */
-    /* PAGE */
-    /* ============================================================= */
+    /*
+    =============================================================
+    PAGE
+    =============================================================
+    */
 
     return (
         <main className="min-h-screen overflow-x-hidden bg-white">
-
             <section className="mx-auto max-w-6xl px-5 py-20 sm:px-6 md:py-24">
 
                 {/* HEADER */}
 
                 <div className="mb-8 md:mb-10">
-
                     <p className="mb-4 text-xs tracking-[0.3em] text-black/45">
                         PHOTOGÉNÉSQUE
                     </p>
@@ -260,9 +374,7 @@ export default function PhotogenesqueCountry() {
                     <p className="mt-4 text-xs uppercase tracking-[0.25em] text-black/35">
                         {countryData.region}
                     </p>
-
                 </div>
-
 
                 {/* FILTER */}
 
@@ -276,7 +388,6 @@ export default function PhotogenesqueCountry() {
                     setSearch={setSearch}
                 />
 
-
                 {/* LOADING */}
 
                 {loading && (
@@ -285,12 +396,10 @@ export default function PhotogenesqueCountry() {
                     </p>
                 )}
 
-
                 {/* EMPTY */}
 
                 {!loading && filteredImages.length === 0 && (
                     <div className="py-24">
-
                         <p className="mb-4 text-xs uppercase tracking-[0.3em] text-black/35">
                             Archive pending
                         </p>
@@ -298,23 +407,18 @@ export default function PhotogenesqueCountry() {
                         <p className="text-2xl text-black/60">
                             This regional archive remains unpublished.
                         </p>
-
                     </div>
                 )}
-
 
                 {/* IMAGE GRID */}
 
                 {!loading && filteredImages.length > 0 && (
                     <div className="columns-1 gap-5 sm:columns-2 sm:gap-6 md:gap-8 lg:columns-3">
-
                         {filteredImages.map((photo, index) => (
                             <button
                                 type="button"
                                 key={photo.key}
-                                onClick={() =>
-                                    setActiveIndex(index)
-                                }
+                                onClick={() => setActiveIndex(index)}
                                 className="group mb-5 block w-full cursor-pointer break-inside-avoid text-left sm:mb-6 md:mb-8"
                                 aria-label={`Open photo ${index + 1}`}
                             >
@@ -328,25 +432,34 @@ export default function PhotogenesqueCountry() {
                                 </div>
                             </button>
                         ))}
-
                     </div>
+                )}
+
+                {/* AUTOMATIC LOAD MORE */}
+
+                {!loading && hasMore && (
+                    <div
+                        ref={loadMoreRef}
+                        className="h-px w-full"
+                        aria-hidden="true"
+                    />
+                )}
+
+                {loadingMore && (
+                    <p className="py-6 text-center text-xs text-black/40">
+                        Loading more images...
+                    </p>
                 )}
 
             </section>
 
-
-            {/* ===================================================== */}
             {/* LIGHTBOX */}
-            {/* ===================================================== */}
 
             {activeIndex !== null && filteredImages[activeIndex] && (
                 <div
                     className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 px-4 backdrop-blur-md"
-                    onClick={() =>
-                        setActiveIndex(null)
-                    }
+                    onClick={() => setActiveIndex(null)}
                 >
-
                     {/* CLOSE */}
 
                     <button
@@ -361,20 +474,17 @@ export default function PhotogenesqueCountry() {
                         ×
                     </button>
 
-
                     {/* COUNTRY */}
 
                     <div className="absolute left-6 top-6 text-xs uppercase tracking-[0.3em] text-white/60 md:left-10 md:top-8">
                         {validCountry}
                     </div>
 
-
                     {/* COUNTER */}
 
                     <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs tracking-[0.25em] text-white/60">
                         {activeIndex + 1} / {filteredImages.length}
                     </div>
-
 
                     {/* PREVIOUS */}
 
@@ -389,15 +499,13 @@ export default function PhotogenesqueCountry() {
                                     activeIndex -
                                     1 +
                                     filteredImages.length
-                                ) %
-                                filteredImages.length
+                                ) % filteredImages.length
                             )
                         }}
                         aria-label="Previous photo"
                     >
                         ‹
                     </button>
-
 
                     {/* NEXT */}
 
@@ -408,18 +516,13 @@ export default function PhotogenesqueCountry() {
                             e.stopPropagation()
 
                             setActiveIndex(
-                                (
-                                    activeIndex +
-                                    1
-                                ) %
-                                filteredImages.length
+                                (activeIndex + 1) % filteredImages.length
                             )
                         }}
                         aria-label="Next photo"
                     >
                         ›
                     </button>
-
 
                     {/* IMAGE */}
 
@@ -428,14 +531,10 @@ export default function PhotogenesqueCountry() {
                         src={filteredImages[activeIndex].url}
                         alt={`${validCountry} photograph ${activeIndex + 1}`}
                         className="max-h-[82vh] max-w-[88vw] object-contain shadow-[0_20px_80px_rgba(0,0,0,0.35)] animate-fadeIn"
-                        onClick={(e) =>
-                            e.stopPropagation()
-                        }
+                        onClick={(e) => e.stopPropagation()}
                     />
-
                 </div>
             )}
-
         </main>
     )
 }

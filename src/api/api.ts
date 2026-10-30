@@ -6,6 +6,12 @@ export type GalleryImage = {
     lastModified?: string
 }
 
+export type GalleryPage = {
+    images: GalleryImage[]
+    nextToken: string | null
+    hasMore: boolean
+}
+
 /*
 =========================================================
 PHOTOGENESQUE
@@ -15,8 +21,10 @@ PHOTOGENESQUE
 export async function getCountryRegions(
     country: string
 ): Promise<string[]> {
+    const params = new URLSearchParams({ country })
+
     const res = await fetch(
-        `${API_BASE}/photogenesque/regions?country=${country}`
+        `${API_BASE}/photogenesque/regions?${params.toString()}`
     )
 
     if (!res.ok) {
@@ -27,14 +35,25 @@ export async function getCountryRegions(
     return data.regions ?? []
 }
 
+/*
+=========================================================
+PHOTOGENESQUE IMAGES — PAGINATION
+=========================================================
+*/
+
 export async function getCountryImages(
     country: string,
-    region: string
-): Promise<GalleryImage[]> {
+    region: string,
+    nextToken?: string | null
+): Promise<GalleryPage> {
     const params = new URLSearchParams({
         country,
         region,
     })
+
+    if (nextToken) {
+        params.set("nextToken", nextToken)
+    }
 
     const res = await fetch(
         `${API_BASE}/photogenesque/images?${params.toString()}`
@@ -45,7 +64,12 @@ export async function getCountryImages(
     }
 
     const data = await res.json()
-    return data.images ?? []
+
+    return {
+        images: data.images ?? [],
+        nextToken: data.nextToken ?? null,
+        hasMore: data.hasMore ?? false,
+    }
 }
 
 /*
@@ -67,14 +91,25 @@ export async function getArchitectCities(): Promise<string[]> {
     return data.cities ?? []
 }
 
+/*
+=========================================================
+ARCHITECTESQUE IMAGES — PAGINATION
+=========================================================
+*/
+
 export async function getArchitectGalleryImages(
     city: string,
-    project: string
-): Promise<GalleryImage[]> {
+    project: string,
+    nextToken?: string | null
+): Promise<GalleryPage> {
     const params = new URLSearchParams({
         city,
         project,
     })
+
+    if (nextToken) {
+        params.set("nextToken", nextToken)
+    }
 
     const res = await fetch(
         `${API_BASE}/architectesque/images?${params.toString()}`
@@ -85,5 +120,10 @@ export async function getArchitectGalleryImages(
     }
 
     const data = await res.json()
-    return data.images ?? []
+
+    return {
+        images: data.images ?? [],
+        nextToken: data.nextToken ?? null,
+        hasMore: data.hasMore ?? false,
+    }
 }

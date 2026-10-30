@@ -17,7 +17,7 @@ export default function ArchitectGallery({
         async function loadImages() {
             try {
                 const result = await getArchitectGalleryImages(city, project)
-                setImages(result.map((img) => img.url))
+                setImages(result.images.map((img) => img.url))
                 setSelected(0)
             } catch (error) {
                 console.error(error)

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { getArchitectGalleryImages } from "../../api/api"
 
 type ArchitectGalleryProps = {
@@ -12,24 +12,106 @@ export default function ArchitectGallery({
                                          }: ArchitectGalleryProps) {
     const [selected, setSelected] = useState(0)
     const [images, setImages] = useState<string[]>([])
+    const [nextToken, setNextToken] = useState<string | null>(null)
+    const [hasMore, setHasMore] = useState(false)
+    const [loading, setLoading] = useState(false)
+
+    const loadMoreRef = useRef<HTMLDivElement | null>(null)
+    const loadingRef = useRef(false)
+    const requestIdRef = useRef(0)
 
     useEffect(() => {
+        const requestId = ++requestIdRef.current
+        loadingRef.current = false
+
+        setImages([])
+        setSelected(0)
+        setNextToken(null)
+        setHasMore(false)
+        setLoading(true)
+
         async function loadImages() {
             try {
                 const result = await getArchitectGalleryImages(city, project)
 
-                setImages(result.map((img) => img.url))
-                setSelected(0)
+                if (requestId !== requestIdRef.current) return
+
+                setImages(result.images.map((img) => img.url))
+                setNextToken(result.nextToken)
+                setHasMore(result.hasMore)
             } catch (error) {
+                if (requestId !== requestIdRef.current) return
+
                 console.error(error)
                 setImages([])
+            } finally {
+                if (requestId === requestIdRef.current) {
+                    setLoading(false)
+                }
             }
         }
 
         void loadImages()
+
+        return () => {
+            requestIdRef.current++
+        }
     }, [city, project])
 
-    if (!images || images.length === 0) return null
+    useEffect(() => {
+        const element = loadMoreRef.current
+
+        if (!element || !hasMore || !nextToken) return
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (!entry.isIntersecting || loadingRef.current) return
+
+                loadingRef.current = true
+                setLoading(true)
+
+                const requestId = requestIdRef.current
+
+                getArchitectGalleryImages(city, project, nextToken)
+                    .then((result) => {
+                        if (requestId !== requestIdRef.current) return
+
+                        setImages((previous) => {
+                            const existing = new Set(previous)
+                            const newImages = result.images
+                                .map((img) => img.url)
+                                .filter((url) => !existing.has(url))
+
+                            return [...previous, ...newImages]
+                        })
+
+                        setNextToken(result.nextToken)
+                        setHasMore(result.hasMore)
+                    })
+                    .catch((error) => {
+                        if (requestId !== requestIdRef.current) return
+
+                        console.error(error)
+                        setHasMore(false)
+                    })
+                    .finally(() => {
+                        if (requestId === requestIdRef.current) {
+                            loadingRef.current = false
+                            setLoading(false)
+                        }
+                    })
+            },
+            {
+                rootMargin: "300px",
+            }
+        )
+
+        observer.observe(element)
+
+        return () => observer.disconnect()
+    }, [city, project, nextToken, hasMore])
+
+    if (images.length === 0) return null
 
     return (
         <section className="mb-20 md:mb-32 pt-10 border-t border-black/10">
@@ -98,6 +180,7 @@ export default function ArchitectGallery({
                         <img
                             src={img}
                             alt={`Thumbnail ${index + 1}`}
+                            loading="lazy"
                             className={`w-28 h-20 sm:w-36 sm:h-24 object-cover rounded-sm border transition-all duration-300 ${
                                 selected === index
                                     ? "border-black"
@@ -107,6 +190,16 @@ export default function ArchitectGallery({
                     </button>
                 ))}
             </div>
+
+            {hasMore && (
+                <div ref={loadMoreRef} className="h-px" aria-hidden="true" />
+            )}
+
+            {loading && (
+                <p className="mt-4 text-xs text-black/40">
+                    Loading images...
+                </p>
+            )}
         </section>
     )
 }
