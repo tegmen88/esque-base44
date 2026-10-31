@@ -1,18 +1,32 @@
+
 import { useParams } from "react-router-dom"
 
 import { architectProjects } from "../ts/architectProjects"
-import ArchitectureHero from "./archdetailNew/ArchitectureHero.tsx";
-import ArchitectureBreadcrumb from "./archdetailNew/ArchitectureBreadcrumb.tsx";
-import ArchitectureCards from "./archdetailNew/ArchitectureCards.tsx";
-import ArchitectureSidebar from "./archdetailNew/ArchitectureSidebar.tsx";
+import ArchitectureHero from "./archdetailNew/ArchitectureHero"
+import ArchitectureBreadcrumb from "./archdetailNew/ArchitectureBreadcrumb"
+import ArchitectureCards from "./archdetailNew/ArchitectureCards"
+import ArchitectureSidebar from "./archdetailNew/ArchitectureSidebar"
 
+type Project = (typeof architectProjects)[keyof typeof architectProjects]
+type Section = Project["sections"][number]
 
-
+function findSection<T extends Section["type"]>(
+    sections: readonly Section[],
+    type: T
+): Extract<Section, { type: T }> | undefined {
+    return sections.find(
+        (section): section is Extract<Section, { type: T }> =>
+            section.type === type
+    )
+}
 
 export default function ArchitectDetail() {
     const { project } = useParams<{ project: string }>()
 
-    if (!project) {
+    if (
+        !project ||
+        !Object.prototype.hasOwnProperty.call(architectProjects, project)
+    ) {
         return (
             <div className="py-32 text-center">
                 Project not found
@@ -22,39 +36,16 @@ export default function ArchitectDetail() {
 
     const data = architectProjects[
         project as keyof typeof architectProjects
-        ] as any
+        ]
 
-    if (!data) {
-        return (
-            <div className="py-32 text-center">
-                Project not found
-            </div>
-        )
-    }
+    const sections: readonly Section[] = data.sections
 
-    const imageText = data.sections?.find(
-        (item: any) => item.type === "image-text"
-    )
-
-    const fullImage = data.sections?.find(
-        (item: any) => item.type === "full-image"
-    )
-
-    const twoImages = data.sections?.find(
-        (item: any) => item.type === "two-images"
-    )
-
-    const video = data.sections?.find(
-        (item: any) => item.type === "video"
-    )
-
-    const quote = data.sections?.find(
-        (item: any) => item.type === "quote"
-    )
-
-    const magazine = data.sections?.find(
-        (item: any) => item.type === "arch-magazine"
-    )
+    const imageText = findSection(sections, "image-text")
+    const fullImage = findSection(sections, "full-image")
+    const twoImages = findSection(sections, "two-images")
+    const video = findSection(sections, "video")
+    const quote = findSection(sections, "quote")
+    const magazine = findSection(sections, "arch-magazine")
 
     return (
         <div className="w-full bg-white text-[#181816]">
@@ -94,6 +85,7 @@ export default function ArchitectDetail() {
                             quote={quote}
                             magazine={magazine}
                         />
+
                     </div>
 
                     <ArchitectureSidebar data={data} />
