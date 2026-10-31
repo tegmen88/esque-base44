@@ -19,6 +19,8 @@ import Footer from "./pages/footer/FooterNew";
 import ChatWidget from "./pages/aichat/ChatWidget.tsx";
 import HomeHeroNewNewNew from "./pages/home/HomeHeroNewNewNew.tsx";
 import AboutNewNew from "./pages/about/AboutNewNew";
+import PrivacyPolicy from "./pages/footer/legal/PrivacyPolicy.tsx";
+import TermsCopyright from "./pages/footer/legal/TermsCopyright.tsx";
 
 export default function App() {
 
@@ -41,6 +43,8 @@ export default function App() {
 
                 <Route path="/about" element={<AboutNewNew />} />
                 <Route path="/contact" element={<ContactC />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/terms-copyright" element={<TermsCopyright />} />
 
             </Routes>
 
