@@ -1,20 +1,55 @@
+
 import {
     ArrowIcon,
-    ArrowWhiteIcon,
     QuoteIcon
 } from "./ArchitectureIcons"
 
+import ButtonNew from "../buttons/ButtonNew"
 
-type Props = {
-    data: any
-    imageText: any
-    fullImage: any
-    twoImages: any
-    video: any
-    quote: any
-    magazine: any
+type ArticleSection = {
+    title: string
+    image: string
+    text?: string
+    caption?: string
+    href?: string
 }
 
+type TwoImagesSection = {
+    title: string
+    images?: string[]
+    caption?: string
+    href?: string
+}
+
+type VideoSection = {
+    url?: string
+    caption?: string
+}
+
+type QuoteSection = {
+    text: string
+}
+
+type MagazineSection = {
+    archUrl?: string
+}
+
+type ArchitectureData = {
+    title: string
+    city: string
+    hero?: string
+    magazineCover?: string
+}
+
+type Props = {
+    data: ArchitectureData
+    imageText?: ArticleSection | null
+    fullImage?: ArticleSection | null
+    twoImages?: TwoImagesSection | null
+    video?: VideoSection | null
+    quote?: QuoteSection | null
+    magazine?: MagazineSection | null
+}
 
 export default function ArchitectureCards({
                                               data,
@@ -28,9 +63,7 @@ export default function ArchitectureCards({
     return (
         <div className="mt-12">
 
-            {/* ============================================================= */}
-            {/* TOP ROW                                                       */}
-            {/* ============================================================= */}
+            {/* TOP ROW */}
 
             <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
 
@@ -43,7 +76,6 @@ export default function ArchitectureCards({
                     />
                 )}
 
-
                 {fullImage && (
                     <ArticleCard
                         title={fullImage.title}
@@ -52,7 +84,6 @@ export default function ArchitectureCards({
                         href={fullImage.href}
                     />
                 )}
-
 
                 {twoImages && (
                     <div className={cardClass}>
@@ -65,19 +96,14 @@ export default function ArchitectureCards({
 
                             {twoImages.images
                                 ?.slice(0, 4)
-                                .map(
-                                    (
-                                        src: string,
-                                        index: number
-                                    ) => (
-                                        <img
-                                            key={index}
-                                            src={src}
-                                            alt={`${data.title} ${index + 1}`}
-                                            className="h-full w-full object-cover"
-                                        />
-                                    )
-                                )}
+                                .map((src, index) => (
+                                    <img
+                                        key={index}
+                                        src={src}
+                                        alt={`${data.title} ${index + 1}`}
+                                        className="h-full w-full object-cover"
+                                    />
+                                ))}
 
                         </div>
 
@@ -85,24 +111,16 @@ export default function ArchitectureCards({
                             {twoImages.caption}
                         </p>
 
-                        {/*<ReadMore href={twoImages.href} />*/}
-
                     </div>
                 )}
 
             </div>
 
-
-            {/* ============================================================= */}
-            {/* BOTTOM ROW                                                    */}
-            {/* ============================================================= */}
+            {/* BOTTOM ROW */}
 
             <div className="mt-2.5 grid grid-cols-1 gap-2.5 md:grid-cols-[1.12fr_0.92fr_1.04fr]">
 
-
-                {/* ========================================================= */}
-                {/* VIDEO                                                     */}
-                {/* ========================================================= */}
+                {/* VIDEO */}
 
                 {video && (
                     <div className="flex h-[280px] min-w-0 flex-col overflow-hidden rounded-md border border-black/10 bg-white p-[13px]">
@@ -110,7 +128,6 @@ export default function ArchitectureCards({
                         <h2 className="!m-0 text-[11.5px] font-semibold leading-tight">
                             Experience {prettyCity(data.city)}
                         </h2>
-
 
                         <div className="mt-[12px] h-[126px] overflow-hidden rounded-md bg-black">
 
@@ -136,11 +153,9 @@ export default function ArchitectureCards({
 
                         </div>
 
-
                         <p className="!mt-[10px] !mb-0 !max-w-none text-[9.5px] leading-[1.5] text-[#45413c]">
                             {video.caption}
                         </p>
-
 
                         <div className="mt-auto">
 
@@ -148,7 +163,7 @@ export default function ArchitectureCards({
                                 <a
                                     href={video.url}
                                     target="_blank"
-                                    rel="noreferrer"
+                                    rel="noopener noreferrer"
                                     className="inline-flex w-fit items-center gap-2 text-[10px] font-semibold"
                                 >
                                     Watch the full video
@@ -166,10 +181,7 @@ export default function ArchitectureCards({
                     </div>
                 )}
 
-
-                {/* ========================================================= */}
-                {/* QUOTE                                                     */}
-                {/* ========================================================= */}
+                {/* QUOTE */}
 
                 {quote && (
                     <div className="flex h-[280px] min-w-0 items-center justify-center overflow-hidden rounded-md border border-black/10 bg-[#f5f3ee] px-[27px]">
@@ -180,7 +192,6 @@ export default function ArchitectureCards({
                                 <QuoteIcon />
                             </div>
 
-
                             <div className="text-center font-serif text-[14px] leading-[1.42] text-[#181816]">
                                 {quote.text}
                             </div>
@@ -189,7 +200,6 @@ export default function ArchitectureCards({
 
                     </div>
                 )}
-
 
                 {/* MAGAZINE */}
 
@@ -216,7 +226,6 @@ export default function ArchitectureCards({
 
                             </div>
 
-
                             {/* TEXT + BUTTON */}
 
                             <div className="flex h-[145px] min-w-0 flex-col">
@@ -227,15 +236,27 @@ export default function ArchitectureCards({
                                     {data.title}.
                                 </p>
 
-                                <a
-                                    href={magazine.archUrl || undefined}
-                                    target={magazine.archUrl ? "_blank" : undefined}
-                                    rel={magazine.archUrl ? "noreferrer" : undefined}
-                                    className="mt-[42px] inline-flex h-[29px] w-fit items-center gap-[5px] whitespace-nowrap rounded-[3px] bg-[#171715] px-[9px] text-[8px] font-medium text-white"
-                                >
-                                    Read the magazine
-                                    <ArrowWhiteIcon />
-                                </a>
+                                {magazine.archUrl && (
+                                    <div className="mt-auto">
+
+                                        <ButtonNew
+                                            size="sm"
+                                            variant="primary"
+                                            className="!px-[9px] !py-[7px] !text-[8px] !tracking-normal gap-[5px]"
+                                            onClick={() => {
+                                                window.open(
+                                                    magazine.archUrl,
+                                                    "_blank",
+                                                    "noopener,noreferrer"
+                                                )
+                                            }}
+                                        >
+                                            Read the magazine
+                                            <ArrowIcon />
+                                        </ButtonNew>
+
+                                    </div>
+                                )}
 
                             </div>
 
@@ -250,20 +271,16 @@ export default function ArchitectureCards({
     )
 }
 
-
-/* ============================================================= */
-/* ARTICLE CARD                                                   */
-/* ============================================================= */
+/* ARTICLE CARD */
 
 function ArticleCard({
                          title,
                          image,
-                         text,
-                         // href
+                         text
                      }: {
     title: string
     image: string
-    text: string
+    text?: string
     href?: string
 }) {
     return (
@@ -283,46 +300,11 @@ function ArticleCard({
                 {text}
             </p>
 
-            {/*<ReadMore href={href} />*/}
-
         </div>
     )
 }
 
-
-/* ============================================================= */
-/* READ MORE                                                      */
-/* ============================================================= */
-
-/*function ReadMore({
-                      href
-                  }: {
-    href?: string
-}) {
-    if (!href) {
-        return (
-            <span className="inline-flex w-fit items-center gap-2 text-[10px] font-semibold">
-                Read more
-                <ArrowIcon />
-            </span>
-        )
-    }
-
-    return (
-        <a
-            href={href}
-            className="inline-flex w-fit items-center gap-2 text-[10px] font-semibold"
-        >
-            Read more
-            <ArrowIcon />
-        </a>
-    )
-}*/
-
-
-/* ============================================================= */
-/* TOP CARD STYLE                                                 */
-/* ============================================================= */
+/* CARD STYLES */
 
 const cardClass =
     "grid h-[280px] min-w-0 grid-rows-[auto_126px_minmax(0,1fr)_auto] gap-y-3 overflow-hidden rounded-md border border-black/10 bg-white p-[13px]"
@@ -333,6 +315,7 @@ const cardTitleClass =
 const cardTextClass =
     "!m-0 !max-w-none overflow-hidden text-[9.5px] leading-[1.55]"
 
+/* CITY FORMATTER */
 
 function prettyCity(value: string) {
     return value
