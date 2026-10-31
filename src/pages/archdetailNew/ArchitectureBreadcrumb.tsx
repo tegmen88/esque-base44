@@ -1,15 +1,15 @@
+
 import { Link } from "react-router-dom"
 import { Chevron } from "./ArchitectureIcons"
 
-
 type Props = {
-    data: any
+    data: {
+        city: string
+        title: string
+    }
 }
 
-
-export default function ArchitectureBreadcrumb({
-                                                   data
-                                               }: Props) {
+export default function ArchitectureBreadcrumb({ data }: Props) {
     return (
         <div className="nav mb-6 flex flex-wrap items-center gap-2 text-[11px] text-black/50">
 
@@ -23,7 +23,7 @@ export default function ArchitectureBreadcrumb({
             <Chevron />
 
             <Link
-                to="/architecture"
+                to="/architectesque"
                 className="hover:text-black"
             >
                 Destinations
@@ -32,7 +32,7 @@ export default function ArchitectureBreadcrumb({
             <Chevron />
 
             <Link
-                to={`/architecture?city=${encodeURIComponent(data.city)}`}
+                to={`/architectesque?city=${encodeURIComponent(data.city)}`}
                 className="hover:text-black"
             >
                 {prettyCity(data.city)}
@@ -48,12 +48,11 @@ export default function ArchitectureBreadcrumb({
     )
 }
 
-
 function prettyCity(value: string) {
     return value
         .split("-")
         .map(
-            word =>
+            (word) =>
                 word.charAt(0).toUpperCase() +
                 word.slice(1)
         )

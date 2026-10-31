@@ -1,263 +1,204 @@
-import ShareButton from "../buttons/ShareButtonNew.tsx";
-import AboutMap from "./AboutMap.tsx";
+
+import { Link } from "react-router-dom"
+import ShareButton from "../buttons/ShareButton.tsx"
+import AboutMap from "./AboutMap.tsx"
+import { trilogyLinks } from "../../ts/trilogyLinks.ts"
+import { aboutContent } from "../../ts/aboutContent.ts"
 
 export default function About() {
     return (
-        <section className="bg-white py-16 md:py-22">
+        <section className="bg-white text-[#181816]">
+            <div className="mx-auto max-w-[1120px] px-5 pb-14 pt-8 sm:px-6 md:px-7">
 
-            <div className="max-w-3xl mx-auto px-6">
+                {/* HERO */}
 
-                {/* INTRO */}
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end">
 
-                <p className="uppercase tracking-[0.24em] text-[10px] text-black/35 mb-4">
-                    Independent Editorial Journal
-                </p>
+                    <div>
+                        <div className="text-[9px] uppercase tracking-[0.28em] text-black/45">
+                            {aboutContent.hero.eyebrow}
+                        </div>
 
-                <h1 className="
-                    font-serif
-                    text-4xl
-                    sm:text-5xl
-                    md:text-6xl
-                    leading-none
-                    tracking-tight
-                    text-black/95
-                    mb-10
-                ">
-                    About
-                </h1>
+                        <h1 className="!mt-5 !mb-0 font-serif text-[48px] leading-[0.98] tracking-[-0.035em] sm:text-[65px] md:text-[76px]">
+                            {aboutContent.hero.title}<br />
+                            {aboutContent.hero.titleSecond}{" "}
+                            <em>{aboutContent.hero.titleEmphasis}</em>
+                        </h1>
 
-                <p className="
-                    font-serif
-                    text-xl
-                    sm:text-2xl
-                    md:text-[2rem]
-                    leading-[1.45]
-                    text-black/90
-                    max-w-2xl
-                    mb-6
-                ">
-                    Ésque is an independent visual journal exploring atmosphere,
-                    architecture, movement and cultural memory through photography,
-                    essays and curated editorial editions.
-                </p>
+                        <p className="hero !mt-6 !mb-0 !max-w-[530px] text-[15px] leading-[1.6] text-black/70 sm:text-[17px]">
+                            {aboutContent.hero.introduction}
+                        </p>
+                    </div>
 
-                <p className="
-                    text-[15px]
-                    sm:text-[16px]
-                    leading-8
-                    text-black/68
-                    max-w-2xl
-                    mb-10
-                ">
-                    The project approaches photography as quiet observation rather than spectacle.
-                    Each series documents spaces through rhythm, texture, light and spatial presence —
-                    creating a slower visual experience beyond the pace of social media.
-                </p>
+                    <div className="md:pb-2">
+                        <p className="!m-0 !max-w-[360px] text-[13px] leading-[1.8] text-black/65">
+                            {aboutContent.hero.description}
+                        </p>
 
-                <div className="w-12 h-px bg-black/10 mb-10" />
+                        <div className="mt-7 h-px w-9 bg-black/30" />
 
-                {/* OBSERVATION */}
+                        <p className="!mt-3 !mb-0 text-[9px] uppercase tracking-[0.2em] text-black/45">
+                            {aboutContent.hero.location}
+                        </p>
+                    </div>
 
-                <h2 className="
-                    font-serif
-                    text-2xl
-                    sm:text-3xl
-                    tracking-tight
-                    text-black/90
-                    mb-4
-                ">
-                    On Observation
-                </h2>
-
-                <p className="
-                    text-[15px]
-                    sm:text-[16px]
-                    leading-8
-                    text-black/68
-                    max-w-2xl
-                    mb-10
-                ">
-                    Each edition is developed from image selection to final publication
-                    as a complete editorial study. The journal moves between architecture,
-                    travel and visual culture, documenting places through long-form imagery
-                    and cinematic sequencing.
-                </p>
-
-            </div>
-
-            {/* OPTIONAL IMAGE */}
-            {/*
-            <div className="my-14 md:my-18">
-                <img
-                    src="/images/about/landscape.jpg"
-                    alt="Landscape"
-                    className="w-full h-[52vh] md:h-[68vh] object-cover"
-                />
-            </div>
-            */}
-
-            <div className="max-w-3xl mx-auto px-6">
-
-                {/* TRILOGY */}
-
-                <p className="uppercase tracking-[0.24em] text-[10px] text-black/35 mb-4">
-                    The Ésque Trilogy
-                </p>
-
-                <h2 className="
-                    font-serif
-                    text-2xl
-                    sm:text-3xl
-                    tracking-tight
-                    text-black/90
-                    mb-4
-                ">
-                    A Curated Editorial System
-                </h2>
-
-                <p className="
-                    text-[15px]
-                    sm:text-[16px]
-                    leading-8
-                    text-black/68
-                    max-w-2xl
-                    mb-10
-                ">
-                    The journal is structured through three interconnected perspectives —
-                    photography, architecture and publication — forming a continuous visual archive.
-                </p>
-
-                {/* PHOTOGENESQUE */}
-
-                <div className="
-                    group
-                    border-l
-                    border-black/10
-                    pl-6
-                    mb-10
-                    transition-all
-                    duration-500
-                    hover:border-black/30
-                ">
-                    <h3 className="
-                        font-serif
-                        text-xl
-                        sm:text-2xl
-                        tracking-tight
-                        text-black/90
-                        mb-3
-                    ">
-                        Photogénésque — The Moment
-                    </h3>
-
-                    <p className="
-                        text-[15px]
-                        sm:text-[16px]
-                        leading-8
-                        text-black/68
-                        max-w-2xl
-                    ">
-                        A photographic archive focused on fleeting gestures,
-                        urban silence, atmosphere and the poetry of everyday movement.
-                    </p>
                 </div>
 
-                {/* ARCHITECTESQUE */}
 
-                <div className="
-                    group
-                    border-l
-                    border-black/10
-                    pl-6
-                    mb-10
-                    transition-all
-                    duration-500
-                    hover:border-black/30
-                ">
-                    <h3 className="
-                        font-serif
-                        text-xl
-                        sm:text-2xl
-                        tracking-tight
-                        text-black/90
-                        mb-3
-                    ">
-                        Architectésque — The Structure
-                    </h3>
+                {/* CONTENT SECTIONS */}
 
-                    <p className="
-                        text-[15px]
-                        sm:text-[16px]
-                        leading-8
-                        text-black/68
-                        max-w-2xl
-                    ">
-                        A study of geometry, material language and spatial rhythm,
-                        examining how architecture shapes perception and movement.
-                    </p>
+                {aboutContent.sections.map((section) => (
+                    <div
+                        key={section.id}
+                        className={
+                            section.id === "philosophy"
+                                ? "mt-12 border-t border-black/15 pt-7"
+                                : "mt-10 border-t border-black/15 pt-7"
+                        }
+                    >
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-[210px_minmax(0,1fr)]">
+
+                            <div>
+                                <div className="text-[9px] uppercase tracking-[0.25em] text-black/45">
+                                    {section.label}
+                                </div>
+
+                                <h2 className="!mt-4 !mb-0 font-serif text-[32px] leading-[1.1] sm:text-[38px]">
+                                    {section.title.map((line, index) => (
+                                        <span key={line}>
+                                            {index > 0 && <br />}
+                                            {line}
+                                        </span>
+                                    ))}
+                                </h2>
+                            </div>
+
+                            {section.id === "philosophy" ? (
+                                <div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_190px] md:items-center">
+
+                                    <div>
+                                        {section.paragraphs.map((paragraph, index) => (
+                                            <p
+                                                key={index}
+                                                className={
+                                                    index === 0
+                                                        ? "!m-0 text-[12px] leading-[1.8] text-black/65"
+                                                        : "!mt-3 !mb-0 text-[12px] leading-[1.8] text-black/65"
+                                                }
+                                            >
+                                                {paragraph}
+                                            </p>
+                                        ))}
+                                    </div>
+
+                                    {section.quote && (
+                                        <blockquote className="!m-0 border-l border-black/20 pl-5 font-serif text-[20px] italic leading-[1.35] text-black/80">
+                                            {section.quote}
+                                        </blockquote>
+                                    )}
+                                </div>
+                            ) : (
+                                <div>
+                                    {section.paragraphs.map((paragraph, index) => (
+                                        <p
+                                            key={index}
+                                            className={
+                                                index === 0
+                                                    ? "!m-0 !max-w-[650px] text-[12px] leading-[1.8] text-black/65"
+                                                    : "!mt-3 !mb-0 !max-w-[650px] text-[12px] leading-[1.8] text-black/65"
+                                            }
+                                        >
+                                            {paragraph}
+                                        </p>
+                                    ))}
+
+                                    {/* TRILOGY CARDS */}
+
+                                    {section.id === "trilogy" && (
+                                        <div className="mt-7 grid grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-5">
+                                            {trilogyLinks.map((collection) => (
+                                                <Link
+                                                    key={collection.to}
+                                                    to={collection.to}
+                                                    className="
+                                                        group relative flex flex-col
+                                                        border-l border-black/15
+                                                        pl-4 pr-2
+                                                        transition-all duration-300
+                                                        hover:border-black/70 hover:pl-5
+                                                        focus-visible:outline
+                                                        focus-visible:outline-1
+                                                        focus-visible:outline-offset-4
+                                                    "
+                                                >
+                                                    <div className="text-[9px] tracking-[0.2em] text-black/45">
+                                                        {collection.label} / {collection.category}
+                                                    </div>
+
+                                                    <h3 className="!mt-4 !mb-0 font-serif text-[22px] transition-colors duration-300 group-hover:text-black/65">
+                                                        {collection.title}
+                                                    </h3>
+
+                                                    <p className="!mt-3 !mb-0 text-[11px] leading-[1.75] text-black/60">
+                                                        {collection.text}
+                                                    </p>
+
+                                                    <span
+                                                        aria-hidden="true"
+                                                        className="
+                                                            mt-5 inline-block self-start
+                                                            text-[19px] text-black/55
+                                                            transition-transform duration-300
+                                                            group-hover:translate-x-1
+                                                            group-hover:-translate-y-1
+                                                            group-hover:text-black
+                                                        "
+                                                    >
+                                                        ↗
+                                                    </span>
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+
+                        </div>
+                    </div>
+                ))}
+
+
+                {/* LOCATION — MAP UNCHANGED */}
+
+                <div className="mt-12 border-t border-black/10 pt-8">
+                    <div className="mb-5">
+
+                        <div className="text-[9px] uppercase tracking-[0.25em] text-black/35">
+                            {aboutContent.geography.label}
+                        </div>
+
+                        <h2 className="!mt-2 !mb-0 text-[28px]">
+                            {aboutContent.geography.title}
+                        </h2>
+
+                        <p className="!mt-3 !mb-0 !max-w-[650px] text-[13px] leading-[1.7] text-black/58">
+                            {aboutContent.geography.description}
+                        </p>
+                    </div>
+
+                    <div className="overflow-hidden rounded-md border border-black/10">
+                        <AboutMap />
+                    </div>
                 </div>
 
-                {/* BIBLIOTHESQUE */}
-
-                <div className="
-                    group
-                    border-l
-                    border-black/10
-                    pl-6
-                    transition-all
-                    duration-500
-                    hover:border-black/30
-                ">
-                    <h3 className="
-                        font-serif
-                        text-xl
-                        sm:text-2xl
-                        tracking-tight
-                        text-black/90
-                        mb-3
-                    ">
-                        Bibliothésque — The Narrative
-                    </h3>
-
-                    <p className="
-                        text-[15px]
-                        sm:text-[16px]
-                        leading-8
-                        text-black/68
-                        max-w-2xl
-                    ">
-                        A digital collection of cinematic editorial editions where
-                        photography, architecture and writing merge into long-form visual narratives.
-                    </p>
-                </div>
-
-                {/* LOCATION */}
-
-                <div className="pt-12 mt-12 border-t border-black/5">
-{/*                    <p className="uppercase tracking-[0.24em] text-[10px] text-black/35 mb-4">
-                        Geographic Presence
-                    </p>
-
-                    <h2 className="font-serif text-2xl sm:text-3xl tracking-tight text-black/90 mb-4">
-                        Stockholm
-                    </h2>
-
-                    <p className="text-[15px] sm:text-[16px] leading-8 text-black/68 max-w-2xl mb-8">
-                        Developed from Stockholm, Sweden — shaped by northern light,
-                        seasonal atmosphere and contemporary urban landscapes.
-                    </p>*/}
-
-                    <AboutMap />
-                </div>
 
                 {/* SHARE */}
 
-                <div className="pt-8 mt-10 border-t border-black/5">
+                <div className="mt-8 border-t border-black/10 pt-7">
                     <ShareButton />
                 </div>
 
             </div>
-
         </section>
-    );
+    )
 }

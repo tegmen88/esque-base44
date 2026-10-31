@@ -1,3 +1,4 @@
+
 import MapboxPanel from "./MapboxPanel"
 
 import {
@@ -6,18 +7,28 @@ import {
     LayersIcon
 } from "./ArchitectureIcons"
 
-
 type Props = {
-    data: any
-    imageText: any
+    data: {
+        location: string
+        year: string | number
+        hero: string
+        title: string
+        detailImage?: string
+        map?: {
+            lng: number
+            lat: number
+            zoom: number
+        }
+    }
+    imageText?: {
+        image?: string
+    }
 }
-
 
 export default function ArchitectureHero({
                                              data,
                                              imageText
                                          }: Props) {
-    console.log("ARCHITECTURE HERO RENDER", data.map)
     return (
         <>
             {/* META */}
@@ -45,7 +56,6 @@ export default function ArchitectureHero({
 
             </div>
 
-
             {/* HERO */}
 
             <div className="mt-6 grid grid-cols-1 gap-2 md:grid-cols-[minmax(0,2.72fr)_minmax(185px,.96fr)]">
@@ -57,7 +67,6 @@ export default function ArchitectureHero({
                         className="h-full w-full object-cover"
                     />
                 </div>
-
 
                 <div className="grid h-[470px] grid-rows-[230px_232px] gap-2">
 

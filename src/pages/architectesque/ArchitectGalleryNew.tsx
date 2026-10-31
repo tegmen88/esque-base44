@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react"
 import { getArchitectGalleryImages } from "../../api/api"
 
@@ -6,57 +7,95 @@ type ArchitectGalleryProps = {
     project: string
 }
 
+type GalleryState = {
+    images: string[]
+    nextToken: string | null
+    hasMore: boolean
+    loading: boolean
+}
+
 export default function ArchitectGallery({
                                              city,
                                              project,
                                          }: ArchitectGalleryProps) {
+    return (
+        <ArchitectGalleryContent
+            key={`${city}:${project}`}
+            city={city}
+            project={project}
+        />
+    )
+}
+
+function ArchitectGalleryContent({
+                                     city,
+                                     project,
+                                 }: ArchitectGalleryProps) {
     const [selected, setSelected] = useState(0)
-    const [images, setImages] = useState<string[]>([])
-    const [nextToken, setNextToken] = useState<string | null>(null)
-    const [hasMore, setHasMore] = useState(false)
-    const [loading, setLoading] = useState(false)
+
+    const [gallery, setGallery] = useState<GalleryState>({
+        images: [],
+        nextToken: null,
+        hasMore: false,
+        loading: true,
+    })
+
+    const [loadingMore, setLoadingMore] = useState(false)
 
     const loadMoreRef = useRef<HTMLDivElement | null>(null)
     const loadingRef = useRef(false)
     const requestIdRef = useRef(0)
 
-    useEffect(() => {
-        const requestId = ++requestIdRef.current
-        loadingRef.current = false
+    const {
+        images,
+        nextToken,
+        hasMore,
+        loading,
+    } = gallery
 
-        setImages([])
-        setSelected(0)
-        setNextToken(null)
-        setHasMore(false)
-        setLoading(true)
+    // LOAD FIRST PAGE FROM AWS
+
+    useEffect(() => {
+        const requestIds = requestIdRef
+        const requestId = ++requestIds.current
 
         async function loadImages() {
             try {
-                const result = await getArchitectGalleryImages(city, project)
+                const result = await getArchitectGalleryImages(
+                    city,
+                    project
+                )
 
-                if (requestId !== requestIdRef.current) return
+                if (requestId !== requestIds.current) return
 
-                setImages(result.images.map((img) => img.url))
-                setNextToken(result.nextToken)
-                setHasMore(result.hasMore)
+                setGallery({
+                    images: result.images.map((img) => img.url),
+                    nextToken: result.nextToken,
+                    hasMore: result.hasMore,
+                    loading: false,
+                })
             } catch (error) {
-                if (requestId !== requestIdRef.current) return
+                if (requestId !== requestIds.current) return
 
                 console.error(error)
-                setImages([])
-            } finally {
-                if (requestId === requestIdRef.current) {
-                    setLoading(false)
-                }
+
+                setGallery({
+                    images: [],
+                    nextToken: null,
+                    hasMore: false,
+                    loading: false,
+                })
             }
         }
 
         void loadImages()
 
         return () => {
-            requestIdRef.current++
+            requestIds.current++
         }
     }, [city, project])
+
+    // AUTOMATICALLY LOAD MORE IMAGES
 
     useEffect(() => {
         const element = loadMoreRef.current
@@ -68,7 +107,7 @@ export default function ArchitectGallery({
                 if (!entry.isIntersecting || loadingRef.current) return
 
                 loadingRef.current = true
-                setLoading(true)
+                setLoadingMore(true)
 
                 const requestId = requestIdRef.current
 
@@ -76,28 +115,35 @@ export default function ArchitectGallery({
                     .then((result) => {
                         if (requestId !== requestIdRef.current) return
 
-                        setImages((previous) => {
-                            const existing = new Set(previous)
+                        setGallery((previous) => {
+                            const existing = new Set(previous.images)
+
                             const newImages = result.images
                                 .map((img) => img.url)
                                 .filter((url) => !existing.has(url))
 
-                            return [...previous, ...newImages]
+                            return {
+                                ...previous,
+                                images: [...previous.images, ...newImages],
+                                nextToken: result.nextToken,
+                                hasMore: result.hasMore,
+                            }
                         })
-
-                        setNextToken(result.nextToken)
-                        setHasMore(result.hasMore)
                     })
                     .catch((error) => {
                         if (requestId !== requestIdRef.current) return
 
                         console.error(error)
-                        setHasMore(false)
+
+                        setGallery((previous) => ({
+                            ...previous,
+                            hasMore: false,
+                        }))
                     })
                     .finally(() => {
                         if (requestId === requestIdRef.current) {
                             loadingRef.current = false
-                            setLoading(false)
+                            setLoadingMore(false)
                         }
                     })
             },
@@ -130,7 +176,9 @@ export default function ArchitectGallery({
                     src={images[selected]}
                     alt={`Gallery image ${selected + 1}`}
                     className="w-full h-[42vh] sm:h-[56vh] md:h-[72vh] object-cover rounded-sm transition-all duration-700"
-                    style={{ boxShadow: "0 10px 30px rgba(0,0,0,0.05)" }}
+                    style={{
+                        boxShadow: "0 10px 30px rgba(0,0,0,0.05)",
+                    }}
                 />
 
                 <div className="absolute bottom-4 right-4 bg-white/80 backdrop-blur-sm px-4 py-2 text-sm font-medium">
@@ -192,10 +240,14 @@ export default function ArchitectGallery({
             </div>
 
             {hasMore && (
-                <div ref={loadMoreRef} className="h-px" aria-hidden="true" />
+                <div
+                    ref={loadMoreRef}
+                    className="h-px"
+                    aria-hidden="true"
+                />
             )}
 
-            {loading && (
+            {(loading || loadingMore) && (
                 <p className="mt-4 text-xs text-black/40">
                     Loading images...
                 </p>

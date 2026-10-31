@@ -1,3 +1,4 @@
+
 import { useParams } from "react-router-dom"
 import { useEffect, useMemo, useRef, useState } from "react"
 
@@ -12,28 +13,123 @@ import {
 import { photos } from "../ts/photosNew.ts"
 import type { Country } from "../ts/photosNew.ts"
 
+type ArchiveState = {
+    images: GalleryImage[]
+    nextToken: string | null
+    hasMore: boolean
+    loading: boolean
+    loadingMore: boolean
+}
+
+const initialArchiveState: ArchiveState = {
+    images: [],
+    nextToken: null,
+    hasMore: false,
+    loading: true,
+    loadingMore: false,
+}
+
+type CountryArchiveProps = {
+    country: Country
+}
+
 export default function PhotogenesqueCountry() {
     const { country } = useParams<{ country: Country }>()
-
-    const [activeIndex, setActiveIndex] = useState<number | null>(null)
-    const [region, setRegion] = useState("All")
-    const [regions, setRegions] = useState<string[]>([])
-    const [images, setImages] = useState<GalleryImage[]>([])
-    const [sort, setSort] = useState("newest")
-    const [search, setSearch] = useState("")
-    const [loading, setLoading] = useState(true)
-    const [loadingMore, setLoadingMore] = useState(false)
-    const [nextToken, setNextToken] = useState<string | null>(null)
-    const [hasMore, setHasMore] = useState(false)
-
-    const loadMoreRef = useRef<HTMLDivElement | null>(null)
-    const loadingMoreRef = useRef(false)
-    const requestIdRef = useRef(0)
 
     const validCountry: Country | null =
         country && country in photos
             ? country
             : null
+
+    if (!validCountry) {
+        return (
+            <section className="flex min-h-screen items-center justify-center bg-white px-6">
+                <div className="text-center">
+                    <p className="mb-4 text-xs tracking-[0.3em] text-black/40">
+                        PHOTOGÉNÉSQUE
+                    </p>
+
+                    <h1 className="text-4xl">
+                        Not found
+                    </h1>
+                </div>
+            </section>
+        )
+    }
+
+    return (
+        <CountryArchive
+            key={validCountry}
+            country={validCountry}
+        />
+    )
+}
+
+function CountryArchive({ country }: CountryArchiveProps) {
+    const [activeIndex, setActiveIndex] = useState<number | null>(null)
+    const [region, setRegion] = useState("All")
+    const [regions, setRegions] = useState<string[]>([])
+    const [sort, setSort] = useState("newest")
+    const [search, setSearch] = useState("")
+
+    return (
+        <CountryRegionArchive
+            key={`${country}:${region}`}
+            country={country}
+            region={region}
+            setRegion={setRegion}
+            regions={regions}
+            setRegions={setRegions}
+            sort={sort}
+            setSort={setSort}
+            search={search}
+            setSearch={setSearch}
+            activeIndex={activeIndex}
+            setActiveIndex={setActiveIndex}
+        />
+    )
+}
+
+type CountryRegionArchiveProps = {
+    country: Country
+    region: string
+    setRegion: React.Dispatch<React.SetStateAction<string>>
+    regions: string[]
+    setRegions: React.Dispatch<React.SetStateAction<string[]>>
+    sort: string
+    setSort: React.Dispatch<React.SetStateAction<string>>
+    search: string
+    setSearch: React.Dispatch<React.SetStateAction<string>>
+    activeIndex: number | null
+    setActiveIndex: React.Dispatch<React.SetStateAction<number | null>>
+}
+
+function CountryRegionArchive({
+                                  country,
+                                  region,
+                                  setRegion,
+                                  regions,
+                                  setRegions,
+                                  sort,
+                                  setSort,
+                                  search,
+                                  setSearch,
+                                  activeIndex,
+                                  setActiveIndex,
+                              }: CountryRegionArchiveProps) {
+    const [archive, setArchive] = useState<ArchiveState>(initialArchiveState)
+
+    const loadMoreRef = useRef<HTMLDivElement | null>(null)
+    const loadingMoreRef = useRef(false)
+    const requestIdRef = useRef(0)
+
+    const {
+        images,
+        nextToken,
+        hasMore,
+        loading,
+        loadingMore,
+    } = archive
 
     /*
     =============================================================
@@ -42,20 +138,11 @@ export default function PhotogenesqueCountry() {
     */
 
     useEffect(() => {
-        if (!validCountry) {
-            setRegions([])
-            return
-        }
-
         let cancelled = false
-        const currentCountry = validCountry
-
-        setRegion("All")
-        setRegions([])
 
         async function loadRegions() {
             try {
-                const result = await getCountryRegions(currentCountry)
+                const result = await getCountryRegions(country)
 
                 if (!cancelled) {
                     setRegions(result)
@@ -73,7 +160,7 @@ export default function PhotogenesqueCountry() {
         return () => {
             cancelled = true
         }
-    }, [validCountry])
+    }, [country, setRegions])
 
     /*
     =============================================================
@@ -82,50 +169,39 @@ export default function PhotogenesqueCountry() {
     */
 
     useEffect(() => {
-        const requestId = ++requestIdRef.current
-        loadingMoreRef.current = false
-
-        setImages([])
-        setNextToken(null)
-        setHasMore(false)
-        setActiveIndex(null)
-
-        if (!validCountry) {
-            setLoading(false)
-            return
-        }
-
-        const currentCountry = validCountry
+        const requestIds = requestIdRef
+        const requestId = ++requestIds.current
         let cancelled = false
-
-        setLoading(true)
-        setLoadingMore(false)
 
         async function loadImages() {
             try {
-                const result = await getCountryImages(
-                    currentCountry,
-                    region
-                )
+                const result = await getCountryImages(country, region)
 
-                if (cancelled || requestId !== requestIdRef.current) {
+                if (cancelled || requestId !== requestIds.current) {
                     return
                 }
 
-                setImages(result.images)
-                setNextToken(result.nextToken)
-                setHasMore(result.hasMore)
+                setArchive({
+                    images: result.images,
+                    nextToken: result.nextToken,
+                    hasMore: result.hasMore,
+                    loading: false,
+                    loadingMore: false,
+                })
             } catch (error) {
-                if (cancelled || requestId !== requestIdRef.current) {
+                if (cancelled || requestId !== requestIds.current) {
                     return
                 }
 
                 console.error(error)
-                setImages([])
-            } finally {
-                if (!cancelled && requestId === requestIdRef.current) {
-                    setLoading(false)
-                }
+
+                setArchive({
+                    images: [],
+                    nextToken: null,
+                    hasMore: false,
+                    loading: false,
+                    loadingMore: false,
+                })
             }
         }
 
@@ -133,9 +209,9 @@ export default function PhotogenesqueCountry() {
 
         return () => {
             cancelled = true
-            requestIdRef.current++
+            requestIds.current++
         }
-    }, [validCountry, region])
+    }, [country, region])
 
     /*
     =============================================================
@@ -162,34 +238,36 @@ export default function PhotogenesqueCountry() {
                 }
 
                 loadingMoreRef.current = true
-                setLoadingMore(true)
+
+                setArchive((previous) => ({
+                    ...previous,
+                    loadingMore: true,
+                }))
 
                 const requestId = requestIdRef.current
 
-                getCountryImages(
-                    validCountry!,
-                    region,
-                    nextToken
-                )
+                getCountryImages(country, region, nextToken)
                     .then((result) => {
                         if (requestId !== requestIdRef.current) {
                             return
                         }
 
-                        setImages((previous) => {
+                        setArchive((previous) => {
                             const existing = new Set(
-                                previous.map((img) => img.key)
+                                previous.images.map((img) => img.key)
                             )
 
                             const newImages = result.images.filter(
                                 (img) => !existing.has(img.key)
                             )
 
-                            return [...previous, ...newImages]
+                            return {
+                                ...previous,
+                                images: [...previous.images, ...newImages],
+                                nextToken: result.nextToken,
+                                hasMore: result.hasMore,
+                            }
                         })
-
-                        setNextToken(result.nextToken)
-                        setHasMore(result.hasMore)
                     })
                     .catch((error) => {
                         if (requestId !== requestIdRef.current) {
@@ -197,12 +275,20 @@ export default function PhotogenesqueCountry() {
                         }
 
                         console.error(error)
-                        setHasMore(false)
+
+                        setArchive((previous) => ({
+                            ...previous,
+                            hasMore: false,
+                        }))
                     })
                     .finally(() => {
                         if (requestId === requestIdRef.current) {
                             loadingMoreRef.current = false
-                            setLoadingMore(false)
+
+                            setArchive((previous) => ({
+                                ...previous,
+                                loadingMore: false,
+                            }))
                         }
                     })
             },
@@ -214,7 +300,7 @@ export default function PhotogenesqueCountry() {
         observer.observe(element)
 
         return () => observer.disconnect()
-    }, [validCountry, region, loading, hasMore, nextToken])
+    }, [country, region, loading, hasMore, nextToken])
 
     /*
     =============================================================
@@ -271,11 +357,13 @@ export default function PhotogenesqueCountry() {
     */
 
     useEffect(() => {
+        const previousOverflow = document.body.style.overflow
+
         document.body.style.overflow =
             activeIndex !== null ? "hidden" : "auto"
 
         return () => {
-            document.body.style.overflow = "auto"
+            document.body.style.overflow = previousOverflow
         }
     }, [activeIndex])
 
@@ -324,31 +412,9 @@ export default function PhotogenesqueCountry() {
         return () => {
             window.removeEventListener("keydown", handleKey)
         }
-    }, [activeIndex, filteredImages.length])
+    }, [activeIndex, filteredImages.length, setActiveIndex])
 
-    /*
-    =============================================================
-    NOT FOUND
-    =============================================================
-    */
-
-    if (!validCountry) {
-        return (
-            <section className="flex min-h-screen items-center justify-center bg-white px-6">
-                <div className="text-center">
-                    <p className="mb-4 text-xs tracking-[0.3em] text-black/40">
-                        PHOTOGÉNÉSQUE
-                    </p>
-
-                    <h1 className="text-4xl">
-                        Not found
-                    </h1>
-                </div>
-            </section>
-        )
-    }
-
-    const countryData = photos[validCountry]
+    const countryData = photos[country]
 
     /*
     =============================================================
@@ -425,7 +491,7 @@ export default function PhotogenesqueCountry() {
                                 <div className="overflow-hidden bg-black/5">
                                     <img
                                         src={photo.url}
-                                        alt={`${validCountry} photograph ${index + 1}`}
+                                        alt={`${country} photograph ${index + 1}`}
                                         className="h-auto w-full transition duration-700 ease-out group-hover:scale-[1.015] group-hover:opacity-90"
                                         loading="lazy"
                                     />
@@ -477,7 +543,7 @@ export default function PhotogenesqueCountry() {
                     {/* COUNTRY */}
 
                     <div className="absolute left-6 top-6 text-xs uppercase tracking-[0.3em] text-white/60 md:left-10 md:top-8">
-                        {validCountry}
+                        {country}
                     </div>
 
                     {/* COUNTER */}
@@ -529,7 +595,7 @@ export default function PhotogenesqueCountry() {
                     <img
                         key={activeIndex}
                         src={filteredImages[activeIndex].url}
-                        alt={`${validCountry} photograph ${activeIndex + 1}`}
+                        alt={`${country} photograph ${activeIndex + 1}`}
                         className="max-h-[82vh] max-w-[88vw] object-contain shadow-[0_20px_80px_rgba(0,0,0,0.35)] animate-fadeIn"
                         onClick={(e) => e.stopPropagation()}
                     />

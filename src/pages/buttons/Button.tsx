@@ -4,19 +4,47 @@ type ButtonProps = {
     onClick?: () => void
     className?: string
     size?: "sm" | "md"
+    variant?: "primary" | "secondary" | "ghost"
 }
 
 export default function Button({
-                                   children,
-                                   type = "button",
-                                   onClick,
-                                   className,
-                                   size = "md"
-                               }: ButtonProps) {
+                                      children,
+                                      type = "button",
+                                      onClick,
+                                      className,
+                                      size = "md",
+                                      variant = "primary"
+                                  }: ButtonProps) {
 
     const sizes = {
-        sm: "px-3 py-1.5 text-sm",
-        md: "px-8 py-4 text-sm"
+        sm: "px-3 py-2 text-[10px] sm:px-4 sm:py-2 sm:text-xs",
+        md: "px-5 py-3 text-[11px] sm:px-8 sm:py-4 sm:text-sm"
+    }
+
+    const variants = {
+        primary: `
+            bg-black
+            text-white
+            border border-black
+            hover:bg-transparent
+            hover:text-black
+        `,
+
+        secondary: `
+            bg-transparent
+            text-black
+            border border-black/15
+            hover:border-black
+            hover:bg-black
+            hover:text-white
+        `,
+
+        ghost: `
+            bg-transparent
+            text-black/60
+            border border-transparent
+            hover:text-black
+        `
     }
 
     return (
@@ -24,14 +52,24 @@ export default function Button({
             type={type}
             onClick={onClick}
             className={`
-                border border-black
-                font-serif tracking-wide
-                bg-black text-white
-                hover:bg-white hover:text-black hover:tracking-widest
-                transition-colors duration-300 ease-in-out
-                disabled:opacity-50 disabled:cursor-not-allowed
+                inline-flex
+                items-center
+                justify-center
+                whitespace-nowrap
+
+                uppercase
+                tracking-[0.16em]
+                sm:tracking-[0.25em]
+                font-medium
+
+                transition-all
+                duration-500
+                ease-out
+
                 cursor-pointer
+
                 ${sizes[size]}
+                ${variants[variant]}
                 ${className || ""}
             `}
         >

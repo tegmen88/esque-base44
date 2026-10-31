@@ -2,7 +2,7 @@ import { useState } from "react";
 import ChatPanel from "./ChatPanel.tsx";
 import type { Message } from "../../types/chat.ts";
 
-import ButtonNew from "../buttons/ButtonNew.tsx";
+import ButtonNew from "../buttons/Button.tsx";
 
 const initialMessages: Message[] = [
     {

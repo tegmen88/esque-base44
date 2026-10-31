@@ -3,22 +3,20 @@ import Layout from "./layout/Layout";
 
 import Navigation from "./components/navigations/Navigation.tsx";
 
-import Photogenesque from "./pages/PhotogenesqueNew";
+import Photogenesque from "./pages/Photogenesque.tsx";
 import PhotogenesqueCountry from "./pages/PhotogenesqueCountryNew";
 
-import Architectesque from "./pages/ArchitectesqueNew";
-import ArchitectDetailNew from "./pages/ArchitectDetailNew.tsx";
+import Architectesque from "./pages/Architectesque.tsx";
+import ArchitectDetailNew from "./pages/ArchitectDetail.tsx";
 
-import Bibliothesque from "./pages/BibliothesqueNew";
-import EditionDetailNew from "./pages/EditionDetailNew";
+import Bibliothesque from "./pages/Bibliothesque.tsx";
+import EditionDetailNew from "./pages/EditionDetail.tsx";
 
-import SearchPage from "./pages/garbage/search/SearchPage";
-
-import ContactC from "./pages/contact/ContactC";
-import Footer from "./pages/footer/FooterNew";
+import Contact from "./pages/contact/Contact.tsx";
+import Footer from "./pages/footer/Footer.tsx";
 import ChatWidget from "./pages/aichat/ChatWidget.tsx";
-import HomeHeroNewNewNew from "./pages/home/HomeHeroNewNewNew.tsx";
-import AboutNewNew from "./pages/about/AboutNewNew";
+import HomeHeroNewNewNew from "./pages/home/HomeHero.tsx";
+import About from "./pages/about/About";
 import PrivacyPolicy from "./pages/footer/legal/PrivacyPolicy.tsx";
 import TermsCopyright from "./pages/footer/legal/TermsCopyright.tsx";
 
@@ -27,6 +25,7 @@ export default function App() {
     return (
         <Layout>
             <Navigation />
+
             <Routes>
                 <Route path="/" element={<HomeHeroNewNewNew />} />
 
@@ -39,15 +38,12 @@ export default function App() {
                 <Route path="/bibliothesque" element={<Bibliothesque />} />
                 <Route path="/bibliothesque/:edition" element={<EditionDetailNew />} />
 
-                <Route path="/search" element={<SearchPage />} />
-
-                <Route path="/about" element={<AboutNewNew />} />
-                <Route path="/contact" element={<ContactC />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contact" element={<Contact />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/terms-copyright" element={<TermsCopyright />} />
 
             </Routes>
-
             <Footer />
             <ChatWidget />
         </Layout>

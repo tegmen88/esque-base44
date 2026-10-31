@@ -1,201 +1,114 @@
+
 import { useEffect, useRef, useState } from "react"
 import mapboxgl from "mapbox-gl"
 import "mapbox-gl/dist/mapbox-gl.css"
 
+type MapPosition = {
+    lng: number
+    lat: number
+    zoom: number
+}
 
 type Props = {
-    position?: {
-        lng: number
-        lat: number
-        zoom: number
-    }
-
+    position?: MapPosition
     title: string
 }
 
-
-export default function MapboxPanel({
-                                        position,
-                                        title
-                                    }: Props) {
-    console.log(
-        "MAPBOX PANEL RENDER:",
-        position,
-        title
-    )
-
+export default function MapboxPanel({ position, title }: Props) {
     const containerRef = useRef<HTMLDivElement | null>(null)
+    const [mapError, setMapError] = useState<string | null>(null)
 
-    const [error, setError] = useState<string | null>(null)
+    const lng = position?.lng
+    const lat = position?.lat
+    const zoom = position?.zoom
 
+    const token = import.meta.env.VITE_MAPBOX_TOKEN
 
     useEffect(() => {
         const container = containerRef.current
-        const token = import.meta.env.VITE_MAPBOX_TOKEN
 
-
-        console.log(
-            "MAPBOX TOKEN EXISTS:",
-            !!token
-        )
-
-        console.log(
-            "MAPBOX POSITION:",
-            position
-        )
-
-        console.log(
-            "MAPBOX CONTAINER:",
-            container
-        )
-
-
-        if (!container) {
-            setError("Map container missing")
+        if (
+            !container ||
+            !token ||
+            lng === undefined ||
+            lat === undefined ||
+            zoom === undefined
+        ) {
             return
         }
 
+        mapboxgl.accessToken = token
 
-        if (!token) {
-            setError("VITE_MAPBOX_TOKEN missing")
-            return
-        }
-
-
-        if (!position) {
-            setError("Map coordinates missing")
-            return
-        }
-
+        let map: mapboxgl.Map | null = null
+        let resizeObserver: ResizeObserver | null = null
+        let frame: number | null = null
 
         try {
-            mapboxgl.accessToken = token
-
-
-            const map = new mapboxgl.Map({
-                container: container,
-
-                style:
-                    "mapbox://styles/mapbox/light-v11",
-
-                center: [
-                    position.lng,
-                    position.lat
-                ],
-
-                zoom:
-                position.zoom,
-
-                attributionControl:
-                    false
+            map = new mapboxgl.Map({
+                container,
+                style: "mapbox://styles/mapbox/light-v11",
+                center: [lng, lat],
+                zoom,
+                attributionControl: false
             })
 
+            const currentMap = map
 
-            console.log(
-                "MAPBOX MAP CREATED:",
-                map
-            )
-
-
-            const marker =
-                new mapboxgl.Marker({
-                    color: "#958a73"
-                })
-                    .setLngLat([
-                        position.lng,
-                        position.lat
-                    ])
-                    .setPopup(
-                        new mapboxgl.Popup({
-                            offset: 16
-                        }).setText(title)
-                    )
-                    .addTo(map)
-
-
-            console.log(
-                "MAPBOX MARKER CREATED:",
-                marker
-            )
-
-
-            map.on("load", () => {
-                console.log(
-                    "MAPBOX LOADED"
+            new mapboxgl.Marker({
+                color: "#958a73"
+            })
+                .setLngLat([lng, lat])
+                .setPopup(
+                    new mapboxgl.Popup({
+                        offset: 16
+                    }).setText(title)
                 )
+                .addTo(currentMap)
 
-                setError(null)
-
-                map.resize()
+            currentMap.on("load", () => {
+                setMapError(null)
+                currentMap.resize()
             })
 
-
-            map.on("error", event => {
-                console.error(
-                    "MAPBOX ERROR:",
-                    event.error
-                )
-
+            currentMap.on("error", (event) => {
                 if (event.error) {
-                    setError(
-                        event.error.message ||
-                        "Mapbox error"
+                    setMapError(
+                        event.error.message || "Mapbox error"
                     )
                 }
             })
 
+            resizeObserver = new ResizeObserver(() => {
+                currentMap.resize()
+            })
 
-            const resizeObserver =
-                new ResizeObserver(() => {
-                    map.resize()
-                })
+            resizeObserver.observe(container)
 
+            frame = requestAnimationFrame(() => {
+                currentMap.resize()
+            })
+        } catch (error: unknown) {
+            console.error("Mapbox initialization error:", error)
 
-            resizeObserver.observe(
-                container
-            )
-
-
-            const frame =
-                requestAnimationFrame(() => {
-                    map.resize()
-                })
-
-
-            return () => {
-                console.log(
-                    "MAPBOX CLEANUP"
-                )
-
-                cancelAnimationFrame(
-                    frame
-                )
-
-                resizeObserver.disconnect()
-
-                map.remove()
-            }
-
-        } catch (err) {
-            console.error(
-                "MAPBOX INIT ERROR:",
-                err
-            )
-
-            setError(
-                err instanceof Error
-                    ? err.message
+            const message =
+                error instanceof Error
+                    ? error.message
                     : "Mapbox could not start"
-            )
+
+            queueMicrotask(() => {
+                setMapError(message)
+            })
         }
 
-    }, [
-        position?.lng,
-        position?.lat,
-        position?.zoom,
-        title
-    ])
+        return () => {
+            if (frame !== null) {
+                cancelAnimationFrame(frame)
+            }
 
+            resizeObserver?.disconnect()
+            map?.remove()
+        }
+    }, [lng, lat, zoom, title, token])
 
     if (!position) {
         return (
@@ -205,22 +118,26 @@ export default function MapboxPanel({
         )
     }
 
+    if (!token) {
+        return (
+            <div className="flex h-full min-h-[232px] w-full items-center justify-center rounded-md bg-[#e4eef0] text-[11px]">
+                VITE_MAPBOX_TOKEN missing
+            </div>
+        )
+    }
 
     return (
         <div className="relative h-full min-h-[232px] w-full overflow-hidden rounded-md bg-[#e4eef0]">
-
             <div
                 ref={containerRef}
                 className="absolute inset-0 h-full w-full"
             />
 
-
-            {error && (
+            {mapError && (
                 <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#e4eef0] px-5 text-center text-[11px]">
-                    {error}
+                    {mapError}
                 </div>
             )}
-
         </div>
     )
 }

@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from "react";
-import ButtonNew from "../buttons/ButtonNew";
+import ButtonNew from "../buttons/Button.tsx";
 
 export default function SubscribeForm() {
 

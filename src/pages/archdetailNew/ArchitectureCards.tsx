@@ -4,7 +4,7 @@ import {
     QuoteIcon
 } from "./ArchitectureIcons"
 
-import ButtonNew from "../buttons/ButtonNew"
+import ButtonNew from "../buttons/Button.tsx"
 
 type ArticleSection = {
     title: string
