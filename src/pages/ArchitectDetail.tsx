@@ -2,10 +2,10 @@
 import { useParams } from "react-router-dom"
 
 import { architectProjects } from "../ts/architectProjects"
-import ArchitectureHero from "./archdetailNew/ArchitectureHero"
-import ArchitectureBreadcrumb from "./archdetailNew/ArchitectureBreadcrumb"
-import ArchitectureCards from "./archdetailNew/ArchitectureCards"
-import ArchitectureSidebar from "./archdetailNew/ArchitectureSidebar"
+import ArchitectureHero from "./archdetail/ArchitectureHero"
+import ArchitectureBreadcrumb from "./archdetail/ArchitectureBreadcrumb"
+import ArchitectureCards from "./archdetail/ArchitectureCards"
+import ArchitectureSidebar from "./archdetail/ArchitectureSidebar"
 
 type Project = (typeof architectProjects)[keyof typeof architectProjects]
 type Section = Project["sections"][number]
