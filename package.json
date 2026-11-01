@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/generate-ai-content.mjs",
+    "build": "tsc -b && vite build",
+    "generate:ai": "node scripts/generate-ai-content.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

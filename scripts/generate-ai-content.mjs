@@ -10,7 +10,9 @@ const root = path.resolve(
 );
 
 const src = path.join(root, "src");
-const output = path.join(root, "dist", "ai-content.json");
+
+// Save to public so Vite includes it in every build.
+const output = path.join(root, "public", "ai-content.json");
 
 const ARCHITECT_API =
     "https://v6nvf3eu8b.execute-api.eu-north-1.amazonaws.com";
@@ -330,5 +332,5 @@ await fs.writeFile(
 );
 
 console.log(
-    `Generated ai-content.json with ${records.length} items`
+    `Generated public/ai-content.json with ${records.length} items`
 );

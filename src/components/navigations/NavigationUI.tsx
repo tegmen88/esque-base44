@@ -34,7 +34,7 @@ export default function Navigation() {
 
                     <Link
                         to="/"
-                        className="logo text-2xl tracking-[0.06em]"
+                        className="logo text-[26px] font-normal tracking-[0.12em]"
                     >
                         Ésque
                     </Link>
