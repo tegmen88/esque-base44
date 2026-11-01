@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-31T13:54:26.375Z",
+  "generatedAt": "2026-11-01T15:11:57.237Z",
   "items": [
     {
       "type": "project",
@@ -15,39 +15,15 @@
     },
     {
       "type": "project",
-      "title": "Polignano a Mare",
-      "url": "/architectesque/polignano-mare",
-      "description": "A historic coastal town rising directly from the limestone cliffs of the Adriatic An exploration of Polignano a Mare, where a dense historic town rises directly above the Adriatic Sea, shaped by limestone cliffs, narrow streets and dramatic vertical relationships between architecture and landscape. Polignano a Mare is defined by the dramatic relationship between architecture and the limestone coastline. The historic centre occupies the cliff edge, with buildings appearing to rise directly from the rock. Narrow enclosed streets repeatedly open toward terraces, balconies and views across the Adriatic, creating a strong contrast between dense urban space and the open sea. Polignano a Mare developed around a compact historic settlement positioned directly above the Adriatic. Its architecture follows the irregular limestone cliffs, creating a dense network of streets, houses, terraces and viewpoints where the built environment and natural coastline become inseparable. Architecture & place The old town is built along the edge of steep limestone cliffs, creating an architecture defined as much by the natural rock beneath it as by the white stone buildings above. Architecture above the Adriatic Historic buildings rise directly from the limestone cliffs above the Adriatic. Streets, stone & sea Narrow streets, stone façades and sudden openings toward the sea shape the spatial character of Polignano a Mare. Moving through the historic centre reveals a constant dialogue between enclosed streets, elevated terraces and the open Adriatic horizon. In Polignano a Mare, architecture ends where the cliff begins.",
-      "location": "Polignano a Mare, Puglia, Italy",
+      "title": "Artipelag Into the Landscape",
+      "url": "/architectesque/artipelag-landscape",
+      "description": "Contemporary architecture immersed in the Stockholm archipelago Artipelag sits quietly within the Stockholm archipelago, where contemporary architecture, art and nature are brought together without competing for attention. Surrounded by pine forest, exposed rock and water, the building becomes part of the landscape rather than an object placed upon it. Artipelag is designed as an architecture that belongs to its site rather than dominates it. Restrained volumes, large glazed openings and carefully selected materials connect the galleries to pine forest, granite cliffs and water. The building constantly frames the surrounding landscape, allowing nature to become part of the architectural experience. A contemporary cultural complex designed around the relationship between architecture, art and the surrounding archipelago landscape. Architecture & landscape The architecture follows the character of the site through restrained forms, large glass surfaces and materials that echo the surrounding forest and granite. Views are carefully framed, allowing the landscape to remain present even deep inside the building. Built into the archipelago Artipelag emerges between pine trees and exposed rock, with the Stockholm archipelago extending beyond. Material & detail Glass, stone and dark surfaces create a quiet transition between gallery spaces and the rugged landscape outside. Walking through Artipelag shifts continuously between architecture, exhibition spaces, forest paths and views across the water. At Artipelag, architecture does not frame nature from a distance — it invites the landscape inside.",
+      "location": "Stockholm Archipelago, Sweden",
       "year": "2026",
-      "period": "Medieval origins – 19th century",
-      "styles": "Apulian Vernacular, Mediterranean Architecture, Medieval Urbanism",
-      "materials": "Local limestone, stone masonry, lime plaster, whitewash, terracotta",
-      "bestTime": "April – June, September – October"
-    },
-    {
-      "type": "project",
-      "title": "Matera Caves",
-      "url": "/architectesque/matera-caves",
-      "description": "Ancient cave dwellings carved into the limestone landscape of southern Italy An exploration of Matera and its ancient Sassi, where architecture is carved into limestone and buildings, caves and streets merge into a layered urban landscape. Matera's architecture is defined by the relationship between built structure and geology. Rooms extend behind masonry façades into excavated limestone, while roofs frequently become streets, terraces or foundations for buildings above. Stairways, courtyards and passages connect these layers into a dense three-dimensional urban landscape. Matera's Sassi developed over thousands of years through a combination of excavation and construction. Natural caves were gradually enlarged into dwellings, churches and communal spaces, creating one of the world's most distinctive examples of architecture integrated directly into the terrain. Architecture & place Matera's architecture developed through excavation as much as construction, with cave dwellings extending deep into the limestone beneath the visible stone façades. The Sassi landscape The Sassi form a dense landscape of stone dwellings, terraces and pathways shaped by the natural terrain. Caves, stone & layers Carved interiors and weathered limestone surfaces reveal the close relationship between architecture and geology. Moving through Matera reveals layers of caves, stairways, courtyards and buildings extending across the ancient landscape. In Matera, architecture is not placed upon the landscape — it is carved from it.",
-      "location": "Matera, Basilicata, Italy",
-      "year": "2026",
-      "period": "Prehistoric origins – Medieval – Contemporary",
-      "styles": "Rock-cut Architecture, Vernacular, Medieval, Mediterranean",
-      "materials": "Local limestone, carved rock, stone masonry, lime plaster, wood",
-      "bestTime": "April – June, September – October"
-    },
-    {
-      "type": "project",
-      "title": "Lecce Baroque",
-      "url": "/architectesque/lecce-baroque",
-      "description": "Sculptural Baroque architecture carved from warm local limestone An exploration of Lecce and its distinctive Baroque architecture, where richly carved local limestone transforms façades, churches and public spaces into elaborate compositions of light and ornament. Lecce's architecture is defined by the expressive use of pietra leccese, a soft golden limestone that can be carved with remarkable precision. Columns, scrolls, floral motifs, figures and layered façades transform buildings into highly sculptural compositions that change character throughout the day as light moves across the stone. Lecce Baroque developed during the 17th and 18th centuries, when the city's soft local limestone enabled architects and craftsmen to create highly elaborate façades, churches and civic buildings with extraordinary sculptural depth. Architecture & place Lecce stone is soft enough to allow intricate carving, giving the city's Baroque architecture its extraordinary depth, detail and sculptural character. The Baroque city Ornamental façades and warm limestone define the architectural identity of historic Lecce. Stone, ornament & detail Columns, sculptures and deeply carved details demonstrate the expressive character of Lecce Baroque. Moving through Lecce reveals how changing sunlight emphasizes the depth and texture of its carved stone architecture. In Lecce, stone becomes ornament and architecture becomes sculpture.",
-      "location": "Lecce, Puglia, Italy",
-      "year": "2026",
-      "period": "17th – 18th century",
-      "styles": "Baroque, Lecce Baroque, Religious Architecture",
-      "materials": "Lecce limestone, stone, lime plaster, marble, wood",
-      "bestTime": "April – June, September – October"
+      "period": "2010s – Contemporary",
+      "styles": "Nordic Contemporary, Minimalism, Landscape Architecture",
+      "materials": "Concrete, glass, natural stone, wood, dark metal",
+      "bestTime": "April – October"
     },
     {
       "type": "project",
@@ -60,18 +36,6 @@
       "styles": "Ligurian Vernacular, Coastal Architecture, Terraced Landscape",
       "materials": "Local stone, lime plaster, terracotta roof tiles, wood",
       "bestTime": "April – October"
-    },
-    {
-      "type": "project",
-      "title": "Sardinia East Coast",
-      "url": "/architectesque/sardinia-east-coast",
-      "description": "Mediterranean settlements between limestone mountains and the sea An exploration of Sardinia's eastern coast, where Mediterranean architecture, rugged limestone landscapes and small coastal settlements form a close relationship with the sea. Architecture along Sardinia's eastern coast is closely connected to topography and natural materials. Settlements occupy narrow valleys, elevated slopes and coastal plains, while restrained stone and plaster buildings reflect the colours and textures of the surrounding landscape. Around Baunei, the dramatic limestone mountains create an especially strong relationship between built form and terrain. Sardinia's eastern coast developed through small settlements shaped by an isolated and rugged Mediterranean landscape. Traditional stone construction, compact villages and later coastal architecture respond to steep mountains, limestone cliffs and the narrow areas of habitable land between the interior and the sea. Architecture & place Along the eastern coast, architecture responds to an exposed Mediterranean landscape through stone, simple geometric forms and settlements integrated into the natural terrain. Between mountain and sea Coastal settlements emerge between limestone mountains and the clear waters of the Mediterranean. Stone, landscape & coast Natural stone, Mediterranean vegetation and restrained architecture define the character of Sardinia's eastern coastline. Following the eastern coastline reveals a continuous dialogue between architecture, mountains and sea. On Sardinia's eastern coast, architecture becomes part of the Mediterranean landscape.",
-      "location": "Sardinia, Italy",
-      "year": "2026",
-      "period": "Traditional – Contemporary",
-      "styles": "Sardinian Vernacular, Mediterranean Architecture, Coastal Architecture",
-      "materials": "Local stone, limestone, plaster, terracotta, wood",
-      "bestTime": "May – October"
     },
     {
       "type": "project",
@@ -99,6 +63,42 @@
     },
     {
       "type": "project",
+      "title": "Istanbul Between Continents",
+      "url": "/architectesque/istanbul-between-continents",
+      "description": "A layered metropolis between Europe and Asia An exploration of Istanbul, where Byzantine, Ottoman and modern architecture form a layered cityscape between Europe and Asia, shaped by centuries of history and the waters of the Bosphorus. Istanbul's architecture is defined by accumulation rather than a single style. Byzantine churches and walls, Ottoman mosques and palaces, timber neighbourhoods, European-influenced façades and modern infrastructure form a dense urban landscape shaped by hills, waterways and centuries of continuous transformation. Istanbul developed through successive Byzantine, Ottoman and modern periods, creating an urban fabric where monumental religious architecture, palaces, wooden houses, stone façades and contemporary buildings coexist across the Bosphorus. Architecture & place Istanbul's architectural identity is built through layers of civilizations, where monumental domes, slender minarets, stone façades and wooden houses coexist within the same urban landscape. A skyline shaped by history Domes and minarets rise above a city shaped by the Bosphorus and centuries of architectural transformation. Layers, streets & detail Byzantine stone, Ottoman ornament and dense urban streets reveal the architectural layers of Istanbul. Moving through Istanbul reveals a city continuously shifting between water and land, monument and street, Europe and Asia. In Istanbul, architecture becomes a bridge between continents, civilizations and time.",
+      "location": "Istanbul, Türkiye",
+      "year": "2022",
+      "period": "Byzantine – Ottoman – Contemporary",
+      "styles": "Byzantine, Ottoman, Neoclassical, Vernacular, Contemporary",
+      "materials": "Stone, brick, timber, marble, ceramic tile, plaster",
+      "bestTime": "April – June, September – October"
+    },
+    {
+      "type": "project",
+      "title": "Lecce Baroque",
+      "url": "/architectesque/lecce-baroque",
+      "description": "Sculptural Baroque architecture carved from warm local limestone An exploration of Lecce and its distinctive Baroque architecture, where richly carved local limestone transforms façades, churches and public spaces into elaborate compositions of light and ornament. Lecce's architecture is defined by the expressive use of pietra leccese, a soft golden limestone that can be carved with remarkable precision. Columns, scrolls, floral motifs, figures and layered façades transform buildings into highly sculptural compositions that change character throughout the day as light moves across the stone. Lecce Baroque developed during the 17th and 18th centuries, when the city's soft local limestone enabled architects and craftsmen to create highly elaborate façades, churches and civic buildings with extraordinary sculptural depth. Architecture & place Lecce stone is soft enough to allow intricate carving, giving the city's Baroque architecture its extraordinary depth, detail and sculptural character. The Baroque city Ornamental façades and warm limestone define the architectural identity of historic Lecce. Stone, ornament & detail Columns, sculptures and deeply carved details demonstrate the expressive character of Lecce Baroque. Moving through Lecce reveals how changing sunlight emphasizes the depth and texture of its carved stone architecture. In Lecce, stone becomes ornament and architecture becomes sculpture.",
+      "location": "Lecce, Puglia, Italy",
+      "year": "2026",
+      "period": "17th – 18th century",
+      "styles": "Baroque, Lecce Baroque, Religious Architecture",
+      "materials": "Lecce limestone, stone, lime plaster, marble, wood",
+      "bestTime": "April – June, September – October"
+    },
+    {
+      "type": "project",
+      "title": "Liguria Painted Coast",
+      "url": "/architectesque/liguria-painted-coast",
+      "description": "Painted coastal towns compressed between mountains and the Ligurian Sea Along the Ligurian coast, architecture is compressed into the narrow space between mountains and sea. Recco, Camogli, Portofino, Santa Margherita Ligure, Rapallo, Sestri Levante and Portovenere share a distinctive coastal language of tall houses, painted façades, shutters, arcades and tightly formed streets, yet each town interprets this tradition in its own way. The architecture of the Ligurian coast is shaped by scarcity of flat land. Buildings rise vertically and cluster tightly around harbours, narrow streets and waterfronts. Painted façades, shutters and trompe-l'œil decoration give relatively simple masonry buildings an elaborate architectural character, while each town adapts this shared language to its particular bay, hillside and coastline. Liguria's coastal towns developed within an unusually narrow landscape between steep mountains and the sea. Over centuries, compact settlements, tall houses, arcaded streets and painted façades formed a distinctive regional architecture that varies from working coastal towns to elegant resort settlements. Architecture & place Camogli and Recco reveal the practical origins of the Ligurian coastal town. In Camogli, tall and narrow houses rise directly behind the waterfront, their painted façades creating a vertical wall of color against the sea. Recco has a different character, shaped in part by twentieth-century reconstruction, showing how the Ligurian town adapted while retaining its close relationship with the coast. Harbours, façades & coastal towns Portofino and Santa Margherita Ligure show a more elegant side of Ligurian architecture, where painted façades, decorative details, villas and waterfront buildings frame sheltered bays and historic harbours. Colour, illusion & detail Rapallo and Sestri Levante expand the Ligurian language from compact historic streets to promenades, arcades, villas and seaside façades. Characteristic painted decoration and trompe-l'œil create the illusion of stone frames, cornices and architectural details on otherwise simple plaster walls. From Recco and Camogli through Portofino, Santa Margherita Ligure and Rapallo to Sestri Levante and Portovenere, the coastline reveals how Ligurian towns repeatedly adapt the same architectural ideas to different bays, cliffs and landscapes. In Liguria, the mountain limits the city, the sea defines its edge, and architecture fills the narrow space between them with color.",
+      "location": "Liguria, Italy",
+      "year": "2025",
+      "period": "Medieval origins – 20th century",
+      "styles": "Ligurian Vernacular, Coastal Architecture, Italianate, Trompe-l'œil",
+      "materials": "Stone, lime plaster, painted stucco, terracotta, wood",
+      "bestTime": "April – October"
+    },
+    {
+      "type": "project",
       "title": "Lycia Aegean",
       "url": "/architectesque/lycia-aegean",
       "description": "Ancient stone architecture carved into the mountains of southwestern Türkiye An exploration of ancient Lycia, where monumental rock-cut tombs, stone ruins and coastal settlements reveal an architectural culture deeply connected to the mountains and Mediterranean landscape. Lycian architecture is distinguished by an unusually direct relationship with the landscape. Monumental tombs were carved into cliff faces, while freestanding stone tombs often reproduced structural forms associated with earlier timber construction. Ancient settlements, theatres and civic structures occupy elevated terrain overlooking valleys, mountains and the Mediterranean coast. Lycian architecture developed across southwestern Anatolia through a distinctive combination of local building traditions and influences from the wider Greek and Roman worlds. Rock-cut tombs, monumental funerary structures, theatres and civic ruins remain embedded throughout the mountainous coastal landscape. Architecture & place Lycian architecture is distinguished by tombs carved directly into cliffs and rock faces, translating traditional structural forms into monumental stone. Architecture in the landscape Ancient stone structures emerge from the dramatic landscape of southwestern Türkiye. Rock, monuments & ruins Rock-cut façades, monumental tombs and weathered ruins reveal the distinctive architectural language of ancient Lycia. Moving through the Lycian landscape reveals how ancient architecture was shaped by cliffs, valleys and the Mediterranean coast. In Lycia, architecture is carved into the landscape and preserved by stone.",
@@ -111,6 +111,42 @@
     },
     {
       "type": "project",
+      "title": "Malta Golden Stone",
+      "url": "/architectesque/malta-golden-stone",
+      "description": "Fortified cities and golden limestone shaped by Mediterranean light An exploration of Malta, where golden limestone, fortified cities and Mediterranean light create an architectural landscape shaped by centuries of history and the sea. Malta's architecture is closely tied to its native golden limestone. The same material forms monumental defensive walls, churches, palaces and modest residential buildings. In Valletta and Mdina, dense streets and massive fortifications contrast with ornate façades and enclosed timber balconies, while coastal settlements reveal a more informal Mediterranean character. Malta's architectural landscape developed through successive periods of Mediterranean rule and defence. Medieval settlements, Renaissance fortifications, Baroque churches and palaces, and traditional urban houses share the same characteristic local limestone, creating an unusually coherent built environment. Architecture & place Malta's architecture is defined by its warm limestone, transforming fortifications, churches, palaces and traditional houses into a remarkably unified urban landscape. The fortified island Golden limestone walls rise above the Mediterranean, giving Malta its distinctive architectural character. Stone, balconies & detail Carved stone façades, enclosed balconies and monumental fortifications reveal the many layers of Maltese architecture. Moving through Malta reveals fortified streets, monumental stone architecture and intimate spaces shaped by Mediterranean light. In Malta, golden stone turns history and Mediterranean light into architecture.",
+      "location": "Malta",
+      "year": "2023",
+      "period": "Medieval – Baroque – 20th century",
+      "styles": "Maltese Baroque, Military Architecture, Mediterranean Vernacular, Renaissance",
+      "materials": "Globigerina limestone, stone masonry, lime plaster, wood, wrought iron",
+      "bestTime": "March – June, September – November"
+    },
+    {
+      "type": "project",
+      "title": "Matera Caves",
+      "url": "/architectesque/matera-caves",
+      "description": "Ancient cave dwellings carved into the limestone landscape of southern Italy An exploration of Matera and its ancient Sassi, where architecture is carved into limestone and buildings, caves and streets merge into a layered urban landscape. Matera's architecture is defined by the relationship between built structure and geology. Rooms extend behind masonry façades into excavated limestone, while roofs frequently become streets, terraces or foundations for buildings above. Stairways, courtyards and passages connect these layers into a dense three-dimensional urban landscape. Matera's Sassi developed over thousands of years through a combination of excavation and construction. Natural caves were gradually enlarged into dwellings, churches and communal spaces, creating one of the world's most distinctive examples of architecture integrated directly into the terrain. Architecture & place Matera's architecture developed through excavation as much as construction, with cave dwellings extending deep into the limestone beneath the visible stone façades. The Sassi landscape The Sassi form a dense landscape of stone dwellings, terraces and pathways shaped by the natural terrain. Caves, stone & layers Carved interiors and weathered limestone surfaces reveal the close relationship between architecture and geology. Moving through Matera reveals layers of caves, stairways, courtyards and buildings extending across the ancient landscape. In Matera, architecture is not placed upon the landscape — it is carved from it.",
+      "location": "Matera, Basilicata, Italy",
+      "year": "2026",
+      "period": "Prehistoric origins – Medieval – Contemporary",
+      "styles": "Rock-cut Architecture, Vernacular, Medieval, Mediterranean",
+      "materials": "Local limestone, carved rock, stone masonry, lime plaster, wood",
+      "bestTime": "April – June, September – October"
+    },
+    {
+      "type": "project",
+      "title": "Norway Fjord & Timber",
+      "url": "/architectesque/norway-fjord-timber",
+      "description": "Timber architecture shaped by mountains, forests and fjords Norwegian architecture is shaped by an unusually powerful landscape. Timber settlements, steep roofs and contemporary structures sit between mountains, forests and fjords, creating an architecture that often feels inseparable from its surroundings. Norwegian architecture is strongly defined by its relationship with landscape and climate. Traditional timber construction, steep roofs and compact settlements respond to long winters and local materials, while contemporary buildings often reinterpret the same principles through restrained forms, natural materials and careful placement within the terrain. Norwegian architecture developed in close response to climate, terrain and locally available materials. Centuries-old timber traditions coexist with contemporary Scandinavian architecture, while settlements and individual buildings remain strongly influenced by mountains, forests, valleys and fjords. Architecture & place Timber has shaped Norwegian building traditions for centuries. From compact wooden towns to historic stave churches, construction developed around local materials, harsh winters and the need to create sheltered spaces within an exposed northern landscape. Between fjord and mountain Architecture follows the narrow edges between mountains and fjords, adapting to terrain rather than dominating it. Timber, landscape & form Traditional timber craftsmanship and contemporary Scandinavian forms reveal different interpretations of the same landscape. Travelling through Norway reveals how roads, villages and isolated buildings continually respond to changing mountains, water and weather. In Norway, architecture finds its scale by standing beside mountains, forests and water.",
+      "location": "Norway",
+      "year": "2019",
+      "period": "Medieval traditions – Contemporary",
+      "styles": "Norwegian Vernacular, Timber Architecture, Scandinavian Modernism, Contemporary",
+      "materials": "Timber, stone, slate, glass, concrete, metal",
+      "bestTime": "May – September"
+    },
+    {
+      "type": "project",
       "title": "Ostuni White City",
       "url": "/architectesque/ostuni-white-city",
       "description": "A whitewashed hilltop city shaped by Mediterranean light and topography An exploration of Ostuni, the White City of Puglia, where layers of whitewashed buildings form a dense hilltop settlement shaped by light, topography and Mediterranean tradition. Ostuni's architecture is defined by the almost continuous use of whitewashed masonry and the way buildings follow the natural contours of the hill. Houses overlap and connect through arches, stairways, terraces and narrow passages, creating a dense three-dimensional urban landscape where reflected sunlight becomes an essential part of the architecture. Ostuni's historic center developed gradually across its hilltop position, producing a dense and irregular urban fabric of whitewashed houses, narrow streets, stairways and passages. The settlement reflects centuries of adaptation to the terrain, climate and building traditions of southern Puglia. Architecture & place Ostuni's historic center is defined by tightly packed whitewashed buildings that follow the natural contours of the hill, creating an irregular network of streets, stairs and passages. The White City Whitewashed architecture rises in layers across the historic hilltop. Light, passages & layers Arches, stairways and narrow passages create a continuous composition of white surfaces and Mediterranean light. Moving through Ostuni reveals how changing levels, enclosed passages and open terraces shape the experience of the White City. In Ostuni, white architecture turns Mediterranean light into material.",
@@ -120,6 +156,54 @@
       "styles": "Apulian Vernacular, Mediterranean Architecture, Medieval Urbanism",
       "materials": "Local limestone, lime plaster, whitewash, stone, terracotta",
       "bestTime": "April – June, September – October"
+    },
+    {
+      "type": "project",
+      "title": "Polignano a Mare",
+      "url": "/architectesque/polignano-mare",
+      "description": "A historic coastal town rising directly from the limestone cliffs of the Adriatic An exploration of Polignano a Mare, where a dense historic town rises directly above the Adriatic Sea, shaped by limestone cliffs, narrow streets and dramatic vertical relationships between architecture and landscape. Polignano a Mare is defined by the dramatic relationship between architecture and the limestone coastline. The historic centre occupies the cliff edge, with buildings appearing to rise directly from the rock. Narrow enclosed streets repeatedly open toward terraces, balconies and views across the Adriatic, creating a strong contrast between dense urban space and the open sea. Polignano a Mare developed around a compact historic settlement positioned directly above the Adriatic. Its architecture follows the irregular limestone cliffs, creating a dense network of streets, houses, terraces and viewpoints where the built environment and natural coastline become inseparable. Architecture & place The old town is built along the edge of steep limestone cliffs, creating an architecture defined as much by the natural rock beneath it as by the white stone buildings above. Architecture above the Adriatic Historic buildings rise directly from the limestone cliffs above the Adriatic. Streets, stone & sea Narrow streets, stone façades and sudden openings toward the sea shape the spatial character of Polignano a Mare. Moving through the historic centre reveals a constant dialogue between enclosed streets, elevated terraces and the open Adriatic horizon. In Polignano a Mare, architecture ends where the cliff begins.",
+      "location": "Polignano a Mare, Puglia, Italy",
+      "year": "2026",
+      "period": "Medieval origins – 19th century",
+      "styles": "Apulian Vernacular, Mediterranean Architecture, Medieval Urbanism",
+      "materials": "Local limestone, stone masonry, lime plaster, whitewash, terracotta",
+      "bestTime": "April – June, September – October"
+    },
+    {
+      "type": "project",
+      "title": "Sardinia East Coast",
+      "url": "/architectesque/sardinia-east-coast",
+      "description": "Mediterranean settlements between limestone mountains and the sea An exploration of Sardinia's eastern coast, where Mediterranean architecture, rugged limestone landscapes and small coastal settlements form a close relationship with the sea. Architecture along Sardinia's eastern coast is closely connected to topography and natural materials. Settlements occupy narrow valleys, elevated slopes and coastal plains, while restrained stone and plaster buildings reflect the colours and textures of the surrounding landscape. Around Baunei, the dramatic limestone mountains create an especially strong relationship between built form and terrain. Sardinia's eastern coast developed through small settlements shaped by an isolated and rugged Mediterranean landscape. Traditional stone construction, compact villages and later coastal architecture respond to steep mountains, limestone cliffs and the narrow areas of habitable land between the interior and the sea. Architecture & place Along the eastern coast, architecture responds to an exposed Mediterranean landscape through stone, simple geometric forms and settlements integrated into the natural terrain. Between mountain and sea Coastal settlements emerge between limestone mountains and the clear waters of the Mediterranean. Stone, landscape & coast Natural stone, Mediterranean vegetation and restrained architecture define the character of Sardinia's eastern coastline. Following the eastern coastline reveals a continuous dialogue between architecture, mountains and sea. On Sardinia's eastern coast, architecture becomes part of the Mediterranean landscape.",
+      "location": "Sardinia, Italy",
+      "year": "2026",
+      "period": "Traditional – Contemporary",
+      "styles": "Sardinian Vernacular, Mediterranean Architecture, Coastal Architecture",
+      "materials": "Local stone, limestone, plaster, terracotta, wood",
+      "bestTime": "May – October"
+    },
+    {
+      "type": "project",
+      "title": "Saudi Arabia Sacred Cities",
+      "url": "/architectesque/saudi-arabia-sacred-cities",
+      "description": "Sacred architecture shaped by faith, pilgrimage and monumental gathering An architectural journey through Mecca and Medina, two cities whose identity has been shaped by faith, pilgrimage and centuries of continuous transformation. Monumental sacred spaces exist alongside dense urban development created to receive millions of visitors from across the world. The architecture of Mecca and Medina is defined by sacred space, movement and extraordinary scale. Masjid al-Haram in Mecca and Al-Masjid an-Nabawi in Medina form the spatial and spiritual centres of their cities. Repeating colonnades, expansive courtyards and monumental structures organize the movement and gathering of large numbers of pilgrims, while continuous expansion has transformed the surrounding urban landscape. The sacred cities of Mecca and Medina have developed continuously since the earliest period of Islam. Their architecture has expanded across centuries to accommodate pilgrimage on an extraordinary scale, combining historic religious foundations with vast contemporary complexes, courtyards and urban infrastructure. Architecture & place In Mecca, the Masjid al-Haram forms the spiritual and architectural center of the city. Its vast courtyards, arcades and expanding urban surroundings demonstrate how sacred architecture has evolved to accommodate pilgrimage on an extraordinary scale. Sacred space at monumental scale Medina's sacred architecture combines monumental scale with repeating arches, courtyards and carefully ordered spaces. Geometry, movement & gathering Mecca and Medina reveal different expressions of Islamic architecture, connected by geometry, repetition and spaces designed around gathering and movement. The movement of pilgrims through courtyards, colonnades and surrounding streets gives the architecture of the sacred cities a unique rhythm. In Mecca and Medina, architecture is shaped not only by place, but by faith, movement and gathering.",
+      "location": "Mecca & Medina, Saudi Arabia",
+      "year": "2019",
+      "period": "7th century – Contemporary",
+      "styles": "Islamic Architecture, Sacred Architecture, Ottoman Influences, Contemporary",
+      "materials": "Stone, marble, granite, concrete, steel, glass",
+      "bestTime": "October – March"
+    },
+    {
+      "type": "project",
+      "title": "Stockholm Modern City",
+      "url": "/architectesque/stockholm-modern-city",
+      "description": "A modern capital shaped by metropolitan ambition, post-war planning and urban transformation Stockholm City tells the story of a capital transforming into a modern metropolis. From the early twentieth-century urbanism of Kungsgatan to Hötorget, the Hötorgsskraporna and the radical redevelopment around Sergels Torg, the city center reveals changing ideas about architecture, movement, commerce and public space. Drottninggatan ties these different layers together as one of Stockholm's most important urban streets. Stockholm's modern city centre reveals several generations of twentieth-century urban planning within a compact area. Kungsgatan and the Kungstornen represent the emergence of a metropolitan capital, while Hötorget and the Hötorgsskraporna introduced a distinctly modern vertical skyline. Sergels Torg reflects the much larger transformation of Norrmalm through post-war planning, contrasting with the continuous street frontage and pedestrian scale of Drottninggatan. Central Stockholm was transformed throughout the twentieth century as new ideas about traffic, commerce, public space and modern architecture reshaped the city. Kungsgatan introduced a metropolitan scale in the early decades of the century, while the post-war redevelopment of Norrmalm created Hötorget, the Hötorgsskraporna and Sergels Torg. Older streets such as Drottninggatan continued to connect these new urban structures with the historic city. Architecture & place Kungsgatan represents an important stage in Stockholm's transformation into a twentieth-century city. Its broad urban space, monumental façades and the Kungstornen created a dramatically different scale from the narrow streets of the historic center. The street became an expression of a growing capital shaped by commerce, entertainment, traffic and a new metropolitan identity. Vertical modernism At Hötorget, the five Hötorgsskraporna introduced vertical modernism into central Stockholm. Their repeated volumes became a defining element of the post-war skyline and a symbol of the city's ambition to create a modern commercial center. Public space, movement & street life Sergels Torg and Drottninggatan reveal two contrasting ideas of the city. Sergels Torg emerged from the large-scale redevelopment of central Stockholm, with modernist architecture, separated traffic levels and an open public plaza, while Drottninggatan preserves the continuity and human scale of the traditional urban street. Walking from Kungsgatan and Hötorget toward Sergels Torg and along Drottninggatan reveals a century of urban transformation — from monumental stone façades and early metropolitan planning to post-war modernism, pedestrian streets and the dense commercial city of today. Stockholm City is a meeting of urban eras — Kungsgatan's metropolitan ambition, Hötorget's vertical modernism, Sergels Torg's radical city planning and Drottninggatan's enduring street life.",
+      "location": "Stockholm City, Sweden",
+      "year": "2026",
+      "period": "Early 20th century – Contemporary",
+      "styles": "Nordic Classicism, Functionalism, Modernism, Post-war Urbanism, Contemporary",
+      "materials": "Stone, brick, concrete, glass, steel, granite",
+      "bestTime": "May – September"
     },
     {
       "type": "project",
@@ -147,42 +231,6 @@
     },
     {
       "type": "project",
-      "title": "Istanbul Between Continents",
-      "url": "/architectesque/istanbul-between-continents",
-      "description": "A layered metropolis between Europe and Asia An exploration of Istanbul, where Byzantine, Ottoman and modern architecture form a layered cityscape between Europe and Asia, shaped by centuries of history and the waters of the Bosphorus. Istanbul's architecture is defined by accumulation rather than a single style. Byzantine churches and walls, Ottoman mosques and palaces, timber neighbourhoods, European-influenced façades and modern infrastructure form a dense urban landscape shaped by hills, waterways and centuries of continuous transformation. Istanbul developed through successive Byzantine, Ottoman and modern periods, creating an urban fabric where monumental religious architecture, palaces, wooden houses, stone façades and contemporary buildings coexist across the Bosphorus. Architecture & place Istanbul's architectural identity is built through layers of civilizations, where monumental domes, slender minarets, stone façades and wooden houses coexist within the same urban landscape. A skyline shaped by history Domes and minarets rise above a city shaped by the Bosphorus and centuries of architectural transformation. Layers, streets & detail Byzantine stone, Ottoman ornament and dense urban streets reveal the architectural layers of Istanbul. Moving through Istanbul reveals a city continuously shifting between water and land, monument and street, Europe and Asia. In Istanbul, architecture becomes a bridge between continents, civilizations and time.",
-      "location": "Istanbul, Türkiye",
-      "year": "2022",
-      "period": "Byzantine – Ottoman – Contemporary",
-      "styles": "Byzantine, Ottoman, Neoclassical, Vernacular, Contemporary",
-      "materials": "Stone, brick, timber, marble, ceramic tile, plaster",
-      "bestTime": "April – June, September – October"
-    },
-    {
-      "type": "project",
-      "title": "Malta Golden Stone",
-      "url": "/architectesque/malta-golden-stone",
-      "description": "Fortified cities and golden limestone shaped by Mediterranean light An exploration of Malta, where golden limestone, fortified cities and Mediterranean light create an architectural landscape shaped by centuries of history and the sea. Malta's architecture is closely tied to its native golden limestone. The same material forms monumental defensive walls, churches, palaces and modest residential buildings. In Valletta and Mdina, dense streets and massive fortifications contrast with ornate façades and enclosed timber balconies, while coastal settlements reveal a more informal Mediterranean character. Malta's architectural landscape developed through successive periods of Mediterranean rule and defence. Medieval settlements, Renaissance fortifications, Baroque churches and palaces, and traditional urban houses share the same characteristic local limestone, creating an unusually coherent built environment. Architecture & place Malta's architecture is defined by its warm limestone, transforming fortifications, churches, palaces and traditional houses into a remarkably unified urban landscape. The fortified island Golden limestone walls rise above the Mediterranean, giving Malta its distinctive architectural character. Stone, balconies & detail Carved stone façades, enclosed balconies and monumental fortifications reveal the many layers of Maltese architecture. Moving through Malta reveals fortified streets, monumental stone architecture and intimate spaces shaped by Mediterranean light. In Malta, golden stone turns history and Mediterranean light into architecture.",
-      "location": "Malta",
-      "year": "2023",
-      "period": "Medieval – Baroque – 20th century",
-      "styles": "Maltese Baroque, Military Architecture, Mediterranean Vernacular, Renaissance",
-      "materials": "Globigerina limestone, stone masonry, lime plaster, wood, wrought iron",
-      "bestTime": "March – June, September – November"
-    },
-    {
-      "type": "project",
-      "title": "Saudi Arabia Sacred Cities",
-      "url": "/architectesque/saudi-arabia-sacred-cities",
-      "description": "Sacred architecture shaped by faith, pilgrimage and monumental gathering An architectural journey through Mecca and Medina, two cities whose identity has been shaped by faith, pilgrimage and centuries of continuous transformation. Monumental sacred spaces exist alongside dense urban development created to receive millions of visitors from across the world. The architecture of Mecca and Medina is defined by sacred space, movement and extraordinary scale. Masjid al-Haram in Mecca and Al-Masjid an-Nabawi in Medina form the spatial and spiritual centres of their cities. Repeating colonnades, expansive courtyards and monumental structures organize the movement and gathering of large numbers of pilgrims, while continuous expansion has transformed the surrounding urban landscape. The sacred cities of Mecca and Medina have developed continuously since the earliest period of Islam. Their architecture has expanded across centuries to accommodate pilgrimage on an extraordinary scale, combining historic religious foundations with vast contemporary complexes, courtyards and urban infrastructure. Architecture & place In Mecca, the Masjid al-Haram forms the spiritual and architectural center of the city. Its vast courtyards, arcades and expanding urban surroundings demonstrate how sacred architecture has evolved to accommodate pilgrimage on an extraordinary scale. Sacred space at monumental scale Medina's sacred architecture combines monumental scale with repeating arches, courtyards and carefully ordered spaces. Geometry, movement & gathering Mecca and Medina reveal different expressions of Islamic architecture, connected by geometry, repetition and spaces designed around gathering and movement. The movement of pilgrims through courtyards, colonnades and surrounding streets gives the architecture of the sacred cities a unique rhythm. In Mecca and Medina, architecture is shaped not only by place, but by faith, movement and gathering.",
-      "location": "Mecca & Medina, Saudi Arabia",
-      "year": "2019",
-      "period": "7th century – Contemporary",
-      "styles": "Islamic Architecture, Sacred Architecture, Ottoman Influences, Contemporary",
-      "materials": "Stone, marble, granite, concrete, steel, glass",
-      "bestTime": "October – March"
-    },
-    {
-      "type": "project",
       "title": "Tuscany Earth & Form",
       "url": "/architectesque/tuscany-earth-form",
       "description": "Architecture shaped by earth, proportion and the cultivated Tuscan landscape Tuscany is a landscape where architecture rarely stands apart from its surroundings. Hill towns, Renaissance palaces and rural farmhouses seem to grow from the same earth, connected by proportion, craftsmanship and centuries of adaptation. Tuscan architecture is defined by the relationship between built form and landscape. Medieval settlements occupy defensive hilltop positions, Renaissance architecture introduces carefully controlled geometry and proportion, while rural farmhouses and villas use local stone, plaster and terracotta to create buildings that appear inseparable from the surrounding terrain. Tuscany's architectural identity developed through medieval hill towns, Renaissance cities and centuries of rural building traditions. Stone settlements, palaces, villas and farmhouses share a close relationship with the region's terrain, materials and cultivated landscape. Architecture & place Across the Tuscan countryside, farmhouses and villas are composed from local stone, weathered plaster and terracotta roofs. Their restrained forms follow the contours of the hills, creating a quiet continuity between cultivated land and architecture. Cities shaped by the land Hilltop settlements turn Tuscany's changing elevation into streets, walls, towers and terraces. Stone, proportion & craftsmanship From Renaissance geometry to rural craftsmanship, Tuscany balances precise human proportions with materials that age naturally. A journey through Tuscany traces architecture from enclosed medieval streets to open villas, vineyards and cypress-lined landscapes. Tuscany does not separate architecture from landscape; each gives form to the other.",
@@ -192,54 +240,6 @@
       "styles": "Medieval, Renaissance, Tuscan Vernacular, Classical",
       "materials": "Local stone, brick, terracotta, lime plaster, marble, timber",
       "bestTime": "April – June, September – October"
-    },
-    {
-      "type": "project",
-      "title": "Norway Fjord & Timber",
-      "url": "/architectesque/norway-fjord-timber",
-      "description": "Timber architecture shaped by mountains, forests and fjords Norwegian architecture is shaped by an unusually powerful landscape. Timber settlements, steep roofs and contemporary structures sit between mountains, forests and fjords, creating an architecture that often feels inseparable from its surroundings. Norwegian architecture is strongly defined by its relationship with landscape and climate. Traditional timber construction, steep roofs and compact settlements respond to long winters and local materials, while contemporary buildings often reinterpret the same principles through restrained forms, natural materials and careful placement within the terrain. Norwegian architecture developed in close response to climate, terrain and locally available materials. Centuries-old timber traditions coexist with contemporary Scandinavian architecture, while settlements and individual buildings remain strongly influenced by mountains, forests, valleys and fjords. Architecture & place Timber has shaped Norwegian building traditions for centuries. From compact wooden towns to historic stave churches, construction developed around local materials, harsh winters and the need to create sheltered spaces within an exposed northern landscape. Between fjord and mountain Architecture follows the narrow edges between mountains and fjords, adapting to terrain rather than dominating it. Timber, landscape & form Traditional timber craftsmanship and contemporary Scandinavian forms reveal different interpretations of the same landscape. Travelling through Norway reveals how roads, villages and isolated buildings continually respond to changing mountains, water and weather. In Norway, architecture finds its scale by standing beside mountains, forests and water.",
-      "location": "Norway",
-      "year": "2019",
-      "period": "Medieval traditions – Contemporary",
-      "styles": "Norwegian Vernacular, Timber Architecture, Scandinavian Modernism, Contemporary",
-      "materials": "Timber, stone, slate, glass, concrete, metal",
-      "bestTime": "May – September"
-    },
-    {
-      "type": "project",
-      "title": "Artipelag Into the Landscape",
-      "url": "/architectesque/artipelag-landscape",
-      "description": "Contemporary architecture immersed in the Stockholm archipelago Artipelag sits quietly within the Stockholm archipelago, where contemporary architecture, art and nature are brought together without competing for attention. Surrounded by pine forest, exposed rock and water, the building becomes part of the landscape rather than an object placed upon it. Artipelag is designed as an architecture that belongs to its site rather than dominates it. Restrained volumes, large glazed openings and carefully selected materials connect the galleries to pine forest, granite cliffs and water. The building constantly frames the surrounding landscape, allowing nature to become part of the architectural experience. A contemporary cultural complex designed around the relationship between architecture, art and the surrounding archipelago landscape. Architecture & landscape The architecture follows the character of the site through restrained forms, large glass surfaces and materials that echo the surrounding forest and granite. Views are carefully framed, allowing the landscape to remain present even deep inside the building. Built into the archipelago Artipelag emerges between pine trees and exposed rock, with the Stockholm archipelago extending beyond. Material & detail Glass, stone and dark surfaces create a quiet transition between gallery spaces and the rugged landscape outside. Walking through Artipelag shifts continuously between architecture, exhibition spaces, forest paths and views across the water. At Artipelag, architecture does not frame nature from a distance — it invites the landscape inside.",
-      "location": "Stockholm Archipelago, Sweden",
-      "year": "2026",
-      "period": "2010s – Contemporary",
-      "styles": "Nordic Contemporary, Minimalism, Landscape Architecture",
-      "materials": "Concrete, glass, natural stone, wood, dark metal",
-      "bestTime": "April – October"
-    },
-    {
-      "type": "project",
-      "title": "Liguria Painted Coast",
-      "url": "/architectesque/liguria-painted-coast",
-      "description": "Painted coastal towns compressed between mountains and the Ligurian Sea Along the Ligurian coast, architecture is compressed into the narrow space between mountains and sea. Recco, Camogli, Portofino, Santa Margherita Ligure, Rapallo, Sestri Levante and Portovenere share a distinctive coastal language of tall houses, painted façades, shutters, arcades and tightly formed streets, yet each town interprets this tradition in its own way. The architecture of the Ligurian coast is shaped by scarcity of flat land. Buildings rise vertically and cluster tightly around harbours, narrow streets and waterfronts. Painted façades, shutters and trompe-l'œil decoration give relatively simple masonry buildings an elaborate architectural character, while each town adapts this shared language to its particular bay, hillside and coastline. Liguria's coastal towns developed within an unusually narrow landscape between steep mountains and the sea. Over centuries, compact settlements, tall houses, arcaded streets and painted façades formed a distinctive regional architecture that varies from working coastal towns to elegant resort settlements. Architecture & place Camogli and Recco reveal the practical origins of the Ligurian coastal town. In Camogli, tall and narrow houses rise directly behind the waterfront, their painted façades creating a vertical wall of color against the sea. Recco has a different character, shaped in part by twentieth-century reconstruction, showing how the Ligurian town adapted while retaining its close relationship with the coast. Harbours, façades & coastal towns Portofino and Santa Margherita Ligure show a more elegant side of Ligurian architecture, where painted façades, decorative details, villas and waterfront buildings frame sheltered bays and historic harbours. Colour, illusion & detail Rapallo and Sestri Levante expand the Ligurian language from compact historic streets to promenades, arcades, villas and seaside façades. Characteristic painted decoration and trompe-l'œil create the illusion of stone frames, cornices and architectural details on otherwise simple plaster walls. From Recco and Camogli through Portofino, Santa Margherita Ligure and Rapallo to Sestri Levante and Portovenere, the coastline reveals how Ligurian towns repeatedly adapt the same architectural ideas to different bays, cliffs and landscapes. In Liguria, the mountain limits the city, the sea defines its edge, and architecture fills the narrow space between them with color.",
-      "location": "Liguria, Italy",
-      "year": "2025",
-      "period": "Medieval origins – 20th century",
-      "styles": "Ligurian Vernacular, Coastal Architecture, Italianate, Trompe-l'œil",
-      "materials": "Stone, lime plaster, painted stucco, terracotta, wood",
-      "bestTime": "April – October"
-    },
-    {
-      "type": "project",
-      "title": "Stockholm Modern City",
-      "url": "/architectesque/stockholm-modern-city",
-      "description": "A modern capital shaped by metropolitan ambition, post-war planning and urban transformation Stockholm City tells the story of a capital transforming into a modern metropolis. From the early twentieth-century urbanism of Kungsgatan to Hötorget, the Hötorgsskraporna and the radical redevelopment around Sergels Torg, the city center reveals changing ideas about architecture, movement, commerce and public space. Drottninggatan ties these different layers together as one of Stockholm's most important urban streets. Stockholm's modern city centre reveals several generations of twentieth-century urban planning within a compact area. Kungsgatan and the Kungstornen represent the emergence of a metropolitan capital, while Hötorget and the Hötorgsskraporna introduced a distinctly modern vertical skyline. Sergels Torg reflects the much larger transformation of Norrmalm through post-war planning, contrasting with the continuous street frontage and pedestrian scale of Drottninggatan. Central Stockholm was transformed throughout the twentieth century as new ideas about traffic, commerce, public space and modern architecture reshaped the city. Kungsgatan introduced a metropolitan scale in the early decades of the century, while the post-war redevelopment of Norrmalm created Hötorget, the Hötorgsskraporna and Sergels Torg. Older streets such as Drottninggatan continued to connect these new urban structures with the historic city. Architecture & place Kungsgatan represents an important stage in Stockholm's transformation into a twentieth-century city. Its broad urban space, monumental façades and the Kungstornen created a dramatically different scale from the narrow streets of the historic center. The street became an expression of a growing capital shaped by commerce, entertainment, traffic and a new metropolitan identity. Vertical modernism At Hötorget, the five Hötorgsskraporna introduced vertical modernism into central Stockholm. Their repeated volumes became a defining element of the post-war skyline and a symbol of the city's ambition to create a modern commercial center. Public space, movement & street life Sergels Torg and Drottninggatan reveal two contrasting ideas of the city. Sergels Torg emerged from the large-scale redevelopment of central Stockholm, with modernist architecture, separated traffic levels and an open public plaza, while Drottninggatan preserves the continuity and human scale of the traditional urban street. Walking from Kungsgatan and Hötorget toward Sergels Torg and along Drottninggatan reveals a century of urban transformation — from monumental stone façades and early metropolitan planning to post-war modernism, pedestrian streets and the dense commercial city of today. Stockholm City is a meeting of urban eras — Kungsgatan's metropolitan ambition, Hötorget's vertical modernism, Sergels Torg's radical city planning and Drottninggatan's enduring street life.",
-      "location": "Stockholm City, Sweden",
-      "year": "2026",
-      "period": "Early 20th century – Contemporary",
-      "styles": "Nordic Classicism, Functionalism, Modernism, Post-war Urbanism, Contemporary",
-      "materials": "Stone, brick, concrete, glass, steel, granite",
-      "bestTime": "May – September"
     },
     {
       "type": "country",
