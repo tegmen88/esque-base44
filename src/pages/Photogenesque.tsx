@@ -1,26 +1,74 @@
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 
 import { photogenesqueCountries } from "../ts/photogenesqueCountriesNew"
 import RegionTabs from "../components/filters/RegionTabs"
 
+const API_BASE = import.meta.env.VITE_PHOTOGENESE_COUNTRIES_API_URL
+
+type CountryFromAPI = {
+    name: string
+    slug: string
+    region: string
+}
+
+type CountriesResponse = {
+    countries: CountryFromAPI[]
+    regions: string[]
+}
+
 export default function Photogenesque() {
     const [region, setRegion] = useState("All")
+    const [regions, setRegions] = useState<string[]>(["All"])
+    const [countryRegions, setCountryRegions] = useState<
+        Record<string, string>
+    >({})
 
-    const regions = [
-        "All",
-        "Europe",
-        "Asia",
-        "Middle East",
-        "Americas",
-        "Africa",
-    ]
+    useEffect(() => {
+        const controller = new AbortController()
+
+        async function loadRegions() {
+            try {
+                const response = await fetch(
+                    `${API_BASE}/photogenesque/countries`,
+                    { signal: controller.signal }
+                )
+
+                if (!response.ok) {
+                    throw new Error("Could not load countries")
+                }
+
+                const data: CountriesResponse = await response.json()
+
+                setRegions(data.regions)
+
+                const mapping: Record<string, string> = {}
+
+                for (const country of data.countries) {
+                    mapping[country.slug] = country.region
+                }
+
+                setCountryRegions(mapping)
+            } catch (error) {
+                if (!controller.signal.aborted) {
+                    console.error(
+                        "Failed to load Photogénésque regions:",
+                        error
+                    )
+                }
+            }
+        }
+
+        loadRegions()
+
+        return () => controller.abort()
+    }, [])
 
     const filtered = photogenesqueCountries.filter((country) => {
         if (region === "All") return true
 
-        return country.region === region
+        return countryRegions[country.slug] === region
     })
 
     return (
