@@ -1,13 +1,18 @@
 
+import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
 
-import { architectProjects } from "../ts/architectProjects"
+import { getArchitectArticle } from "../api/api-architectesque"
+import type { architectProjects } from "../ts/architectProjects"
+
 import ArchitectureHero from "./archdetail/ArchitectureHero"
 import ArchitectureBreadcrumb from "./archdetail/ArchitectureBreadcrumb"
 import ArchitectureCards from "./archdetail/ArchitectureCards"
 import ArchitectureSidebar from "./archdetail/ArchitectureSidebar"
 
-type Project = (typeof architectProjects)[keyof typeof architectProjects]
+type Project =
+    (typeof architectProjects)[keyof typeof architectProjects]
+
 type Section = Project["sections"][number]
 
 function findSection<T extends Section["type"]>(
@@ -23,20 +28,69 @@ function findSection<T extends Section["type"]>(
 export default function ArchitectDetail() {
     const { project } = useParams<{ project: string }>()
 
-    if (
-        !project ||
-        !Object.prototype.hasOwnProperty.call(architectProjects, project)
-    ) {
+    const [data, setData] = useState<Project | null>(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(false)
+
+    useEffect(() => {
+        let active = true
+
+        setData(null)
+        setLoading(true)
+        setError(false)
+
+        async function loadArticle() {
+            if (!project) {
+                setLoading(false)
+                setError(true)
+                return
+            }
+
+            try {
+                const article: Project =
+                    await getArchitectArticle(project)
+
+                if (!active) return
+
+                setData(article)
+            } catch (err) {
+                console.error(
+                    "Could not load architecture article:",
+                    err
+                )
+
+                if (active) {
+                    setError(true)
+                }
+            } finally {
+                if (active) {
+                    setLoading(false)
+                }
+            }
+        }
+
+        void loadArticle()
+
+        return () => {
+            active = false
+        }
+    }, [project])
+
+    if (loading) {
+        return (
+            <div className="py-32 text-center">
+                Loading architecture project...
+            </div>
+        )
+    }
+
+    if (error || !data) {
         return (
             <div className="py-32 text-center">
                 Project not found
             </div>
         )
     }
-
-    const data = architectProjects[
-        project as keyof typeof architectProjects
-        ]
 
     const sections: readonly Section[] = data.sections
 
