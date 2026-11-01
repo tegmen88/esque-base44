@@ -7,8 +7,9 @@ import ArchiveFilterBar from "../components/filters/ArchiveFilterBar.tsx"
 import {
     getCountryImages,
     getCountryRegions,
-    type GalleryImage,
-} from "../api/api"
+} from "../api/api-photogenesque"
+
+import type { GalleryImage } from "../api/galleryTypes"
 
 import { photos } from "../ts/photosNew.ts"
 import type { Country } from "../ts/photosNew.ts"

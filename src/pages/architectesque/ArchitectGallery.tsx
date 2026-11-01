@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { getArchitectGalleryImages } from "../../api/api"
+import { getArchitectGalleryImages } from "../../api/api-architectesque"
 
 type ArchitectGalleryProps = {
     city: string

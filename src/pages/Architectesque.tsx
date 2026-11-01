@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 
 import { architectProjects } from "../ts/architectProjects"
 import RegionTabs from "../components/filters/RegionTabs"
-import { getArchitectCities } from "../api/api"
+import { getArchitectCities } from "../api/api-architectesque"
 
 export default function Architectesque() {
     const [city, setCity] = useState("All")

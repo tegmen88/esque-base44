@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom"
-import { photogenesqueCountries } from "../ts/photogenesqueCountriesNew"
-import { useState } from "react"
 
+import { useState } from "react"
+import { Link } from "react-router-dom"
+
+import { photogenesqueCountries } from "../ts/photogenesqueCountriesNew"
 import RegionTabs from "../components/filters/RegionTabs"
 
 export default function Photogenesque() {
@@ -18,13 +19,14 @@ export default function Photogenesque() {
 
     const filtered = photogenesqueCountries.filter((country) => {
         if (region === "All") return true
+
         return country.region === region
     })
 
     return (
         <section className="py-32">
-            <div className="max-w-6xl mx-auto px-6">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-12">
+            <div className="mx-auto max-w-6xl px-6">
+                <h1 className="mb-12 font-serif text-3xl sm:text-4xl md:text-5xl">
                     Photogénésque
                 </h1>
 
@@ -34,7 +36,7 @@ export default function Photogenesque() {
                     regions={regions}
                 />
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
                     {filtered.map((country) => (
                         <Link
                             key={country.slug}
@@ -45,7 +47,7 @@ export default function Photogenesque() {
                                 <img
                                     src={country.cover}
                                     alt={country.name}
-                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                                 />
                             </div>
 

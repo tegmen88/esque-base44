@@ -4,7 +4,7 @@ import Layout from "./layout/Layout";
 import Navigation from "./components/navigations/NavigationUI.tsx";
 
 import Photogenesque from "./pages/Photogenesque.tsx";
-import PhotogenesqueCountry from "./pages/PhotogenesqueCountryNew";
+import PhotogenesqueCountry from "./pages/PhotogenesqueCountry.tsx";
 
 import Architectesque from "./pages/Architectesque.tsx";
 import ArchitectDetailNew from "./pages/ArchitectDetail.tsx";
