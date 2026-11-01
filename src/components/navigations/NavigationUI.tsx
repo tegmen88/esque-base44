@@ -100,7 +100,7 @@ export default function Navigation() {
                 {/* MOBILE NAVIGATION */}
 
                 {open && (
-                    <div className="fixed inset-0 z-60 flex flex-col items-center justify-center gap-12 bg-[#DBDED5] text-2xl">
+                    <div className="fixed inset-0 z-60 flex flex-col items-center justify-center gap-12 bg-[#F6F4F0] text-2xl">
 
                         <button
                             type="button"

@@ -15,7 +15,7 @@ import EditionDetailNew from "./pages/EditionDetail.tsx";
 import Contact from "./pages/contact/Contact.tsx";
 import Footer from "./pages/footer/Footer.tsx";
 import ChatWidget from "./pages/aichat/ChatWidget.tsx";
-import HomeHeroNewNewNew from "./pages/home/HomeHero.tsx";
+import Home from "./pages/home/Home.tsx";
 import About from "./pages/about/About";
 import PrivacyPolicy from "./pages/footer/legal/PrivacyPolicy.tsx";
 import TermsCopyright from "./pages/footer/legal/TermsCopyright.tsx";
@@ -27,7 +27,7 @@ export default function App() {
             <Navigation />
 
             <Routes>
-                <Route path="/" element={<HomeHeroNewNewNew />} />
+                <Route path="/" element={<Home />} />
 
                 <Route path="/photogenesque" element={<Photogenesque />} />
                 <Route path="/photogenesque/:country" element={<PhotogenesqueCountry />} />

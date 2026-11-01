@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { homeTiles } from "../../ts/homeTiles";
 import { getRandomHomeImages } from "../../ts/homeImages";
 
-export default function HomeHero() {
+export default function Home() {
     const [images] = useState<string[]>(getRandomHomeImages);
 
     return (
