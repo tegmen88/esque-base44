@@ -8,6 +8,17 @@
 /* ============================================================
    GLOBAL
    ============================================================ */
+:root {
+    --site-bg: #F6F4F0;
+}
+
+html,
+body,
+#root,
+#root .bg-white,
+#root .bg-\[\#F6F4F0\] {
+    background-color: var(--site-bg);
+}
 
 body {
     font-family: Georgia, serif;

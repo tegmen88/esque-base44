@@ -1,7 +1,6 @@
 
 import type { GalleryPage } from "./galleryTypes"
 
-import { architectProjects } from "../ts/architectProjects"
 
 import type {
     SearchResult,
@@ -14,45 +13,6 @@ CONFIGURATION
 */
 
 const API_BASE = import.meta.env.VITE_GALLERY_API_URL
-
-/*
-=========================================================
-ARCHITECTESQUE SEARCH INDEX
-=========================================================
-*/
-
-export type ArchitectSearchResult = SearchResult & {
-    searchText: string
-}
-
-export const architectSearchIndex: ArchitectSearchResult[] =
-    Object.entries(architectProjects).map(([slug, project]) => ({
-        id: `architectesque-${slug}`,
-        category: "architectesque",
-        title: project.title,
-        subtitle: project.subtitle ?? "",
-        location: project.location,
-        image: project.hero,
-        url: `/architectesque/${slug}`,
-
-        searchText: [
-            project.title,
-            project.subtitle,
-            project.location,
-            project.city,
-            project.intro,
-            project.architectureNotes,
-            project.styles,
-            project.materials,
-            project.period,
-            project.periodDescription,
-        ]
-            .filter(Boolean)
-            .join(" ")
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .toLowerCase(),
-    }))
 
 /*
 =========================================================
@@ -138,4 +98,62 @@ export async function getArchitectArticle(slug: string) {
 
     const data = await res.json()
     return data.article
+}
+
+export async function searchArchitectesque(
+    query: string,
+    signal?: AbortSignal
+): Promise<SearchResult[]> {
+    const res = await fetch(
+        `${ARTICLES_API_BASE}/architectesque/articles`,
+        { signal }
+    )
+
+    if (!res.ok) {
+        throw new Error("Could not search architecture articles")
+    }
+
+    const data = await res.json()
+
+    const normalizedQuery = query
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+
+    return (data.articles ?? [])
+        .filter((article: {
+                title: string
+                subtitle?: string
+                city?: string
+                location?: string
+            }) =>
+                [
+                    article.title,
+                    article.subtitle,
+                    article.city,
+                    article.location,
+                ]
+                    .filter(Boolean)
+                    .join(" ")
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .toLowerCase()
+                    .includes(normalizedQuery)
+        )
+        .map((article: {
+            slug: string
+            title: string
+            subtitle?: string
+            location?: string
+            hero?: string
+        }): SearchResult => ({
+            id: `architectesque-${article.slug}`,
+            category: "architectesque",
+            title: article.title,
+            subtitle: article.subtitle ?? "",
+            location: article.location ?? "",
+            image: article.hero ?? "",
+            url: `/architectesque/${article.slug}`,
+        }))
 }

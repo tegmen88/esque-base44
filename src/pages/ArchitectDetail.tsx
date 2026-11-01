@@ -3,17 +3,18 @@ import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
 
 import { getArchitectArticle } from "../api/api-architectesque"
-import type { architectProjects } from "../ts/architectProjects"
+
+import type {
+    ArchitectProject,
+    ArchitectSection,
+} from "../ts/architectTypes"
 
 import ArchitectureHero from "./archdetail/ArchitectureHero"
 import ArchitectureBreadcrumb from "./archdetail/ArchitectureBreadcrumb"
 import ArchitectureCards from "./archdetail/ArchitectureCards"
 import ArchitectureSidebar from "./archdetail/ArchitectureSidebar"
 
-type Project =
-    (typeof architectProjects)[keyof typeof architectProjects]
-
-type Section = Project["sections"][number]
+type Section = ArchitectSection
 
 function findSection<T extends Section["type"]>(
     sections: readonly Section[],
@@ -28,38 +29,35 @@ function findSection<T extends Section["type"]>(
 export default function ArchitectDetail() {
     const { project } = useParams<{ project: string }>()
 
-    const [data, setData] = useState<Project | null>(null)
+    const [data, setData] = useState<ArchitectProject | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(false)
 
     useEffect(() => {
         let active = true
 
-        setData(null)
-        setLoading(true)
-        setError(false)
-
         async function loadArticle() {
             if (!project) {
-                setLoading(false)
-                setError(true)
+                if (active) {
+                    setError(true)
+                    setLoading(false)
+                }
                 return
             }
 
             try {
-                const article: Project =
+                const article: ArchitectProject =
                     await getArchitectArticle(project)
 
-                if (!active) return
-
-                setData(article)
+                if (active) {
+                    setData(article)
+                    setError(false)
+                }
             } catch (err) {
-                console.error(
-                    "Could not load architecture article:",
-                    err
-                )
+                console.error("Architecture article error:", err)
 
                 if (active) {
+                    setData(null)
                     setError(true)
                 }
             } finally {
@@ -102,15 +100,12 @@ export default function ArchitectDetail() {
     const magazine = findSection(sections, "arch-magazine")
 
     return (
-        <div className="w-full bg-white text-[#181816]">
+        <div className="w-full bg-[#F6F4F0] text-[#181816]">
             <div className="mx-auto max-w-[1120px] px-5 pb-12 pt-5 sm:px-6 md:px-7">
-
                 <ArchitectureBreadcrumb data={data} />
 
                 <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_210px]">
-
                     <div className="min-w-0">
-
                         <h1 className="text-[47px] sm:text-[54px] md:text-[60px]">
                             {data.title}
                         </h1>
@@ -126,9 +121,11 @@ export default function ArchitectDetail() {
                             imageText={imageText}
                         />
 
-                        <p className="!mt-7 !max-w-[760px] text-[13px]">
-                            {data.intro}
-                        </p>
+                        {data.intro && (
+                            <p className="!mt-7 !max-w-[760px] text-[13px]">
+                                {data.intro}
+                            </p>
+                        )}
 
                         <ArchitectureCards
                             data={data}
@@ -139,11 +136,9 @@ export default function ArchitectDetail() {
                             quote={quote}
                             magazine={magazine}
                         />
-
                     </div>
 
                     <ArchitectureSidebar data={data} />
-
                 </div>
             </div>
         </div>

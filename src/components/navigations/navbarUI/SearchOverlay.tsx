@@ -12,20 +12,12 @@ import type {
 } from "./searchTypes"
 
 import { searchEsque } from "../../../api/api-search"
-import { architectSearchIndex } from "../../../api/api-architectesque"
+import { searchArchitectesque } from "../../../api/api-architectesque"
 import { searchBibliothesque } from "../../../api/api-edition"
 
 type SearchOverlayProps = {
     open: boolean
     onClose: () => void
-}
-
-function normalizeSearch(value: string): string {
-    return value
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .trim()
 }
 
 export default function SearchOverlay({
@@ -49,46 +41,58 @@ export default function SearchOverlay({
 
     useEffect(() => {
         if (!open || !query.trim()) {
-            setResults([])
-            setLoading(false)
-            setError(null)
             return
         }
 
         const controller = new AbortController()
 
-        setLoading(true)
-        setError(null)
-
         const timeout = window.setTimeout(async () => {
-            const normalizedQuery = normalizeSearch(query)
+            // ARCHITECTESQUE — AWS S3 ARTICLES
 
-            // ARCHITECTESQUE — LOCAL ARTICLES
+            let architectResults: SearchResult[] = []
+            let architectError = false
 
-            const architectResults: SearchResult[] =
-                category === "all" || category === "architectesque"
-                    ? architectSearchIndex
-                        .filter((project) =>
-                            project.searchText.includes(normalizedQuery)
-                        )
-                        .map(({ searchText: _searchText, ...result }) => {
-                            void _searchText
-                            return result
-                        })
-                    : []
+            if (
+                category === "all" ||
+                category === "architectesque"
+            ) {
+                try {
+                    architectResults = await searchArchitectesque(
+                        query,
+                        controller.signal
+                    )
+                } catch (err) {
+                    if (controller.signal.aborted) return
+
+                    console.error(
+                        "Architectésque search error:",
+                        err
+                    )
+                    architectError = true
+                }
+            }
+
+            if (controller.signal.aborted) return
 
             // BIBLIOTHESQUE — AWS EDITIONS
 
             let bibliothequeResults: SearchResult[] = []
             let bibliothequeError = false
 
-            if (category === "all" || category === "bibliothesque") {
+            if (
+                category === "all" ||
+                category === "bibliothesque"
+            ) {
                 try {
-                    bibliothequeResults = await searchBibliothesque(query)
+                    bibliothequeResults =
+                        await searchBibliothesque(query)
                 } catch (err) {
                     if (controller.signal.aborted) return
 
-                    console.error("Bibliothésque search error:", err)
+                    console.error(
+                        "Bibliothésque search error:",
+                        err
+                    )
                     bibliothequeError = true
                 }
             }
@@ -138,7 +142,11 @@ export default function SearchOverlay({
 
             setResults(uniqueResults)
 
-            if (awsError || bibliothequeError) {
+            if (
+                awsError ||
+                bibliothequeError ||
+                architectError
+            ) {
                 setError(
                     "Some search results could not be loaded."
                 )
@@ -160,7 +168,9 @@ export default function SearchOverlay({
     useEffect(() => {
         if (!open) return
 
-        const previousOverflow = document.body.style.overflow
+        const previousOverflow =
+            document.body.style.overflow
+
         const previousFocus = document.activeElement
 
         document.body.style.overflow = "hidden"
@@ -178,7 +188,9 @@ export default function SearchOverlay({
                         'button:not([disabled]), input:not([disabled]), a[href]'
                     )
 
-                if (!focusable || focusable.length === 0) return
+                if (!focusable || focusable.length === 0) {
+                    return
+                }
 
                 const first = focusable[0]
                 const last = focusable[focusable.length - 1]
@@ -199,11 +211,19 @@ export default function SearchOverlay({
             }
         }
 
-        window.addEventListener("keydown", handleKeyDown)
+        window.addEventListener(
+            "keydown",
+            handleKeyDown
+        )
 
         return () => {
-            document.body.style.overflow = previousOverflow
-            window.removeEventListener("keydown", handleKeyDown)
+            document.body.style.overflow =
+                previousOverflow
+
+            window.removeEventListener(
+                "keydown",
+                handleKeyDown
+            )
 
             if (previousFocus instanceof HTMLElement) {
                 previousFocus.focus()
@@ -220,7 +240,9 @@ export default function SearchOverlay({
         setLoading(Boolean(value.trim()))
     }
 
-    const handleCategoryChange = (value: SearchCategory) => {
+    const handleCategoryChange = (
+        value: SearchCategory
+    ) => {
         setCategory(value)
         setResults([])
         setError(null)
