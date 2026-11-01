@@ -110,3 +110,32 @@ export async function getArchitectGalleryImages(
         hasMore: data.hasMore ?? false,
     }
 }
+
+const ARTICLES_API_BASE =
+    import.meta.env.VITE_PHOTOGENESE_COUNTRIES_API_URL
+
+export async function getArchitectArticles() {
+    const res = await fetch(
+        `${ARTICLES_API_BASE}/architectesque/articles`
+    )
+
+    if (!res.ok) {
+        throw new Error("Could not load architecture articles")
+    }
+
+    const data = await res.json()
+    return data.articles
+}
+
+export async function getArchitectArticle(slug: string) {
+    const res = await fetch(
+        `${ARTICLES_API_BASE}/architectesque/article?slug=${encodeURIComponent(slug)}`
+    )
+
+    if (!res.ok) {
+        throw new Error("Could not load architecture article")
+    }
+
+    const data = await res.json()
+    return data.article
+}

@@ -2,35 +2,79 @@
 import { Link } from "react-router-dom"
 import { useEffect, useState } from "react"
 
-import { architectProjects } from "../ts/architectProjects"
 import RegionTabs from "../components/filters/RegionTabs"
-import { getArchitectCities } from "../api/api-architectesque"
+import { getArchitectArticles } from "../api/api-architectesque"
+
+type ArchitectArticle = {
+    slug: string
+    title: string
+    subtitle: string
+    city: string
+    location: string
+    hero: string
+}
+
+function formatCity(city: string) {
+    return city
+        .replace(/-/g, " ")
+        .replace(/\b\w/g, char => char.toUpperCase())
+}
 
 export default function Architectesque() {
     const [city, setCity] = useState("All")
     const [cities, setCities] = useState<string[]>(["All"])
-
-    const projects = Object.entries(architectProjects)
+    const [projects, setProjects] = useState<ArchitectArticle[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(false)
 
     useEffect(() => {
-        async function loadCities() {
+        let active = true
+
+        async function loadArticles() {
             try {
-                const result = await getArchitectCities()
-                setCities(["All", ...result])
-            } catch (error) {
-                console.error(error)
+                const articles: ArchitectArticle[] =
+                    await getArchitectArticles()
+
+                if (!active) return
+
+                setProjects(articles)
+
+                const uniqueCities = [
+                    ...new Set(
+                        articles
+                            .map(article => article.city)
+                            .filter(Boolean)
+                    ),
+                ].sort()
+
+                setCities([
+                    "All",
+                    ...uniqueCities.map(formatCity),
+                ])
+            } catch (err) {
+                console.error("Could not load architecture articles:", err)
+
+                if (active) {
+                    setError(true)
+                }
+            } finally {
+                if (active) {
+                    setLoading(false)
+                }
             }
         }
 
-        void loadCities()
+        void loadArticles()
+
+        return () => {
+            active = false
+        }
     }, [])
 
-    const filtered = projects.filter(([, project]) => {
+    const filtered = projects.filter(project => {
         if (city === "All") return true
 
-        return project.location
-            .toLowerCase()
-            .includes(city.toLowerCase())
+        return formatCity(project.city) === city
     })
 
     return (
@@ -41,37 +85,49 @@ export default function Architectesque() {
                     Architectésque
                 </h1>
 
-                <RegionTabs
-                    activeRegion={city}
-                    setActiveRegion={setCity}
-                    regions={cities}
-                />
+                {loading && (
+                    <p>Loading architecture projects...</p>
+                )}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-                    {filtered.map(([slug, project]) => (
-                        <Link
-                            key={slug}
-                            to={`/architectesque/${slug}`}
-                            className="group"
-                        >
-                            <div className="aspect-[4/3] overflow-hidden">
-                                <img
-                                    src={project.hero}
-                                    alt={project.title}
-                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                />
-                            </div>
+                {error && (
+                    <p>Could not load architecture projects.</p>
+                )}
 
-                            <h2 className="architeqesque mt-4 font-serif text-xl">
-                                {project.title}
-                            </h2>
+                {!loading && !error && (
+                    <>
+                        <RegionTabs
+                            activeRegion={city}
+                            setActiveRegion={setCity}
+                            regions={cities}
+                        />
 
-                            <p className="text-sm text-black/60">
-                                {project.location}
-                            </p>
-                        </Link>
-                    ))}
-                </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+                            {filtered.map(project => (
+                                <Link
+                                    key={project.slug}
+                                    to={`/architectesque/${project.slug}`}
+                                    className="group"
+                                >
+                                    <div className="aspect-[4/3] overflow-hidden">
+                                        <img
+                                            src={project.hero}
+                                            alt={project.title}
+                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                        />
+                                    </div>
+
+                                    <h2 className="architeqesque mt-4 font-serif text-xl">
+                                        {project.title}
+                                    </h2>
+
+                                    <p className="text-sm text-black/60">
+                                        {project.location}
+                                    </p>
+                                </Link>
+                            ))}
+                        </div>
+                    </>
+                )}
 
             </div>
         </section>
