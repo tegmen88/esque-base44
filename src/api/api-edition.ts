@@ -1,3 +1,4 @@
+import type {SearchResult} from "../components/navigations/navbarUI/searchTypes.ts";
 
 export interface Edition {
     slug: string
@@ -47,4 +48,43 @@ export async function getEdition(
     }
 
     return response.json()
+}
+
+export async function searchBibliothesque(
+    query: string
+): Promise<SearchResult[]> {
+    const editions = await getEditions()
+
+    const normalizedQuery = query
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+
+    if (!normalizedQuery) return []
+
+    return editions
+        .filter((edition) => {
+            const searchText = [
+                edition.title,
+                edition.description,
+                edition.region,
+                edition.year.toString(),
+            ]
+                .join(" ")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+
+            return searchText.includes(normalizedQuery)
+        })
+        .map((edition) => ({
+            id: `bibliothesque-${edition.slug}`,
+            category: "bibliothesque" as const,
+            title: edition.title,
+            subtitle: edition.description,
+            location: edition.region,
+            image: edition.cover ?? "",
+            url: `/bibliothesque/${edition.slug}`,
+        }))
 }

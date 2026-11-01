@@ -6,16 +6,26 @@ import SearchInput from "./SearchInput"
 import SearchFilters from "./SearchFilters"
 import SearchResults from "./SearchResults"
 
-
 import type {
     SearchCategory,
     SearchResult,
 } from "./searchTypes"
-import {searchEsque} from "../../../api/api-search.ts";
+
+import { searchEsque } from "../../../api/api-search"
+import { architectSearchIndex } from "../../../api/api-architectesque"
+import { searchBibliothesque } from "../../../api/api-edition"
 
 type SearchOverlayProps = {
     open: boolean
     onClose: () => void
+}
+
+function normalizeSearch(value: string): string {
+    return value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
 }
 
 export default function SearchOverlay({
@@ -35,14 +45,61 @@ export default function SearchOverlay({
 
     const connected = true
 
-    // AWS SEARCH
+    // GLOBAL SEARCH — ALL THREE CATEGORIES
 
     useEffect(() => {
-        if (!open || !query.trim()) return
+        if (!open || !query.trim()) {
+            setResults([])
+            setLoading(false)
+            setError(null)
+            return
+        }
 
         const controller = new AbortController()
 
+        setLoading(true)
+        setError(null)
+
         const timeout = window.setTimeout(async () => {
+            const normalizedQuery = normalizeSearch(query)
+
+            // ARCHITECTESQUE — LOCAL ARTICLES
+
+            const architectResults: SearchResult[] =
+                category === "all" || category === "architectesque"
+                    ? architectSearchIndex
+                        .filter((project) =>
+                            project.searchText.includes(normalizedQuery)
+                        )
+                        .map(({ searchText: _searchText, ...result }) => {
+                            void _searchText
+                            return result
+                        })
+                    : []
+
+            // BIBLIOTHESQUE — AWS EDITIONS
+
+            let bibliothequeResults: SearchResult[] = []
+            let bibliothequeError = false
+
+            if (category === "all" || category === "bibliothesque") {
+                try {
+                    bibliothequeResults = await searchBibliothesque(query)
+                } catch (err) {
+                    if (controller.signal.aborted) return
+
+                    console.error("Bibliothésque search error:", err)
+                    bibliothequeError = true
+                }
+            }
+
+            if (controller.signal.aborted) return
+
+            // PHOTOGENESQUE — EXISTING AWS SEARCH
+
+            let awsResults: SearchResult[] = []
+            let awsError = false
+
             try {
                 const response = await searchEsque(
                     query,
@@ -50,18 +107,46 @@ export default function SearchOverlay({
                     controller.signal
                 )
 
-                if (!controller.signal.aborted) {
-                    setResults(response.results)
-                    setError(null)
-                    setLoading(false)
-                }
+                if (controller.signal.aborted) return
+
+                awsResults = response.results
             } catch (err) {
                 if (controller.signal.aborted) return
 
-                console.error("Search error:", err)
-                setError("Unable to load search results.")
-                setLoading(false)
+                console.error("AWS search error:", err)
+                awsError = true
             }
+
+            if (controller.signal.aborted) return
+
+            // MERGE RESULTS AND REMOVE DUPLICATES
+
+            const combined = [
+                ...architectResults,
+                ...bibliothequeResults,
+                ...awsResults,
+            ]
+
+            const uniqueResults = Array.from(
+                new Map(
+                    combined.map((result) => [
+                        `${result.category}:${result.url}`,
+                        result,
+                    ])
+                ).values()
+            )
+
+            setResults(uniqueResults)
+
+            if (awsError || bibliothequeError) {
+                setError(
+                    "Some search results could not be loaded."
+                )
+            } else {
+                setError(null)
+            }
+
+            setLoading(false)
         }, 350)
 
         return () => {
@@ -98,7 +183,10 @@ export default function SearchOverlay({
                 const first = focusable[0]
                 const last = focusable[focusable.length - 1]
 
-                if (event.shiftKey && document.activeElement === first) {
+                if (
+                    event.shiftKey &&
+                    document.activeElement === first
+                ) {
                     event.preventDefault()
                     last.focus()
                 } else if (

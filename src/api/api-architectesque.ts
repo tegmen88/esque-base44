@@ -1,7 +1,64 @@
-import type {GalleryPage} from "./galleryTypes.ts";
 
+import type { GalleryPage } from "./galleryTypes"
+
+import { architectProjects } from "../ts/architectProjects"
+
+import type {
+    SearchResult,
+} from "../components/navigations/navbarUI/searchTypes"
+
+/*
+=========================================================
+CONFIGURATION
+=========================================================
+*/
 
 const API_BASE = import.meta.env.VITE_GALLERY_API_URL
+
+/*
+=========================================================
+ARCHITECTESQUE SEARCH INDEX
+=========================================================
+*/
+
+export type ArchitectSearchResult = SearchResult & {
+    searchText: string
+}
+
+export const architectSearchIndex: ArchitectSearchResult[] =
+    Object.entries(architectProjects).map(([slug, project]) => ({
+        id: `architectesque-${slug}`,
+        category: "architectesque",
+        title: project.title,
+        subtitle: project.subtitle ?? "",
+        location: project.location,
+        image: project.hero,
+        url: `/architectesque/${slug}`,
+
+        searchText: [
+            project.title,
+            project.subtitle,
+            project.location,
+            project.city,
+            project.intro,
+            project.architectureNotes,
+            project.styles,
+            project.materials,
+            project.period,
+            project.periodDescription,
+        ]
+            .filter(Boolean)
+            .join(" ")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase(),
+    }))
+
+/*
+=========================================================
+ARCHITECTESQUE CITIES
+=========================================================
+*/
 
 export async function getArchitectCities(): Promise<string[]> {
     const res = await fetch(
@@ -13,8 +70,15 @@ export async function getArchitectCities(): Promise<string[]> {
     }
 
     const data = await res.json()
+
     return data.cities ?? []
 }
+
+/*
+=========================================================
+ARCHITECTESQUE IMAGES — PAGINATION
+=========================================================
+*/
 
 export async function getArchitectGalleryImages(
     city: string,
