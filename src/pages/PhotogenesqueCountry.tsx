@@ -524,14 +524,14 @@ function CountryRegionArchive({
 
             {activeIndex !== null && filteredImages[activeIndex] && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 px-4 backdrop-blur-md"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-transparent px-4 backdrop-blur-[3px]"
                     onClick={() => setActiveIndex(null)}
                 >
                     {/* CLOSE */}
 
                     <button
                         type="button"
-                        className="absolute right-6 top-5 cursor-pointer text-3xl font-light text-white opacity-70 transition hover:opacity-100 md:right-10 md:top-8"
+                        className="absolute right-6 top-5 cursor-pointer text-3xl font-light text-[#8B7348] opacity-70 transition hover:opacity-100 md:right-10 md:top-8"
                         onClick={(e) => {
                             e.stopPropagation()
                             setActiveIndex(null)
@@ -543,13 +543,13 @@ function CountryRegionArchive({
 
                     {/* COUNTRY */}
 
-                    <div className="absolute left-6 top-6 text-xs uppercase tracking-[0.3em] text-white/60 md:left-10 md:top-8">
+                    <div className="absolute left-6 top-6 text-xs uppercase tracking-[0.3em] text-[#8B7348] md:left-10 md:top-8">
                         {country}
                     </div>
 
                     {/* COUNTER */}
 
-                    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs tracking-[0.25em] text-white/60">
+                    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs tracking-[0.25em] text-[#8B7348]">
                         {activeIndex + 1} / {filteredImages.length}
                     </div>
 
@@ -557,7 +557,7 @@ function CountryRegionArchive({
 
                     <button
                         type="button"
-                        className="absolute left-4 top-1/2 -translate-y-1/2 cursor-pointer text-4xl font-light text-white opacity-60 transition hover:opacity-100 md:left-12 md:text-5xl"
+                        className="absolute left-4 top-1/2 -translate-y-1/2 cursor-pointer text-4xl font-light text-[#8B7348] opacity-60 transition hover:opacity-100 md:left-12 md:text-5xl"
                         onClick={(e) => {
                             e.stopPropagation()
 
@@ -578,7 +578,7 @@ function CountryRegionArchive({
 
                     <button
                         type="button"
-                        className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-4xl font-light text-white opacity-60 transition hover:opacity-100 md:right-12 md:text-5xl"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-4xl font-light text-[#8B7348] opacity-60 transition hover:opacity-100 md:right-12 md:text-5xl"
                         onClick={(e) => {
                             e.stopPropagation()
 

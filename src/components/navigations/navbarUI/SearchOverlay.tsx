@@ -332,7 +332,15 @@ export default function SearchOverlay({
 
                 {/* FOOTER */}
 
-                <div className="mt-5 flex items-center justify-center gap-3 border-t border-black/10 pt-6">
+
+                <button
+                    type="button"
+                    onClick={() => {
+                        onClose()
+                        window.location.assign("/")
+                    }}
+                    className="mt-5 flex w-full cursor-pointer items-center justify-center gap-3 border-t border-black/10 pt-6 transition-opacity hover:opacity-60"
+                >
                     <span className="text-[10px] uppercase tracking-[0.3em] text-black/50">
                         Explore the collection
                     </span>
@@ -342,7 +350,8 @@ export default function SearchOverlay({
                         strokeWidth={1.2}
                         className="text-black/50"
                     />
-                </div>
+                </button>
+
             </div>
         </div>
     )
