@@ -6,10 +6,12 @@ import SearchInput from "./SearchInput"
 import SearchFilters from "./SearchFilters"
 import SearchResults from "./SearchResults"
 
+
 import type {
     SearchCategory,
     SearchResult,
 } from "./searchTypes"
+import {searchEsque} from "../../../api/api-search.ts";
 
 type SearchOverlayProps = {
     open: boolean
@@ -24,12 +26,51 @@ export default function SearchOverlay({
     const [category, setCategory] =
         useState<SearchCategory>("all")
 
+    const [results, setResults] = useState<SearchResult[]>([])
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState<string | null>(null)
+
     const searchInputRef = useRef<HTMLInputElement>(null)
     const dialogRef = useRef<HTMLDivElement>(null)
 
-    // AWS CONNECTION WILL BE ADDED LATER
-    const results: SearchResult[] = []
-    const connected = false
+    const connected = true
+
+    // AWS SEARCH
+
+    useEffect(() => {
+        if (!open || !query.trim()) return
+
+        const controller = new AbortController()
+
+        const timeout = window.setTimeout(async () => {
+            try {
+                const response = await searchEsque(
+                    query,
+                    category,
+                    controller.signal
+                )
+
+                if (!controller.signal.aborted) {
+                    setResults(response.results)
+                    setError(null)
+                    setLoading(false)
+                }
+            } catch (err) {
+                if (controller.signal.aborted) return
+
+                console.error("Search error:", err)
+                setError("Unable to load search results.")
+                setLoading(false)
+            }
+        }, 350)
+
+        return () => {
+            window.clearTimeout(timeout)
+            controller.abort()
+        }
+    }, [open, query, category])
+
+    // FOCUS, ESCAPE AND SCROLL LOCK
 
     useEffect(() => {
         if (!open) return
@@ -47,9 +88,10 @@ export default function SearchOverlay({
             }
 
             if (event.key === "Tab") {
-                const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
-                    'button:not([disabled]), input:not([disabled]), a[href]'
-                )
+                const focusable =
+                    dialogRef.current?.querySelectorAll<HTMLElement>(
+                        'button:not([disabled]), input:not([disabled]), a[href]'
+                    )
 
                 if (!focusable || focusable.length === 0) return
 
@@ -80,6 +122,22 @@ export default function SearchOverlay({
             }
         }
     }, [open, onClose])
+
+    // SEARCH INPUT HANDLER
+
+    const handleQueryChange = (value: string) => {
+        setQuery(value)
+        setResults([])
+        setError(null)
+        setLoading(Boolean(value.trim()))
+    }
+
+    const handleCategoryChange = (value: SearchCategory) => {
+        setCategory(value)
+        setResults([])
+        setError(null)
+        setLoading(Boolean(query.trim()))
+    }
 
     if (!open) return null
 
@@ -129,7 +187,7 @@ export default function SearchOverlay({
 
                 <SearchInput
                     query={query}
-                    onChange={setQuery}
+                    onChange={handleQueryChange}
                     inputRef={searchInputRef}
                 />
 
@@ -137,8 +195,19 @@ export default function SearchOverlay({
 
                 <SearchFilters
                     category={category}
-                    onChange={setCategory}
+                    onChange={handleCategoryChange}
                 />
+
+                {/* ERROR */}
+
+                {error && (
+                    <p
+                        role="alert"
+                        className="mt-5 text-sm text-red-700"
+                    >
+                        {error}
+                    </p>
+                )}
 
                 {/* RESULTS */}
 
@@ -147,6 +216,7 @@ export default function SearchOverlay({
                     category={category}
                     results={results}
                     connected={connected}
+                    loading={loading}
                     onNavigate={onClose}
                 />
 
