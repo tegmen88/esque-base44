@@ -3334,24 +3334,24 @@ ${(x?x.defines():[]).concat(C.map(fe=>`#define ${fe}`)).join(`
                                     md:p-8\r
                                     xl:p-10\r
                                 `,children:[ue.jsx("span",{className:`\r
-                                        text-[9px]\r
+                                        text-[10px]\r
                                         font-medium uppercase\r
                                         tracking-[0.24em]\r
-                                        text-white/85\r
+                                        !text-[#E8D5AD]\r
                                     `,children:i.label}),ue.jsx("h2",{className:`\r
                                         mt-3 font-serif\r
                                         text-[30px]\r
                                         font-normal\r
                                         leading-[1.1]\r
                                         tracking-[-0.025em]\r
+                                        text-white\r
                                         md:text-[34px]\r
                                         xl:text-[42px]\r
                                     `,children:i.title}),i.description&&ue.jsx("p",{className:`\r
                                             mt-3 max-w-[290px]\r
-                                            text-[12px]\r
+                                            text-[14px]\r
                                             leading-relaxed\r
-                                            text-white/85\r
-                                            md:text-[13px]\r
+                                            !text-[#E8D5AD]\r
                                         `,children:i.description})]})]},i.title)})})})}function n8({title:_="Ésque",text:i="",url:o,children:d}){const[v,S]=Qe.useState(!1),T=async()=>{const M=o||window.location.href;try{if(navigator.share){await navigator.share({title:_,text:i,url:M});return}}catch(z){console.warn("Native share failed, falling back to clipboard",z)}try{if(window.isSecureContext&&navigator.clipboard?.writeText)await navigator.clipboard.writeText(M);else{const z=document.createElement("textarea");z.value=M,z.style.position="fixed",z.style.opacity="0",document.body.appendChild(z),z.focus(),z.select(),document.execCommand("copy"),document.body.removeChild(z)}S(!0),setTimeout(()=>{S(!1)},2200)}catch(z){console.error("Copy failed",z)}};return ue.jsxs("div",{className:"relative inline-flex",children:[ue.jsxs("button",{type:"button",onClick:T,className:`\r
                     group\r
                     flex\r

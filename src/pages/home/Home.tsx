@@ -40,6 +40,7 @@ export default function Home() {
                                 ${tile.area}
                             `}
                         >
+                            {/* IMAGE */}
                             {image && (
                                 <img
                                     src={image}
@@ -57,7 +58,7 @@ export default function Home() {
                                 />
                             )}
 
-                            {/* Bildöverlägg */}
+                            {/* IMAGE OVERLAY */}
                             <div
                                 className="
                                     absolute inset-0
@@ -71,7 +72,7 @@ export default function Home() {
                                 "
                             />
 
-                            {/* Textinnehåll */}
+                            {/* TEXT CONTENT */}
                             <div
                                 className="
                                     absolute inset-0
@@ -82,17 +83,19 @@ export default function Home() {
                                     xl:p-10
                                 "
                             >
+                                {/* CATEGORY */}
                                 <span
                                     className="
-                                        text-[9px]
+                                        text-[10px]
                                         font-medium uppercase
                                         tracking-[0.24em]
-                                        text-white/85
+                                        !text-[#E8D5AD]
                                     "
                                 >
                                     {tile.label}
                                 </span>
 
+                                {/* TITLE */}
                                 <h2
                                     className="
                                         mt-3 font-serif
@@ -100,6 +103,7 @@ export default function Home() {
                                         font-normal
                                         leading-[1.1]
                                         tracking-[-0.025em]
+                                        text-white
                                         md:text-[34px]
                                         xl:text-[42px]
                                     "
@@ -107,14 +111,14 @@ export default function Home() {
                                     {tile.title}
                                 </h2>
 
+                                {/* DESCRIPTION */}
                                 {tile.description && (
                                     <p
                                         className="
                                             mt-3 max-w-[290px]
-                                            text-[12px]
+                                            text-[14px]
                                             leading-relaxed
-                                            text-white/85
-                                            md:text-[13px]
+                                            !text-[#E8D5AD]
                                         "
                                     >
                                         {tile.description}
