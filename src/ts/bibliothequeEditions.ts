@@ -25,7 +25,7 @@ export const editions = [
     {
         title: "Anatolianésque",
         slug: "anatolianesque",
-        cover: "https://images.unsplash.com/photo-1544989164-31dc3c645987?q=80&w=800",
+        cover: " ?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/anatolianesque.pdf",
         region: "Asia",
         year: 2024,
@@ -36,7 +36,7 @@ export const editions = [
     {
         title: "Arabésque",
         slug: "arabesque",
-        cover: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=800",
+        cover: " ?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/arabesque.pdf",
         region: "Middle East",
         year: 2024,
@@ -47,7 +47,7 @@ export const editions = [
 /*    {
         title: "Balkanésque",
         slug: "balkanesque",
-        cover: "https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=800",
+        cover: " ?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/balkanesque.pdf",
         region: "Europe",
         year: 2013,
@@ -58,7 +58,7 @@ export const editions = [
     {
         title: "Chinésque",
         slug: "chinesque",
-        cover: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=800",
+        cover: " ?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/chinesque.pdf",
         region: "Asia",
         year: 2020,
@@ -69,7 +69,7 @@ export const editions = [
 /*    {
         title: "Danésque",
         slug: "danesque",
-        cover: "https://images.unsplash.com/photo-1507578207840-8f5c1c8b3c3c?q=80&w=800",
+        cover: " ?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/danesque.pdf",
         region: "Europe",
         year: 2022,
@@ -102,7 +102,7 @@ export const editions = [
 /*    {
         title: "Indonésque",
         slug: "indonesque",
-        cover: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?q=80&w=800",
+        cover: " ?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/indonesque.pdf",
         region: "Asia",
         year: 2025,
@@ -124,7 +124,7 @@ export const editions = [
 /*    {
         title: "Japanésque",
         slug: "japanesque",
-        cover: "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=800",
+        cover: " ?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/japanesque.pdf",
         region: "Asia",
         year: 2024,
@@ -135,7 +135,7 @@ export const editions = [
     {
         title: "Maldivésque",
         slug: "maldivesque",
-        cover: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=800",
+        cover: " ?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/maldivesque.pdf",
         region: "Asia",
         year: 2025,
@@ -157,7 +157,7 @@ export const editions = [
     {
         title: "North Americanésque",
         slug: "northamericanesque",
-        cover: "https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=800",
+        cover: " ?q=80&w=800",
         pdf: "https://esque-trilogy.s3.eu-north-1.amazonaws.com/bibliothesque/magazines/northamericanesque.pdf",
         region: "Americas",
         year: 2024,

@@ -19,7 +19,7 @@ export default function Footer() {
                             {footerContent.brand.label}
                         </p>
 
-                        <h2 className="mb-6 font-serif text-3xl sm:text-4xl md:text-[2.75rem] leading-none">
+                        <h2 className="logo mb-6 font-serif text-3xl sm:text-4xl md:text-[2.75rem] leading-none">
                             {footerContent.brand.title}
                         </h2>
 
@@ -52,7 +52,7 @@ export default function Footer() {
                                     {footerContent.explore.label}
                                 </p>
 
-                                <div className="flex flex-col items-start gap-3 font-serif text-sm sm:text-base">
+                                <div className="nav flex flex-col items-start gap-3 font-serif text-sm sm:text-base">
                                     {footerContent.explore.links.map((item) => (
                                         <Link
                                             key={item.to}
@@ -70,7 +70,7 @@ export default function Footer() {
                                     {footerContent.information.label}
                                 </p>
 
-                                <div className="flex flex-col items-start gap-3 font-serif text-sm sm:text-base">
+                                <div className="nav flex flex-col items-start gap-3 font-serif text-sm sm:text-base">
                                     {footerContent.information.links.map((item) => (
                                         <Link
                                             key={item.to}
@@ -91,7 +91,7 @@ export default function Footer() {
                                 {footerContent.social.label}
                             </p>
 
-                            <div className="flex flex-wrap gap-x-8 sm:gap-x-10 gap-y-3 font-serif text-sm sm:text-base">
+                            <div className="nav flex flex-wrap gap-x-8 sm:gap-x-10 gap-y-3 font-serif text-sm sm:text-base">
                                 {footerContent.social.links
                                     .filter((item) => item.to)
                                     .map((item) => (
