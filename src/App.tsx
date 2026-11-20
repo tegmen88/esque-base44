@@ -15,10 +15,10 @@ import EditionDetailNew from "./pages/EditionDetail.tsx";
 import Contact from "./pages/contact/Contact.tsx";
 import Footer from "./pages/footer/Footer.tsx";
 import ChatWidget from "./pages/aichat/ChatWidget.tsx";
-import Home from "./pages/home/Home.tsx";
 import About from "./pages/about/About";
 import PrivacyPolicy from "./pages/footer/legal/PrivacyPolicy.tsx";
 import TermsCopyright from "./pages/footer/legal/TermsCopyright.tsx";
+import HomeUpdated from "./pages/home/HomeUpdated.tsx";
 
 export default function App() {
 
@@ -27,7 +27,7 @@ export default function App() {
             <Navigation />
 
             <Routes>
-                <Route path="/" element={<Home />} />
+                <Route path="/" element={<HomeUpdated />} />
 
                 <Route path="/photogenesque" element={<Photogenesque />} />
                 <Route path="/photogenesque/:country" element={<PhotogenesqueCountry />} />

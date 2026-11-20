@@ -1,0 +1,356 @@
+
+/* ==========================================
+   ÉSQUE — HOME ATELIER
+   ========================================== */
+
+.esque-atelier {
+    --atelier-gold: #B58A48;
+    --atelier-text: #29231E;
+
+    width: 100%;
+    min-height: 100vh;
+    background: var(--site-bg);
+    color: var(--atelier-text);
+    overflow: hidden;
+}
+
+.esque-atelier *,
+.esque-atelier *::before,
+.esque-atelier *::after {
+    box-sizing: border-box;
+}
+
+.esque-atelier h1,
+.esque-atelier h2,
+.esque-atelier p {
+    margin: 0;
+}
+
+.esque-atelier h1,
+.esque-atelier h2 {
+    font-family: "GFS Didot", Georgia, serif;
+}
+
+.esque-atelier p {
+    max-width: none;
+    font-family: "Spectral", Georgia, serif;
+}
+
+.esque-atelier a {
+    text-decoration: none;
+}
+
+/* ==========================================
+   HERO
+   ========================================== */
+
+.atelier-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 530px;
+    overflow: hidden;
+    background: var(--site-bg);
+    border-bottom: 1px solid var(--atelier-gold);
+}
+
+.atelier-hero__visual {
+    position: absolute;
+    inset: 0 0 0 34%;
+    background: var(--site-bg);
+}
+
+.atelier-hero__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.atelier-hero__visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            90deg,
+            var(--site-bg) 0%,
+            color-mix(in srgb, var(--site-bg) 98%, transparent) 7%,
+            color-mix(in srgb, var(--site-bg) 80%, transparent) 20%,
+            transparent 47%
+    );
+    pointer-events: none;
+}
+
+.atelier-hero__content {
+    position: relative;
+    z-index: 2;
+    width: min(54%, 800px);
+    padding: 65px 0 65px 5%;
+}
+
+.atelier-hero__eyebrow {
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+    letter-spacing: 0.22em;
+    color: var(--atelier-gold);
+}
+
+.atelier-hero__line {
+    display: block;
+    width: 58px;
+    height: 1px;
+    margin: 19px 0 22px;
+    background: var(--atelier-gold);
+}
+
+.atelier-hero h1 {
+    max-width: 740px;
+    font-size: clamp(40px, 4vw, 68px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #A86E20;
+    text-wrap: balance;
+}
+
+.atelier-hero p {
+    max-width: 460px;
+    margin-top: 25px;
+    font-size: clamp(18px, 1.5vw, 23px);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--atelier-text);
+}
+
+.atelier-hero__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+    margin-top: 30px;
+    padding: 13px 28px;
+    border: 1px solid var(--atelier-gold);
+    background: var(--site-bg);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 22px;
+    color: #A86E20;
+    transition: background 0.3s, color 0.3s;
+}
+
+.atelier-hero__button:hover {
+    background: var(--atelier-gold);
+    color: #FFFFFF;
+}
+
+/* ==========================================
+   COLLECTIONS
+   ========================================== */
+
+.atelier-collections {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 35px 3% 70px;
+    background: var(--site-bg);
+}
+
+.atelier-collections__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.atelier-card {
+    position: relative;
+    display: block;
+    min-width: 0;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--site-bg);
+    color: var(--atelier-text);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.atelier-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.14);
+}
+
+.atelier-card__image-wrap {
+    width: 100%;
+    height: 78%;
+    overflow: hidden;
+    background: var(--site-bg);
+}
+
+.atelier-card__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.atelier-card:hover .atelier-card__image {
+    transform: scale(1.05);
+}
+
+.atelier-card__body {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    min-height: 155px;
+    padding: 23px 30px;
+    background: var(--site-bg);
+    border-radius: 50% 50% 0 0 / 18% 18% 0 0;
+}
+
+.atelier-card__label {
+    display: block;
+    margin-bottom: 7px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--atelier-gold);
+}
+
+.atelier-card h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(23px, 2.1vw, 32px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #99601D;
+}
+
+.atelier-card p {
+    max-width: 280px;
+    margin-top: 8px;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--atelier-text);
+}
+
+.atelier-card__arrow {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--atelier-gold);
+    border-radius: 50%;
+    background: var(--site-bg);
+    font-size: 23px;
+    color: #A86E20;
+    transition: background 0.3s, color 0.3s;
+}
+
+.atelier-card:hover .atelier-card__arrow {
+    background: var(--atelier-gold);
+    color: #FFFFFF;
+}
+
+.atelier-error {
+    padding: 16px 5%;
+    text-align: center;
+    color: #9B3333;
+}
+
+/* ==========================================
+   TABLET
+   ========================================== */
+
+@media (max-width: 1100px) {
+    .atelier-hero__content {
+        width: 62%;
+    }
+
+    .atelier-hero h1 {
+        font-size: clamp(38px, 4.5vw, 58px);
+    }
+
+    .atelier-card {
+        height: 370px;
+    }
+
+    .atelier-card__body {
+        padding: 22px;
+    }
+
+    .atelier-card p {
+        font-size: 15px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 767px) {
+    .atelier-hero {
+        min-height: 680px;
+        align-items: flex-end;
+    }
+
+    .atelier-hero__visual {
+        inset: 0;
+    }
+
+    .atelier-hero__visual::after {
+        background: linear-gradient(
+                0deg,
+                var(--site-bg) 0%,
+                color-mix(in srgb, var(--site-bg) 98%, transparent) 38%,
+                color-mix(in srgb, var(--site-bg) 10%, transparent) 85%
+        );
+    }
+
+    .atelier-hero__content {
+        width: 100%;
+        padding: 45px 6%;
+    }
+
+    .atelier-hero h1 {
+        font-size: clamp(38px, 9vw, 56px);
+    }
+
+    .atelier-hero p {
+        font-size: 18px;
+    }
+
+    .atelier-collections {
+        padding: 30px 5% 60px;
+    }
+
+    .atelier-collections__grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .atelier-card {
+        height: 400px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .esque-atelier *,
+    .esque-atelier *::before,
+    .esque-atelier *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

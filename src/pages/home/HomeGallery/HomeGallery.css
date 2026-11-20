@@ -1,0 +1,424 @@
+
+/* ==========================================
+   ÉSQUE — HOME GALLERY
+   ========================================== */
+
+.esque-gallery {
+    --gallery-gold: #B58A48;
+    --gallery-text: #29231E;
+
+    width: 100%;
+    min-height: 100vh;
+    background: var(--site-bg);
+    color: var(--gallery-text);
+    overflow: hidden;
+}
+
+.esque-gallery *,
+.esque-gallery *::before,
+.esque-gallery *::after {
+    box-sizing: border-box;
+}
+
+.esque-gallery h1,
+.esque-gallery h2,
+.esque-gallery p {
+    margin: 0;
+}
+
+.esque-gallery h1,
+.esque-gallery h2 {
+    font-family: "GFS Didot", Georgia, serif;
+}
+
+.esque-gallery p {
+    max-width: none;
+    font-family: "Spectral", Georgia, serif;
+}
+
+.esque-gallery a {
+    text-decoration: none;
+}
+
+/* ==========================================
+   HERO
+   ========================================== */
+
+.gallery-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 530px;
+    overflow: hidden;
+    background: var(--site-bg);
+}
+
+.gallery-hero__visual {
+    position: absolute;
+    inset: 0 0 0 31%;
+    background: var(--site-bg);
+}
+
+.gallery-hero__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.gallery-hero__visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            90deg,
+            var(--site-bg) 0%,
+            color-mix(in srgb, var(--site-bg) 98%, transparent) 8%,
+            color-mix(in srgb, var(--site-bg) 75%, transparent) 22%,
+            transparent 48%
+    );
+    pointer-events: none;
+}
+
+.gallery-hero__content {
+    position: relative;
+    z-index: 2;
+    width: min(55%, 810px);
+    padding: 55px 0 55px 5%;
+}
+
+.gallery-hero__eyebrow {
+    display: block;
+    margin-bottom: 18px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    color: var(--gallery-gold);
+}
+
+.gallery-hero h1 {
+    max-width: 740px;
+    font-size: clamp(43px, 4.5vw, 75px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: #A86E20;
+    text-wrap: balance;
+}
+
+.gallery-hero__line {
+    display: block;
+    width: 82px;
+    height: 3px;
+    margin: 25px 0 20px;
+    background: var(--gallery-gold);
+}
+
+.gallery-hero p {
+    max-width: 470px;
+    font-size: clamp(18px, 1.65vw, 25px);
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--gallery-text);
+}
+
+.gallery-hero__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 26px;
+    padding: 14px 28px;
+    border: 1px solid var(--gallery-gold);
+    border-radius: 10px;
+    background: #B68129;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 24px;
+    color: #FFFFFF;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+    transition:
+            background 0.3s ease,
+            transform 0.3s ease;
+}
+
+.gallery-hero__button:hover {
+    background: #96671F;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   COLLECTIONS
+   ========================================== */
+
+.gallery-collections {
+    width: 100%;
+    max-width: 1650px;
+    margin: 0 auto;
+    padding: 36px 3% 65px;
+    background: var(--site-bg);
+}
+
+.gallery-collections__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.gallery-card {
+    position: relative;
+    display: block;
+    min-width: 0;
+    height: 340px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #D8D0C4;
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    isolation: isolate;
+    transition:
+            transform 0.35s ease,
+            box-shadow 0.35s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+}
+
+.gallery-card__image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
+}
+
+.gallery-card:hover .gallery-card__image {
+    transform: scale(1.06);
+}
+
+.gallery-card__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.86) 0%,
+            rgba(0, 0, 0, 0.55) 25%,
+            rgba(0, 0, 0, 0.12) 65%,
+            transparent 100%
+    );
+}
+
+.gallery-card__content {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 65px;
+    bottom: 24px;
+    padding-left: 30px;
+    color: #FFFFFF;
+}
+
+.gallery-card__label {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+}
+
+.gallery-card__line {
+    display: block;
+    width: 56px;
+    height: 2px;
+    margin: 8px 0 10px;
+    background: var(--gallery-gold);
+}
+
+.gallery-card h2 {
+    font-family: "GFS Didot", Georgia, serif;
+    font-size: clamp(27px, 2.4vw, 41px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: #FFFFFF;
+    overflow-wrap: anywhere;
+}
+
+.gallery-card p {
+    max-width: 300px;
+    margin-top: 12px;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.35;
+    color: #FFFFFF;
+}
+
+.gallery-card__arrow {
+    position: absolute;
+    z-index: 3;
+    right: 25px;
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border: 2px solid var(--gallery-gold);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.18);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #FFFFFF;
+    transition:
+            background 0.3s ease,
+            transform 0.3s ease;
+}
+
+.gallery-card:hover .gallery-card__arrow {
+    background: var(--gallery-gold);
+    transform: translateX(3px);
+}
+
+.gallery-error {
+    padding: 16px 5%;
+    text-align: center;
+    color: #9B3333;
+}
+
+/* ==========================================
+   TABLET
+   ========================================== */
+
+@media (max-width: 1100px) {
+    .gallery-hero__content {
+        width: 62%;
+    }
+
+    .gallery-hero h1 {
+        font-size: clamp(39px, 4.8vw, 62px);
+    }
+
+    .gallery-collections__grid {
+        gap: 16px;
+    }
+
+    .gallery-card {
+        height: 320px;
+    }
+
+    .gallery-card__content {
+        right: 50px;
+        padding-left: 20px;
+    }
+
+    .gallery-card h2 {
+        font-size: clamp(24px, 2.7vw, 34px);
+    }
+
+    .gallery-card p {
+        font-size: 16px;
+    }
+
+    .gallery-card__arrow {
+        right: 15px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 767px) {
+    .gallery-hero {
+        min-height: 680px;
+        align-items: flex-end;
+    }
+
+    .gallery-hero__visual {
+        inset: 0;
+    }
+
+    .gallery-hero__visual::after {
+        background: linear-gradient(
+                0deg,
+                var(--site-bg) 0%,
+                color-mix(in srgb, var(--site-bg) 98%, transparent) 35%,
+                color-mix(in srgb, var(--site-bg) 10%, transparent) 85%
+        );
+    }
+
+    .gallery-hero__content {
+        width: 100%;
+        padding: 45px 6%;
+    }
+
+    .gallery-hero h1 {
+        font-size: clamp(38px, 9vw, 56px);
+    }
+
+    .gallery-hero p {
+        font-size: 18px;
+    }
+
+    .gallery-hero__button {
+        font-size: 21px;
+    }
+
+    .gallery-collections {
+        padding: 30px 5% 60px;
+    }
+
+    .gallery-collections__grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .gallery-card {
+        height: 360px;
+    }
+
+    .gallery-card__content {
+        right: 65px;
+        padding-left: 26px;
+    }
+
+    .gallery-card h2 {
+        font-size: 36px;
+    }
+
+    .gallery-card p {
+        font-size: 17px;
+    }
+
+    .gallery-card__arrow {
+        right: 22px;
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .esque-gallery *,
+    .esque-gallery *::before,
+    .esque-gallery *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
