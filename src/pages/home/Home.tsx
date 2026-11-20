@@ -1,20 +1,83 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { homeTiles } from "../../ts/homeTiles";
-import { getRandomHomeImages } from "../../ts/homeImages";
+import { homeTiles } from "../../ts/homeContent";
+
+type HomepageImages = {
+    hero: string | null;
+    photogenesque: string | null;
+    architectesque: string | null;
+    bibliothesque: string | null;
+    totalImages?: number;
+};
+
+const API_URL = import.meta.env.VITE_HOME_API_URL;
+
+// Grid placement for the three existing collections
+const gridAreas = [
+    "md:col-span-8 md:row-span-2",
+    "md:col-span-4 md:row-span-1",
+    "md:col-span-4 md:row-span-1",
+];
 
 export default function Home() {
-    const [images] = useState<string[]>(getRandomHomeImages);
+    const [images, setImages] =
+        useState<HomepageImages | null>(null);
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        async function loadImages() {
+            try {
+                if (!API_URL) {
+                    throw new Error(
+                        "VITE_HOME_API_URL is missing"
+                    );
+                }
+
+                const response = await fetch(API_URL, {
+                    signal: controller.signal,
+                    cache: "no-store",
+                });
+
+                if (!response.ok) {
+                    throw new Error(
+                        `API error: ${response.status}`
+                    );
+                }
+
+                const data: HomepageImages =
+                    await response.json();
+
+                if (!controller.signal.aborted) {
+                    setImages(data);
+                }
+            } catch (error) {
+                if (!controller.signal.aborted) {
+                    console.error("Home:", error);
+                }
+            }
+        }
+
+        loadImages();
+
+        return () => controller.abort();
+    }, []);
+
+    const imageByRoute: Record<string, string | null> = {
+        "/photogenesque": images?.photogenesque ?? null,
+        "/architectesque": images?.architectesque ?? null,
+        "/bibliothesque": images?.bibliothesque ?? null,
+    };
 
     return (
-        <main className="w-full bg-white">
+        <main className="w-full bg-[var(--site-bg)]">
             <section
                 aria-label="Explore Ésque Trilogy"
                 className="
                     grid w-full grid-cols-1
-                    gap-[3px] bg-white
+                    gap-[3px] bg-[var(--site-bg)]
                     md:grid-cols-12
                     md:auto-rows-[260px]
                     lg:auto-rows-[310px]
@@ -22,10 +85,7 @@ export default function Home() {
                 "
             >
                 {homeTiles.map((tile, index) => {
-                    const image =
-                        images.length > 0
-                            ? images[index % images.length]
-                            : undefined;
+                    const image = imageByRoute[tile.to];
 
                     return (
                         <Link
@@ -37,7 +97,7 @@ export default function Home() {
                                 bg-[#77736e]
                                 sm:h-[420px]
                                 md:h-auto
-                                ${tile.area}
+                                ${gridAreas[index] ?? "md:col-span-4"}
                             `}
                         >
                             {/* IMAGE */}
@@ -45,16 +105,17 @@ export default function Home() {
                                 <img
                                     src={image}
                                     alt=""
-                                    loading={index === 0 ? "eager" : "lazy"}
-                                    className={`
+                                    loading={
+                                        index === 0 ? "eager" : "lazy"
+                                    }
+                                    className="
                                         absolute inset-0
                                         h-full w-full
-                                        object-cover
-                                        ${tile.position || "object-center"}
+                                        object-cover object-center
                                         transition-transform
                                         duration-1000 ease-out
                                         group-hover:scale-[1.045]
-                                    `}
+                                    "
                                 />
                             )}
 
@@ -110,20 +171,6 @@ export default function Home() {
                                 >
                                     {tile.title}
                                 </h2>
-
-                                {/* DESCRIPTION */}
-                                {tile.description && (
-                                    <p
-                                        className="
-                                            mt-3 max-w-[290px]
-                                            text-[14px]
-                                            leading-relaxed
-                                            !text-[#E8D5AD]
-                                        "
-                                    >
-                                        {tile.description}
-                                    </p>
-                                )}
                             </div>
                         </Link>
                     );

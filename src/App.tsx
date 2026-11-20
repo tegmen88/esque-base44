@@ -18,7 +18,7 @@ import ChatWidget from "./pages/aichat/ChatWidget.tsx";
 import About from "./pages/about/About";
 import PrivacyPolicy from "./pages/footer/legal/PrivacyPolicy.tsx";
 import TermsCopyright from "./pages/footer/legal/TermsCopyright.tsx";
-import HomeUpdated from "./pages/home/HomeUpdated.tsx";
+import Home from "./pages/home/Home.tsx";
 
 export default function App() {
 
@@ -27,7 +27,7 @@ export default function App() {
             <Navigation />
 
             <Routes>
-                <Route path="/" element={<HomeUpdated />} />
+                <Route path="/" element={<Home />} />
 
                 <Route path="/photogenesque" element={<Photogenesque />} />
                 <Route path="/photogenesque/:country" element={<PhotogenesqueCountry />} />
