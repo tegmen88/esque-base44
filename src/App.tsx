@@ -19,11 +19,13 @@ import About from "./pages/about/About";
 import PrivacyPolicy from "./pages/footer/legal/PrivacyPolicy.tsx";
 import TermsCopyright from "./pages/footer/legal/TermsCopyright.tsx";
 import Home from "./pages/home/Home.tsx";
+import ScrollToTop from "./ScrollToTop.tsx";
 
 export default function App() {
 
     return (
         <Layout>
+            <ScrollToTop />
             <Navigation />
 
             <Routes>
